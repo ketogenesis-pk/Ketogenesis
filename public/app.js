@@ -76,8 +76,8 @@ function cardHTML(p) {
   const action = p.oos
     ? `<button class="add-btn oos-btn" disabled>Out of stock</button>`
     : q === 0
-    ? `<button class="add-btn" data-add="${p.id}">Add to crate +</button>`
-    : `<div class="stepper"><button data-dec="${p.id}" aria-label="Remove one">−</button><b>${q} in your crate</b><button data-inc="${p.id}" aria-label="Add one">+</button></div>`;
+    ? `<button class="add-btn" data-add="${p.id}">Add to cart +</button>`
+    : `<div class="stepper"><button data-dec="${p.id}" aria-label="Remove one">−</button><b>${q} in your cart</b><button data-inc="${p.id}" aria-label="Add one">+</button></div>`;
   // Gluten badge only when the spreadsheet says so: Yes / No / blank.
   const flag = p.oos
     ? `<span class="flag oos">Out of stock</span>`
@@ -93,10 +93,10 @@ function cardHTML(p) {
       <span class="price-tag">${rs(p.price)}</span>
     </div>
     <div class="pcard-body">
-      <h3>${p.name}</h3>
-      ${p.macros ? `<div class="macros">${p.macros}</div>` : ""}
-      ${p.ing ? `<p class="ing"><b>${p.ingLabel || "Key ingredients"}:</b> ${p.ing}</p>` : ""}
-      ${p.desc ? `<p class="desc">${p.desc}</p>` : ""}
+      <h3>${esc(p.name)}</h3>
+      ${p.macros ? `<div class="macros">${esc(p.macros)}</div>` : ""}
+      ${p.ing ? `<p class="ing"><b>${p.ingLabel || "Key ingredients"}:</b> ${esc(p.ing)}</p>` : ""}
+      ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ""}
       <div class="add-row">${action}</div>
     </div>
   </article>`;
@@ -234,7 +234,7 @@ function changeQty(id, delta, announce) {
   renderGrid(); renderCart();
   if (announce && delta > 0) {
     const p = PRODUCTS.find(x => x.id === id);
-    toastMsg("In the crate: " + (p ? p.name : "item"));
+    toastMsg("Added to cart: " + (p ? p.name : "item"));
   }
 }
 
@@ -525,6 +525,13 @@ window.addEventListener("storage", e => {
   if (e.key !== CART_KEY) return;
   cart = cleanCart(load(CART_KEY));
   renderGrid(); renderCart();
+});
+
+/* Hero photo captions quote live prices, so they follow the spreadsheet:
+   a changed price updates here too, a hidden product drops its price. */
+document.querySelectorAll("[data-price-of]").forEach(el => {
+  const p = PRODUCTS.find(x => x.id === el.dataset.priceOf);
+  el.textContent = p && !p.oos ? `${el.dataset.label} — ${rs(p.price)}` : el.dataset.label;
 });
 
 renderCats();

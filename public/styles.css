@@ -128,7 +128,7 @@ h1,h2,.serif{font-family:"Fraunces",Georgia,serif}
 .pcard h3{margin:0;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.13rem;line-height:1.22}
 .macros{font-size:.72rem;color:var(--ember-deep);font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-top:2px dashed var(--dot);padding-top:7px}
 .desc{font-size:.87rem;color:var(--ink-soft);margin:0;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.add-row{margin-top:9px}
+.add-row{margin-top:auto;padding-top:9px}  /* pins the button to the card's bottom so a row lines up */
 .add-btn{width:100%;background:var(--ember);color:#FFF6E8;border:2.5px solid var(--line);font-family:inherit;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:11px;border-radius:12px;cursor:pointer;font-size:.95rem;box-shadow:3px 3px 0 var(--ink);transition:transform .1s ease,box-shadow .1s ease}
 .add-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
 .add-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
