@@ -158,16 +158,55 @@ let sharp = null;
 try { sharp = (await import("sharp")).default; }
 catch { warn("sharp is not installed: uploaded photos are used without resizing"); }
 
-async function resized(file, id) {
-  const src = join(IMG_IN, file);
-  if (!sharp) return { img: "img/" + encodeURIComponent(file), imgS: "img/" + encodeURIComponent(file) };
+/* Many catalogue photos are WhatsApp screenshots with flat white/grey
+   strips down the sides. Find those strips (light, almost no variation)
+   and cut them off, so the card shows only the food. At most a quarter
+   of each side is ever removed. */
+async function margins(src) {
+  const { data, info } = await sharp(src).rotate().removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width: w, height: h, channels: ch } = info;
+  const flat = (get, n) => {
+    let sum = 0, sq = 0;
+    for (let i = 0; i < n; i++) { const v = get(i); sum += v; sq += v * v; }
+    const mean = sum / n;
+    return mean > 190 && Math.sqrt(Math.max(0, sq / n - mean * mean)) < 9;
+  };
+  const lum = (x, y) => { const o = (y * w + x) * ch; return (data[o] + data[o + 1] + data[o + 2]) / 3; };
+  const col = (x) => flat((i) => lum(x, i), h);
+  const row = (y) => flat((i) => lum(i, y), w);
+  // Walk in from an edge; thin divider lines (up to 3px) inside a strip
+  // don't end it, so a white strip + line + grey strip is cut as one.
+  const edge = (isFlat, limit) => {
+    let cut = 0, gap = 0;
+    for (let i = 0; i < limit; i++) {
+      if (isFlat(i)) { cut = i + 1; gap = 0; }
+      else if (++gap > 3) break;
+    }
+    return cut;
+  };
+  const l = edge((i) => col(i), w / 4), r = edge((i) => col(w - 1 - i), w / 4);
+  const t = edge((i) => row(i), h / 4), b = edge((i) => row(h - 1 - i), h / 4);
+  if (l + r + t + b < 4) return null;
+  return { left: l, top: t, width: w - l - r, height: h - t - b };
+}
+
+async function resized(src, id) {
+  if (!sharp) {
+    const url = src.startsWith(IMG_IN) ? "img/" + encodeURIComponent(src.slice(IMG_IN.length + 1)) : null;
+    return url ? { img: url, imgS: url } : null;
+  }
   mkdirSync(AUTO, { recursive: true });
+  const crop = await margins(src);
+  // A thin sliver (a badly cut screenshot) looks broken on a card: use the logo.
+  const size = crop || await sharp(src).rotate().metadata();
+  if (size.height < 150 || size.width / size.height > 2.5) throw new Error("photo is only a thin strip");
   const out = {};
   for (const [field, px] of [["imgS", 440], ["img", 800]]) {
     const name = `${id}-${px}.webp`;
-    await sharp(src).rotate()                         // respect the phone's orientation
-      .resize({ width: px, height: px, fit: "inside", withoutEnlargement: true })
-      .webp({ quality: 74 }).toFile(join(AUTO, name));
+    let img = sharp(src).rotate();                     // respect the phone's orientation
+    if (crop) img = img.extract(crop);
+    await img.resize({ width: px, height: px, fit: "inside", withoutEnlargement: true })
+      .webp({ quality: 78 }).toFile(join(AUTO, name));
     out[field] = `images/auto/${name}`;
   }
   return out;
@@ -179,12 +218,15 @@ for (const p of products) {
   let set = null;
   try {
     const named = uploadBySlug.get(p.id.replace(/-\d+$/, ""));
-    if (named) { set = await resized(named, p.id); fromUpload++; }
-    else if (photo && existsSync(join(IMG_IN, photo))) { set = await resized(photo, p.id); fromUpload++; }
+    if (named) { set = await resized(join(IMG_IN, named), p.id); fromUpload++; }
+    else if (photo && existsSync(join(IMG_IN, photo))) { set = await resized(join(IMG_IN, photo), p.id); fromUpload++; }
     else if (photo && existsSync(join(IMG_OUT, `${photo}-800.webp`)) && existsSync(join(IMG_OUT, `${photo}-440.webp`))) {
-      set = { img: `images/${photo}-800.webp`, imgS: `images/${photo}-440.webp` }; fromKey++;
+      // Already-sized photos: trimmed copies when sharp is there, else as they are.
+      set = (sharp && await resized(join(IMG_OUT, `${photo}-800.webp`), p.id))
+        || { img: `images/${photo}-800.webp`, imgS: `images/${photo}-440.webp` };
+      fromKey++;
     } else if (photo) warn(`"${p.name}": photo "${photo}" not found, showing the logo`);
-  } catch (e) { warn(`"${p.name}": photo could not be read (${e.message}), showing the logo`); }
+  } catch (e) { warn(`"${p.name}": photo not usable (${e.message}), showing the logo`); }
   if (!set) { set = { img: PLACEHOLDER, imgS: PLACEHOLDER }; none++; }
   Object.assign(p, set);
 }
