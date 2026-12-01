@@ -9,11 +9,11 @@ name = "ketogenesis"
 main = "src/index.js"
 compatibility_date = "2026-07-01"
 
-# Runs before every deploy — including Cloudflare's Git-integration
-# builds, which invoke `npx wrangler deploy`. It regenerates
-# public/menu.json and src/menu.js from tools/catalogue.xlsx, so the
-# whole update flow is: replace the .xlsx on GitHub, push, done. No CSV
-# step, no Python, no editing generated files by hand.
+# Runs before every deploy, including Cloudflare's Git-integration
+# builds, which invoke `npx wrangler deploy`. It builds the menu from
+# tools/catalogue.xlsx (public/menu.js for the page, src/menu.js for
+# Ask), resizes any photos uploaded to public/img, and copies the shared
+# search into src/. The update flow: replace the .xlsx on GitHub, done.
 [build]
 command = "npm install && node tools/build_menu.mjs"
 
