@@ -1,0 +1,16 @@
+{
+  "name": "ketogenesis",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "menu": "node tools/build_menu.mjs",
+    "dev": "npm run menu && wrangler dev",
+    "predeploy": "npm run menu",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.5",
+    "wrangler": "^4",
+    "xlsx": "^0.18.5"
+  }
+}

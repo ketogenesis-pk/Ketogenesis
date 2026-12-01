@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keto Genesis — Keto food in Bahria Town, Rawalpindi</title>
+<meta name="description" content="Keto breads, roti, sauces, meals and desserts from Keto Genesis in Bahria Town Phase 7, Rawalpindi. Browse the menu, check the macros, and order on WhatsApp.">
+<meta name="theme-color" content="#D42027">
+<meta property="og:title" content="Keto Genesis — The Fat Burning Fuel Factory">
+<meta property="og:description" content="Keto food in Bahria Town Phase 7, Rawalpindi. Browse the menu and order on WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.ketogenesis.shop/">
+<meta property="og:image" content="https://www.ketogenesis.shop/img/keto-mark.png">
+
+<!-- Tells Google which address is the real one, so ketogenesis.shop and
+     www.ketogenesis.shop are not treated as two copies of the same page. -->
+<link rel="canonical" href="https://www.ketogenesis.shop/">
+
+<!-- Business details for Google. This is data, not a script: the browser
+     never runs it, so the CSP (script-src 'self') does not block it. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FoodEstablishment",
+  "name": "Keto Genesis",
+  "slogan": "The Fat Burning Fuel Factory",
+  "description": "Keto breads, roti, sauces, meals and desserts made in Bahria Town Phase 7, Rawalpindi. Order on WhatsApp.",
+  "url": "https://www.ketogenesis.shop/",
+  "logo": "https://www.ketogenesis.shop/img/keto-mark.png",
+  "image": "https://www.ketogenesis.shop/img/keto-mark.png",
+  "telephone": "+92-321-5374880",
+  "email": "theketogurupk@gmail.com",
+  "priceRange": "PKR",
+  "servesCuisine": "Keto",
+  "foundingDate": "2020",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Bahria Town Phase 7",
+    "addressLocality": "Rawalpindi",
+    "addressRegion": "Punjab",
+    "addressCountry": "PK"
+  },
+  "areaServed": ["Rawalpindi", "Islamabad"]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+
+<!-- Set the theme BEFORE the page paints, so dark-mode visitors never see
+     a white flash. Must be a same-origin file, not an inline block: the
+     CSP below only allows script-src 'self', which silently blocks
+     inline scripts. See theme-init.js for details. -->
+<script src="theme-init.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="masthead">
+      <picture class="mark">
+        <source srcset="img/keto-mark.webp" type="image/webp">
+        <img src="img/keto-mark.png" alt="" width="72" height="40" fetchpriority="high">
+      </picture>
+      <div class="titles">
+        <h1 class="brand">Keto <em>Genesis</em></h1>
+        <p class="tag"><b>The Fat Burning Fuel Factory</b><br>
+           Since 2020 &middot; Bahria Town Phase 7, Rawalpindi</p>
+      </div>
+      <button class="theme" id="theme" type="button"
+              aria-label="Switch between light and dark mode" title="Toggle dark mode">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20">
+          <circle cx="12" cy="12" r="4.5" fill="currentColor"/>
+          <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/>
+            <line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/>
+            <line x1="4.2" y1="4.2" x2="6" y2="6"/><line x1="18" y1="18" x2="19.8" y2="19.8"/>
+            <line x1="19.8" y1="4.2" x2="18" y2="6"/><line x1="6" y1="18" x2="4.2" y2="19.8"/>
+          </g>
+        </svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20">
+          <path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+</div>
+
+<div class="askbar">
+  <div class="wrap">
+    <div class="field">
+      <input type="search" id="q" placeholder="Search the menu, or ask a question"
+             autocomplete="off" enterkeyhint="search"
+             aria-label="Search the menu or ask a question">
+      <button class="ask" id="askBtn" disabled>Ask</button>
+    </div>
+    <p class="hint" id="hint">Type to filter the menu instantly.</p>
+    <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+  </div>
+</div>
+
+<main class="wrap-wide">
+  <div id="answer" aria-live="polite"></div>
+
+  <!-- Count on the left, sort on the right. Deliberately NOT in the
+       sticky bar above: that bar already costs a chunk of a phone screen
+       and every row added to it pushes the menu further down. -->
+  <div class="results">
+    <p class="count" id="count"></p>
+    <label class="sort" for="sort">
+      <span>Sort</span>
+      <!-- The first option's label is rewritten by render(): "Best match"
+           while a search is filtering, "Menu order" otherwise. Sorting by
+           price throws relevance away, so the default has to say what it
+           is actually doing at the time. -->
+      <select id="sort">
+        <option value="default">Menu order</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+      </select>
+    </label>
+  </div>
+
+  <div id="list"></div>
+
+  <footer>
+    <p>Prices in Pakistani Rupees. Orders are confirmed on WhatsApp, where we
+       sort out delivery and payment with you directly.</p>
+    <p>Questions? <a id="waPlain" href="#">Message us on WhatsApp</a>
+       or call <a href="tel:+923215374880">+92 321 5374880</a>.</p>
+    <p class="meta">Open 9:00 am &ndash; 5:00 pm</p>
+  </footer>
+</main>
+
+<div class="bar" id="bar">
+  <div class="wrap">
+
+    <!-- Review panel. Collapsed by default: the bar's job is to stay out of
+         the way until someone wants to check what they have picked. -->
+    <div class="panel" id="panel" hidden>
+      <ul class="lines" id="lines"></ul>
+    </div>
+
+    <!-- Shown right after "Order on WhatsApp". The cart is emptied at that
+         moment so a returning customer starts fresh, and this is the way
+         back if WhatsApp never opened or they did not press Send. -->
+    <div class="sent" id="sent" role="status" hidden>
+      <p class="senttext">Your order is in WhatsApp. Press <b>Send</b> there to place it.</p>
+      <div class="sentacts">
+        <button class="restore" id="restore" type="button">Didn't send? Restore order</button>
+        <button class="dismiss" id="dismiss" type="button" aria-label="Close">&times;</button>
+      </div>
+    </div>
+
+    <div class="barrow" id="barrow">
+      <button class="tally" id="tally" type="button"
+              aria-expanded="false" aria-controls="panel">
+        <span class="tallytext">
+          <span class="n" id="cartN"></span>
+          <span class="t" id="cartT"></span>
+        </span>
+        <svg class="caret" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16">
+          <path d="M6 15l6-6 6 6" fill="none" stroke="currentColor"
+                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button class="clear" id="clear">Clear</button>
+      <a class="go" id="go" href="#">Order on WhatsApp</a>
+    </div>
+
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
