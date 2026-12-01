@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keto Genesis — Keto food in Bahria Town, Rawalpindi</title>
-<meta name="description" content="Keto breads, roti, sauces, meals and desserts from Keto Genesis in Bahria Town Phase 7, Rawalpindi. Browse the menu, check the macros, and order on WhatsApp.">
-<meta name="theme-color" content="#D42027">
+<meta name="description" content="Sugar-free, low-carb keto breads, roti, cakes, pizzas, ice creams and sauces from Keto Genesis in Bahria Town Phase 7, Rawalpindi. Delivery in Rawalpindi and Islamabad. Pre-order on WhatsApp.">
+<meta name="theme-color" content="#111111">
 <meta property="og:title" content="Keto Genesis — The Fat Burning Fuel Factory">
 <meta property="og:description" content="Keto food in Bahria Town Phase 7, Rawalpindi. Browse the menu and order on WhatsApp.">
 <meta property="og:type" content="website">
@@ -17,14 +17,15 @@
 <link rel="canonical" href="https://www.ketogenesis.shop/">
 
 <!-- Business details for Google. This is data, not a script: the browser
-     never runs it, so the CSP (script-src 'self') does not block it. -->
+     never runs it, so the CSP (script-src 'self') does not block it.
+     Keep it in step with the "Visit / contact" card further down. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "FoodEstablishment",
   "name": "Keto Genesis",
   "slogan": "The Fat Burning Fuel Factory",
-  "description": "Keto breads, roti, sauces, meals and desserts made in Bahria Town Phase 7, Rawalpindi. Order on WhatsApp.",
+  "description": "Sugar-free, low-carb keto breads, roti, cakes, pizzas, ice creams and sauces, made to order in Bahria Town Phase 7, Rawalpindi. Order on WhatsApp.",
   "url": "https://www.ketogenesis.shop/",
   "logo": "https://www.ketogenesis.shop/img/keto-mark.png",
   "image": "https://www.ketogenesis.shop/img/keto-mark.png",
@@ -33,9 +34,13 @@
   "priceRange": "PKR",
   "servesCuisine": "Keto",
   "foundingDate": "2020",
+  "paymentAccepted": "Easypaisa, JazzCash",
+  "openingHours": "Mo-Su 09:00-17:00",
+  "hasMap": "https://maps.app.goo.gl/HyJ6GvAzaLGU71dy5",
+  "sameAs": ["https://www.instagram.com/ketogenesiss"],
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Bahria Town Phase 7",
+    "streetAddress": "1149 Road C, Bahria Town Phase 7",
     "addressLocality": "Rawalpindi",
     "addressRegion": "Punjab",
     "addressCountry": "PK"
@@ -44,55 +49,102 @@
 }
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Self-hosted fonts (public/fonts). Preloading the two the first screen
+     needs means they arrive with the page instead of after the CSS has
+     been read, so the text appears in its real face sooner. -->
+<link rel="preload" href="fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 
-<!-- Set the theme BEFORE the page paints, so dark-mode visitors never see
-     a white flash. Must be a same-origin file, not an inline block: the
-     CSP below only allows script-src 'self', which silently blocks
-     inline scripts. See theme-init.js for details. -->
+<!-- Set the theme BEFORE the page paints. Same-origin file, not inline:
+     the CSP only allows script-src 'self'. See theme-init.js. -->
 <script src="theme-init.js"></script>
 </head>
 <body>
 
-<div class="wrap">
-  <header>
-    <div class="masthead">
-      <picture class="mark">
-        <source srcset="img/keto-mark.webp" type="image/webp">
-        <img src="img/keto-mark.png" alt="" width="72" height="40" fetchpriority="high">
-      </picture>
-      <div class="titles">
-        <h1 class="brand">Keto <em>Genesis</em></h1>
-        <p class="tag"><b>The Fat Burning Fuel Factory</b><br>
-           Since 2020 &middot; Bahria Town Phase 7, Rawalpindi</p>
-      </div>
-      <button class="theme" id="theme" type="button"
-              aria-label="Switch between light and dark mode" title="Toggle dark mode">
-        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20">
-          <circle cx="12" cy="12" r="4.5" fill="currentColor"/>
-          <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/>
-            <line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/>
-            <line x1="4.2" y1="4.2" x2="6" y2="6"/><line x1="18" y1="18" x2="19.8" y2="19.8"/>
-            <line x1="19.8" y1="4.2" x2="18" y2="6"/><line x1="6" y1="18" x2="4.2" y2="19.8"/>
-          </g>
-        </svg>
-        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20">
-          <path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
-        </svg>
-      </button>
+<!-- Decorative: every claim here is also stated in plain text below, so
+     screen readers skip it rather than hearing it twice. -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Zero sugar <b>✦</b> Low carb <b>✦</b> Baked fresh to order <b>✦</b> Rawalpindi &amp; Islamabad <b>✦</b> Free delivery over Rs 8,090 <b>✦</b> Rated 4.9 on Google <b>✦</b></span>
+    <span>Zero sugar <b>✦</b> Low carb <b>✦</b> Baked fresh to order <b>✦</b> Rawalpindi &amp; Islamabad <b>✦</b> Free delivery over Rs 8,090 <b>✦</b> Rated 4.9 on Google <b>✦</b></span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap head-row">
+    <a class="brand" href="#top" aria-label="Keto Genesis, back to top">
+      <span class="brand-logo">
+        <picture>
+          <source srcset="img/keto-mark.webp" type="image/webp">
+          <img src="img/keto-mark.png" alt="" width="72" height="40">
+        </picture>
+      </span>
+      <span class="brand-text">
+        <strong>Keto Genesis</strong>
+        <small>The Fat Burning Fuel Factory</small>
+      </span>
+    </a>
+    <a class="phone-link" href="tel:+923215374880">0321-5374880</a>
+    <button class="theme" id="theme" type="button"
+            aria-label="Switch between light and dark mode" title="Switch light / dark">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20">
+        <circle cx="12" cy="12" r="4.5" fill="currentColor"/>
+        <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/>
+          <line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/>
+          <line x1="4.2" y1="4.2" x2="6" y2="6"/><line x1="18" y1="18" x2="19.8" y2="19.8"/>
+          <line x1="19.8" y1="4.2" x2="18" y2="6"/><line x1="6" y1="18" x2="4.2" y2="19.8"/>
+        </g>
+      </svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20">
+        <path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<section class="hero wrap-wide" id="top">
+  <div class="hero-copy">
+    <p class="kicker">Rawalpindi · Islamabad · Since 2020</p>
+    <h1>All the flavour. None of the <span class="strike">sugar</span>. <em>Zero</em> regrets.</h1>
+    <p class="hero-sub">Keto breads, roti, cakes, pizzas, ice creams and sauces, made fresh
+       in Bahria Town Phase 7 against your order. No sugar, low carb, no boring food.</p>
+    <p class="hero-note">Everything is <strong>pre-ordered a day ahead</strong>: order today, delivered tomorrow.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#menu">See the menu</a>
+      <a class="btn btn-wa" id="waHero" href="https://wa.me/923215374880">Chat on WhatsApp</a>
     </div>
-  </header>
+    <a class="rating" href="https://maps.app.goo.gl/HyJ6GvAzaLGU71dy5" rel="noopener">
+      <b>4.9 ★</b> on Google reviews
+    </a>
+  </div>
+
+  <!-- Laptop-only photo collage. Its size is fixed in CSS before any photo
+       arrives, so filling it moves nothing (no layout shift), and app.js
+       only fills it on wide screens, so phones never download these. -->
+  <div class="collage" id="collage" aria-hidden="true">
+    <svg class="stamp" viewBox="0 0 120 120" width="118" height="118">
+      <defs><path id="stampCircle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+      <circle cx="60" cy="60" r="58" fill="#800000"/>
+      <circle cx="60" cy="60" r="57" fill="none" stroke="#FFF6E8" stroke-width="2"/>
+      <text font-size="12.5" font-weight="800" letter-spacing="2.5" fill="#FFF6E8" font-family="Archivo, sans-serif"><textPath href="#stampCircle">FAT BURNING FUEL FACTORY ★ EST. 2020 ★ </textPath></text>
+      <text x="60" y="56" text-anchor="middle" font-size="15" font-weight="900" fill="#FFF6E8" font-family="Fraunces, Georgia, serif">KETO</text>
+      <text x="60" y="74" text-anchor="middle" font-size="15" font-weight="900" fill="#FFF6E8" font-family="Fraunces, Georgia, serif">GENESIS</text>
+    </svg>
+  </div>
+</section>
+
+<div class="board-head wrap-wide" id="menu">
+  <h2>The Menu Board</h2>
+  <p>Baked fresh to order · prices in Pakistani Rupees</p>
 </div>
 
 <div class="askbar">
   <div class="wrap">
     <div class="field">
-      <input type="search" id="q" placeholder="Search the menu, or ask a question"
+      <input type="search" id="q" placeholder="Search pizza, brownies, bread…"
              autocomplete="off" enterkeyhint="search"
              aria-label="Search the menu or ask a question">
       <button class="ask" id="askBtn" disabled>Ask</button>
@@ -113,9 +165,7 @@
     <label class="sort" for="sort">
       <span>Sort</span>
       <!-- The first option's label is rewritten by render(): "Best match"
-           while a search is filtering, "Menu order" otherwise. Sorting by
-           price throws relevance away, so the default has to say what it
-           is actually doing at the time. -->
+           while a search is filtering, "Menu order" otherwise. -->
       <select id="sort">
         <option value="default">Menu order</option>
         <option value="price-asc">Price: low to high</option>
@@ -126,14 +176,57 @@
 
   <div id="list"></div>
 
-  <footer>
-    <p>Prices in Pakistani Rupees. Orders are confirmed on WhatsApp, where we
-       sort out delivery and payment with you directly.</p>
-    <p>Questions? <a id="waPlain" href="#">Message us on WhatsApp</a>
-       or call <a href="tel:+923215374880">+92 321 5374880</a>.</p>
-    <p class="meta">Open 9:00 am &ndash; 5:00 pm</p>
-  </footer>
+  <section class="how" aria-labelledby="howTitle">
+    <h2 id="howTitle">How ordering works</h2>
+    <ol class="steps">
+      <li class="step"><span class="num">01</span><h3>Pick your food</h3>
+        <p>Add what you like to your order. Prices are exactly as listed.</p></li>
+      <li class="step"><span class="num">02</span><h3>Send it on WhatsApp</h3>
+        <p>One tap sends your order to us. We confirm it and the exact delivery charge for your area.</p></li>
+      <li class="step"><span class="num">03</span><h3>Pay online</h3>
+        <p>Easypaisa or JazzCash to Asif Jamil Akhtar, 0321-5374880. Send the screenshot in the chat.</p></li>
+      <li class="step"><span class="num">04</span><h3>Delivered next day</h3>
+        <p>Everything is made fresh against your pre-order and delivered the next day.</p></li>
+    </ol>
+  </section>
+
+  <section class="info-cards" aria-label="Delivery, payment and contact">
+    <div class="card">
+      <h3>Delivery charges</h3>
+      <!-- Filled from DELIVERY in config.js, so the numbers here and in the
+           order panel can never disagree. -->
+      <ul id="deliveryList"></ul>
+    </div>
+    <div class="card">
+      <h3>Payment</h3>
+      <ul>
+        <li>Online payment only</li>
+        <li>Easypaisa / JazzCash</li>
+        <li>Account title: Asif Jamil Akhtar, 0321-5374880</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Visit / contact</h3>
+      <ul>
+        <li>1149 Road C, Bahria Town Phase 7, Rawalpindi</li>
+        <li>Open daily, 9:00 am to 5:00 pm</li>
+        <li>WhatsApp: <a id="waPlain" href="https://wa.me/923215374880">0321-5374880</a>
+            · call <a href="tel:+923215374880">+92 321 5374880</a></li>
+        <li><a href="https://maps.app.goo.gl/HyJ6GvAzaLGU71dy5" rel="noopener">Find us on Google Maps</a></li>
+      </ul>
+    </div>
+  </section>
 </main>
+
+<footer class="site-footer">
+  <p class="foot-name">Keto Genesis</p>
+  <p>The Fat Burning Fuel Factory · Sugar-free · Low-carb · Made fresh to order · Since 2020</p>
+  <p class="foot-links">
+    <a href="https://wa.me/c/923215374880" rel="noopener">WhatsApp catalogue</a> ·
+    <a href="https://www.instagram.com/ketogenesiss" rel="noopener">Instagram</a> ·
+    <a href="https://maps.app.goo.gl/HyJ6GvAzaLGU71dy5" rel="noopener">Google Maps</a>
+  </p>
+</footer>
 
 <div class="bar" id="bar">
   <div class="wrap">
@@ -142,6 +235,29 @@
          the way until someone wants to check what they have picked. -->
     <div class="panel" id="panel" hidden>
       <ul class="lines" id="lines"></ul>
+
+      <div class="ship" id="ship">
+        <p id="shipText"></p>
+        <div class="ship-track"><div class="ship-fill" id="shipFill"></div></div>
+      </div>
+
+      <div class="cust">
+        <label>Your name
+          <input id="custName" autocomplete="name" maxlength="60">
+        </label>
+        <label>Delivery area
+          <select id="custArea"></select>
+        </label>
+        <label class="wide">Address
+          <textarea id="custAddress" rows="2" autocomplete="street-address" maxlength="300"></textarea>
+        </label>
+      </div>
+
+      <div class="totals">
+        <div><span>Subtotal</span><span id="subT"></span></div>
+        <div><span>Delivery</span><span id="delT"></span></div>
+        <p class="tnote" id="delNote"></p>
+      </div>
     </div>
 
     <!-- Shown right after "Order on WhatsApp". The cart is emptied at that

@@ -1,9 +1,15 @@
+# Fonts are self-hosted in /fonts, so nothing from Google is allowed.
 # Sent with every response. connect-src is 'self' because the Ask
 # endpoint lives on this same origin — nothing external to allow.
 
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https:; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=()
+
+# Fonts never change once deployed (a new design ships new files), so
+# browsers may keep them for a year instead of re-checking every visit.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

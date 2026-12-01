@@ -67,13 +67,8 @@ function initTheme() {
     try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
   });
 
-  // Follow the OS only while no manual choice is stored.
-  try {
-    const mq = matchMedia("(prefers-color-scheme: dark)");
-    mq.addEventListener("change", (e) => {
-      if (!localStorage.getItem("theme")) apply(e.matches);
-    });
-  } catch {}
+  // No OS-following: the dark bakehouse look is the brand default (see
+  // theme-init.js), and the light theme is a choice the visitor makes.
 }
 
 /* ---------- boot ---------- */
@@ -103,6 +98,9 @@ async function boot() {
   $("askBtn").hidden = !CFG_ASK;
   setHint(false);
   $("waPlain").href = `https://wa.me/${CFG_NUMBER}`;
+  $("waHero").href = `https://wa.me/${CFG_NUMBER}`;
+  initDelivery();
+  fillCollage();
 
   // Came back after sending: offer the way back instead of a refilled cart.
   if (cart.length === 0 && loadLast()) $("sent").hidden = false;
@@ -373,19 +371,22 @@ const PLACEHOLDER = "img/placeholder.webp";
    (PageSpeed's "LCP"), so it loads straight away at high priority; the
    rest stay lazy and load as they scroll into view. */
 function card(m, i) {
-  const load = i === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
+  // The first two photos are on screen at load, so they skip lazy
+  // loading. No fetchpriority boost: the hero headline is the largest
+  // thing on the first screen now, and the fonts matter more than these.
+  const load = i < 2 ? 'loading="eager"' : 'loading="lazy"';
   const src = m.image_sm
     ? `src="${esc(m.image_sm)}" srcset="${esc(m.image_sm)} 240w, ${esc(m.image)} 720w"
-       sizes="(min-width:600px) 460px, 76px"`
+       sizes="(min-width:900px) 340px, (min-width:600px) 300px, 80px"`
     : `src="${esc(m.image || "")}"`;
   const img = m.image
-    ? `<img class="thumb" ${src} alt="${esc(m.name)}" ${load}>`
-    : `<img class="thumb ph" src="${PLACEHOLDER}" alt="" ${load}>`;
+    ? `<img class="thumb" ${src} alt="${esc(m.name)}" ${load} decoding="async">`
+    : `<img class="thumb ph" src="${PLACEHOLDER}" alt="" ${load} decoding="async">`;
   return `<article class="item">
-  ${img}
+  <div class="media">${img}<span class="price" aria-hidden="true">${rs(m.price)}</span></div>
   <div class="body">
     <div class="row">
-      <h2 class="name">${esc(m.name)}</h2>
+      <h3 class="name">${esc(m.name)}</h3>
       <span class="price">${rs(m.price)}</span>
     </div>
     ${m.desc ? `<p class="desc">${esc(m.desc)}</p>` : ""}
@@ -394,6 +395,74 @@ function card(m, i) {
             data-price="${m.price}">Add to order</button>
   </div>
 </article>`;
+}
+
+/* ---------- delivery ----------
+   Areas and charges come from DELIVERY in config.js. The quote is a
+   range ("Rs 200 to Rs 300"): the exact charge is confirmed on WhatsApp,
+   and the message says so, so nobody is held to a number the site
+   guessed. */
+const DLV = (typeof DELIVERY === "object" && DELIVERY && Array.isArray(DELIVERY.areas))
+  ? DELIVERY : { freeOver: 0, areas: [] };
+const CUST_KEY = "customer";
+
+function areaById(id) { return DLV.areas.find((a) => a.id === id) || DLV.areas[0]; }
+
+function deliveryQuote(sub, area) {
+  if (!sub) return { line: "", note: "" };
+  if (DLV.freeOver && sub > DLV.freeOver)
+    return { line: "FREE", note: `Orders over ${rs(DLV.freeOver)} get free delivery.` };
+  if (!area || area.min == null)
+    return { line: "To confirm", note: "We'll confirm the delivery charge for your area on WhatsApp." };
+  return { line: `${rs(area.min)} to ${rs(area.max)}`,
+           note: "The exact charge for your area is confirmed on WhatsApp before payment." };
+}
+
+function initDelivery() {
+  $("custArea").innerHTML = DLV.areas.map((a) =>
+    `<option value="${esc(a.id)}">${esc(a.label)}</option>`).join("");
+  $("deliveryList").innerHTML = DLV.areas.map((a) => a.min == null
+      ? `<li>${esc(a.label)}: confirmed on WhatsApp</li>`
+      : `<li>${esc(a.label)}: ${rs(a.min)} to ${rs(a.max)}</li>`).join("")
+    + (DLV.freeOver ? `<li>Orders over ${rs(DLV.freeOver)}: FREE delivery</li>` : "");
+
+  // Remembered on this phone only, so a returning customer does not
+  // retype their address. Never sent anywhere except inside their own
+  // WhatsApp message.
+  try {
+    const c = JSON.parse(localStorage.getItem(CUST_KEY) || "{}");
+    if (typeof c.name === "string") $("custName").value = c.name.slice(0, 60);
+    if (typeof c.address === "string") $("custAddress").value = c.address.slice(0, 300);
+    if (DLV.areas.some((a) => a.id === c.area)) $("custArea").value = c.area;
+  } catch {}
+
+  for (const id of ["custName", "custArea", "custAddress"]) {
+    $(id).addEventListener("input", () => {
+      try {
+        localStorage.setItem(CUST_KEY, JSON.stringify({
+          name: $("custName").value, area: $("custArea").value, address: $("custAddress").value }));
+      } catch {}
+      renderCart();
+    });
+  }
+}
+
+/* ---------- laptop photo collage ----------
+   Only on wide screens, and only after the menu is in, so phones never
+   download these. The collage box already has its final size in CSS. */
+function fillCollage() {
+  if (!matchMedia("(min-width:900px)").matches) return;
+  const withPhoto = MENU.filter((m) => m.image);
+  const picks = [];
+  for (const re of [/pizza/i, /chocolate|cake/i, /bread|roti/i]) {
+    const hit = withPhoto.find((m) => re.test(m.name) && !picks.includes(m));
+    if (hit) picks.push(hit);
+  }
+  for (const m of withPhoto) if (picks.length < 3 && !picks.includes(m)) picks.push(m);
+  $("collage").insertAdjacentHTML("afterbegin", picks.slice(0, 3).map((m, i) =>
+    `<figure class="photo p${i + 1}"><img src="${esc(m.image)}" alt="" decoding="async"
+       ${i ? 'fetchpriority="low"' : ""}><figcaption>${esc(m.name)} · ${rs(m.price)}</figcaption></figure>`
+  ).join(""));
 }
 
 /* Distinguishing a search from a question.
@@ -617,14 +686,40 @@ function renderCart() {
   // bar as it slides away.
   if (!n) setPanel(false);
 
+  const area = areaById($("custArea").value);
+  const quote = deliveryQuote(total, area);
+  $("subT").textContent = rs(total);
+  $("delT").textContent = quote.line;
+  $("delNote").textContent = quote.note;
+  renderShip(total);
+
+  const name = $("custName").value.trim();
+  const address = $("custAddress").value.trim();
   const lines = cart.map((c) => `- ${c.name} x${c.qty} — ${rs(c.qty * c.price)}`);
   const text = "Assalam o Alaikum! I'd like to place this order:\n\n"
-    + lines.join("\n") + `\nTotal: ${rs(total)}`;
+    + lines.join("\n") + `\n\nSubtotal: ${rs(total)}`
+    + (area ? `\nDelivery (${area.label}): ${quote.line}` : "")
+    + "\nPre-order for tomorrow, please."
+    + (name ? `\nName: ${name}` : "")
+    + (address ? `\nAddress: ${address}` : "");
   $("go").href = `https://wa.me/${CFG_NUMBER}?text=${encodeURIComponent(text)}`;
 
   // Every mutation path ends here, so this is the one place that needs to
   // persist. Keeping it single-sited is why no caller has to remember to.
   saveCart();
+}
+
+function renderShip(sub) {
+  const box = $("ship");
+  if (!DLV.freeOver) { box.hidden = true; return; }
+  const free = sub > DLV.freeOver;
+  box.classList.toggle("free", free);
+  // Set through the CSSOM, which the CSP allows (a style="" attribute in
+  // markup would be blocked by style-src 'self').
+  $("shipFill").style.width = (free ? 100 : Math.min(100, Math.round(sub / DLV.freeOver * 100))) + "%";
+  $("shipText").textContent = free
+    ? "FREE delivery unlocked."
+    : `Add ${rs(DLV.freeOver - sub + 1)} more for FREE delivery.`;
 }
 
 /* ---------- ask ----------

@@ -10,3 +10,15 @@ const ORDER_NUMBER = "923215374880";
 // sync when the domain changes.
 // Set it to "" to hide the Ask button; browsing and search still work.
 const ASK_URL = "/ask";
+
+// Delivery charges shown in the order panel and the "Delivery" card.
+// min/max are the range quoted to the customer; null means "we'll tell
+// you on WhatsApp". Orders ABOVE freeOver get free delivery.
+const DELIVERY = {
+  freeOver: 8090,
+  areas: [
+    { id: "rawalpindi", label: "Rawalpindi (around Bahria Town)", min: 200, max: 300 },
+    { id: "islamabad",  label: "Islamabad",                       min: 450, max: 650 },
+    { id: "other",      label: "Other / ask on WhatsApp",         min: null, max: null },
+  ],
+};
