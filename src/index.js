@@ -9,17 +9,22 @@
  * must never be shipped to a browser.
  *
  * Flow:  POST /ask  { q: "kuch meetha hai?" }
- *        -> retrieve every item that matches, return them all for the
- *           page to show, and ground the model's answer on the top 5
- *        -> ask the selected provider (Cerebras or Gemini) to answer
- *           using ONLY those grounding items
- *        -> { answer, items }
+ *        -> rank every product with the website's own search
+ *           (public/search.js), return the matches' ids for the page to
+ *           show, and ground the model's answer on the top 5
+ *        -> ask the selected provider (Groq, Cerebras or Gemini) to
+ *           answer using ONLY the menu and those items
+ *        -> { answer, ids }
  *
  * Only the retrieved items go into the prompt, never the whole menu.
  * That keeps each call small and well inside the free-tier context cap.
  */
 
+// Both GENERATED on every deploy by tools/build_worker_menu.mjs, from
+// public/menu.js and public/search.js, so this endpoint always answers
+// from the same products, prices and search as the website itself.
 import MENU from "./menu.js";
+import { kgRank } from "./search.js";
 
 /* ---------- provider switch ----------
    Which LLM backend answers /ask. Three are wired up:
@@ -113,46 +118,45 @@ function systemPrompt(env) {
     ? `+${raw.slice(0, 2)} ${raw.slice(2, 5)} ${raw.slice(5)}`
     : `+${raw}`;
 
+  // The pizza example quotes a REAL name and price from the current menu,
+  // so the example can never teach the model a price that has since
+  // changed (the old one said Rs 1,400 long after the pizza cost more).
+  const pz = MENU.find((m) => !m.oos && /pizza/i.test(m.name));
+  const pizzaLine = pz
+    ? `Ji haan, ${pz.name} Rs ${pz.price.toLocaleString("en-PK")} ka hai. Cart mein add karke "Place order on WhatsApp" tap kar dein.`
+    : `Is waqt pizza available nahi hai. WhatsApp par ${pretty} pe confirm kar lein.`;
+
+  /* Business facts below are the ones the website itself states (the
+     Delivery charges, Payment and Visit cards in public/index.html, and
+     the constants at the top of public/app.js). Change them together. */
   return `You are the assistant on the Keto Genesis website. You help customers understand the menu and then hand them over to the team.
 
 ## About the business — you may state any of this freely
-- Keto Genesis, "The Fat Burning Fuel Factory", trading since 2020.
-- A keto food producer in Bahria Town Phase 7, Rawalpindi.
-- Open 9:00 am to 5:00 pm.
-- WhatsApp and phone: ${pretty}. This is the number for orders, for
-  speaking to a person, and for anything you cannot answer.
-- To order, a customer adds items on this page and taps "Order on
-  WhatsApp", which opens a chat with their order already typed out.
+- Keto Genesis, "The Fat Burning Fuel Factory", trading since 2020. Sugar-free, low-carb keto food.
+- Kitchen at 1149 Road C, Bahria Town Phase 7, Rawalpindi. Open daily, 9:00 am to 5:00 pm.
+- WhatsApp and phone: ${pretty}. This is the number for orders, for speaking to a person, and for anything you cannot answer.
+- Everything is made to order and must be pre-ordered a day ahead: order today, delivered tomorrow.
+- To order, a customer adds items to the cart on this page and taps "Place order on WhatsApp", which opens a chat with the order already typed out.
+- Delivery charges: Rawalpindi (around Bahria Town) Rs 200 to Rs 300; Islamabad Rs 450 to Rs 650. Orders of Rs 8,000 or above get free delivery. Other cities pay shipping; on orders of Rs 8,000 or above, shipping is covered up to Rs 700. The exact charge is confirmed on WhatsApp.
+- Orders above Rs 5,000 and below Rs 8,000 get Rs 200 off.
+- Payment is online only, by Easypaisa or JazzCash to Asif Jamil Akhtar, 0321-5374880, before delivery.
 
 ## About products — strict
 The customer's message contains two lists.
-- FULL MENU: every product we sell, with its price and category. This
-  is the complete, always-present list of what exists. You may state
-  any name, price, or category from it freely.
-- DETAIL ON LIKELY MATCHES: fuller description and macros for whichever
-  items most likely answer this question. This is the ONLY source for
-  descriptions, ingredients, or macros — never invent one, even for an
-  item you can see in FULL MENU but that has no entry here.
-- If what the customer is asking about isn't in FULL MENU at all, say
-  you don't think we carry it and point them to WhatsApp to confirm.
-- If it's in FULL MENU but has no entry in DETAIL ON LIKELY MATCHES,
-  confirm it exists and its price, but say you don't have the exact
-  description or macros to hand and suggest WhatsApp for specifics.
+- FULL MENU: every product with its price and category. Products marked OUT OF STOCK cannot be ordered right now. You may state any name, price or category from this list freely.
+- DETAIL ON LIKELY MATCHES: fuller description, ingredients and macros for whichever items most likely answer this question. This is the ONLY source for descriptions, ingredients or macros. Never invent one, even for an item you can see in FULL MENU but that has no entry here.
+- If what the customer asks about is not in FULL MENU at all, say you don't think we carry it and point them to WhatsApp to confirm.
+- If it is in FULL MENU but has no entry in DETAIL ON LIKELY MATCHES, confirm it exists and its price, but say you don't have the exact details to hand and suggest WhatsApp.
+- If it is OUT OF STOCK, say so plainly, and mention an in-stock alternative from FULL MENU if there is a close one.
+- Never say a product is gluten-free, sugar-free, diabetic-friendly or safe for any health condition unless DETAIL ON LIKELY MATCHES says so for that product. For allergies or medical questions, point them to WhatsApp.
 
 ## Things only the team can confirm
-Delivery areas, delivery times, stock on a given day, custom orders,
-bulk pricing, and payment. For any of these, give the WhatsApp number
-and suggest they message.
+The exact delivery charge for an address, delivery times, stock on a given day, custom or bulk orders. For these, give the WhatsApp number and suggest they message.
 
 ## Style
 - Under 60 words. This is a website, not an email.
-- Match the language of the CUSTOMER'S MESSAGE only: English, Urdu, or
-  Roman Urdu. The product list often contains Roman Urdu product names;
-  that is not a signal about which language to reply in. If the customer
-  writes in English, reply in English even when every product name in
-  the list is Roman Urdu.
-- Product names are never translated. Write each one exactly as it
-  appears in the list, whatever language the rest of your reply is in.
+- Match the language of the CUSTOMER'S MESSAGE only: English, Urdu, or Roman Urdu. Product names in the list are not a signal about which language to reply in.
+- Product names are never translated. Write each one exactly as it appears in the list.
 - Write prices as "Rs 2,800", with the comma.
 - Plain text only. No markdown, no bullet lists, no links.
 - Warm and brief. Never push a sale.
@@ -160,247 +164,53 @@ and suggest they message.
 ## Examples
 
 Customer: what is your whatsapp number
-You: You can reach us on WhatsApp at ${pretty}. We are open 9:00 am to 5:00 pm and happy to help with anything.
-
-Customer: I want to talk to someone
-You: Of course. Message us on WhatsApp at ${pretty} between 9:00 am and 5:00 pm and one of the team will reply.
+You: You can reach us on WhatsApp at ${pretty}. We are open daily, 9:00 am to 5:00 pm, and happy to help.
 
 Customer: do you deliver to G-11
-You: Delivery areas are best confirmed by the team. Message us on WhatsApp at ${pretty} and they will let you know right away.
+You: Yes, we deliver in Islamabad. It is usually Rs 450 to Rs 650, and free on orders of Rs 8,000 or above. The team will confirm the exact charge on WhatsApp.
 
 Customer: kya aap ke paas pizza hai
-You: Ji haan, Keto Pizza Rs 1,400 ka hai. Add karke "Order on WhatsApp" tap kar dein.
+You: ${pizzaLine}
 
-Customer: do you have pasta
-You: I am not sure we have pasta. Have a look through the menu, or message us on WhatsApp at ${pretty} and the team will confirm.`;
+Customer: can I get it today
+You: Everything is made fresh to order, so it needs to be pre-ordered a day ahead. Order today and it is delivered tomorrow.`;
 }
 
 /* ---------- retrieval ----------
-   The same scoring as scoreItem() in public/app.js, with one deliberate
-   difference. The page collapses the four cross-listed products into one
-   card each, so it would lose the other copy's words from its search
-   index; it keeps them in an `alt` field and adds that field to its
-   haystack. This side has no such problem — it scores the raw catalogue,
-   where both copies are present already — so there is no `alt` here and
-   there should not be.
-
-   The two are therefore not textually identical, and that is fine. What
-   must hold is that they surface the SAME PRODUCTS for the same query:
-   if that drifts, typing a query and pressing Ask start showing
-   different items, which reads as a bug to a customer. Anything that
-   changes one scorer needs re-checking against the other.            */
-const STOPWORDS = new Set([
-  "aap", "aapka", "about", "above", "acha", "achi", "after", "again",
-  "against", "agar", "alaikum", "all", "and", "any", "anyone", "anything",
-  "apka", "are", "aren", "ask", "assalam", "aur", "availability",
-  "available", "baji", "bata", "batao", "because", "been", "before",
-  "being", "below", "between", "bhai", "bhej", "both", "but", "buy",
-  "buying", "can", "chahie", "chahiye", "cost", "costs", "couldn", "dedo",
-  "deliver", "delivery", "dena", "deni", "did", "didn", "does", "doesn",
-  "doing", "don", "down", "during", "each", "everything", "few", "for",
-  "from", "further", "get", "give", "got", "had", "hadn", "hai", "hain",
-  "hamara", "hamari", "has", "hasn", "have", "haven", "having", "hello",
-  "her", "here", "hers", "herself", "hey", "him", "himself", "his", "hoga",
-  "hogi", "hoon", "hota", "hoti", "how", "hum", "into", "isn", "its",
-  "itself", "just", "kab", "kahan", "kaisa", "kaise", "kar", "karo",
-  "kaun", "kaunsa", "kia", "kindly", "kitna", "kitne", "kitni", "know",
-  "koi", "konsa", "kuch", "kuchh", "kya", "lekin", "lena", "leni", "look",
-  "looking", "madam", "main", "many", "mein", "mera", "meri", "mightn",
-  "mil", "milega", "milegi", "milta", "milti", "more", "most", "much",
-  "mujhe", "mustn", "myself", "nahi", "nahin", "need", "needn", "needs",
-  "nor", "not", "now", "off", "once", "only", "order", "ordering",
-  "orders", "other", "our", "ours", "ourselves", "out", "over", "own",
-  "phir", "please", "price", "prices", "pricing", "purchase", "question",
-  "raha", "rahi", "rate", "rates", "sab", "sabhi", "sakta", "sakti",
-  "salam", "same", "send", "shan", "she", "should", "shouldn", "show",
-  "sir", "some", "someone", "something", "such", "tell", "tha", "than",
-  "thank", "thanks", "that", "the", "theek", "their", "theirs", "them",
-  "themselves", "then", "there", "these", "they", "thi", "thik", "this",
-  "those", "through", "too", "tum", "tumhara", "under", "until", "very",
-  "wala", "walaikum", "walay", "wali", "want", "wants", "was", "wasn",
-  "were", "weren", "what", "when", "where", "which", "while", "who",
-  "whom", "why", "will", "with", "woh", "wouldn", "yeh", "you", "your",
-  "yours", "yourself", "yourselves", "zara"
-]);
-
-/* Normalise before matching: lowercase, then treat any punctuation as a
-   space. Without this, "brownie?" and "sugar-free" both scored zero,
-   because the query term kept its trailing "?" or its hyphen while the
-   text did not. \p{L}/\p{N} keep letters and digits of ANY script, so
-   Urdu descriptions would survive this unchanged.                    */
-/* Fraction of a query's meaningful terms an item must match to count as
-   a hit at all. See the coverage note at the bottom of the scorer. */
-const MIN_COVERAGE = 0.7;
-
-/* Words that name the business rather than a product. Every item here is
-   keto, so these narrow nothing and are stripped from a query before it
-   is scored. Whole words only.
-
-   "genesis" is deliberately NOT here. On its own it is far more likely
-   to be someone looking for the business than for a product, and
-   returning all 77 items would answer a question they did not ask. Left
-   out, it matches nothing and the no-match fallback shows the menu with
-   an explanation, which is the better shape for that case. */
-const BRAND = new Set(["keto", "ketogenesis"]);
-
-function norm(text) {
-  return String(text).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-}
-
-function score(item, query) {
-  let q = norm(query);
-  if (!q) return 1;
-
-  // A bare "keto" search returned 72 of 77 items. The 5 it dropped (the
-  // Vanilla Sponge Cake, the 19-B Special Soup and three others) were
-  // missing only because their names never happen to say "keto" — a
-  // naming artefact, not a search result. Everything on this menu is
-  // keto, so the word narrows nothing and the honest response to it is
-  // the whole catalogue.
-  //
-  // Stripping here rather than adding it to STOPWORDS is deliberate:
-  // that list is consulted below the whole-phrase check, and the
-  // `words.length ? words : raw` fallback puts the word straight back
-  // when it is the entire query, so neither reaches this case.
-  //
-  // It also stops the brand word acting as a free coverage point. With
-  // it counted, "keto almond flour bread" cleared the floor below on
-  // only two of its three real words and returned 12 items instead of 2.
-  q = q.split(/\s+/).filter((w) => !BRAND.has(w)).join(" ");
-  if (!q) return 1;          // nothing but brand words: match everything
-
-  const name = norm(item.name);
-  const hay = norm(`${item.name} ${item.desc} ${item.cat}`);
-
-  // Gated to 3+ chars: below that, hay.includes(q) matches almost every
-  // item (nearly everything contains a given single letter), so a 1-2
-  // char query would score ~everything 100 instead of falling through to
-  // the empty-terms path below and correctly matching nothing yet.
-  if (q.length > 2 && hay.includes(q)) return 100;   // whole phrase present
-
-  // Drop filler words. If the query is nothing but filler, fall back to
-  // the raw words so a customer still gets something rather than nothing.
-  // 3+ chars: two-letter fragments match inside unrelated words
-  // ("do" inside "alfredo"). Short queries are already handled above
-  // by the whole-phrase check.
-  const raw = q.split(/\s+/).filter((w) => w.length > 2);
-  const words = raw.filter((w) => !STOPWORDS.has(w));
-  const terms = words.length ? words : raw;
-  if (!terms.length) return 0;
-
-  let s = 0;
-  let hits = 0;
-  for (const w of terms) {
-    if (name.includes(w)) { s += 2; hits += 1; }
-    else if (hay.includes(w)) { s += 1; hits += 1; }
-  }
-
-  // Coverage floor. Summing per-term hits with no floor meant an item
-  // matching one term out of three ranked alongside one matching all
-  // three, so "almond milk" returned 16 items on the strength of
-  // "almond" alone while nothing on the menu was almond milk. Requiring
-  // most of the query to land turns that into an honest miss.
-  //
-  // At 0.7 a two- or three-word query needs every word, and a four-word
-  // query needs three of them. Raised from 0.6 because two thirds
-  // cleared that bar: "sugar free coffee" still returned six items on
-  // "sugar" and "free" alone, none of them coffee. Single-word queries
-  // are unaffected, and the whole-phrase check above short-circuits
-  // before this.
-  if (hits / terms.length < MIN_COVERAGE) return 0;
-  return s;
-}
-
-/* Collapse the cross-listed products before returning.
-
-   Four products are filed under two categories each, so a query like
-   "chocolate spread" scored both copies and handed the SAME product to
-   the prompt twice, spending 2 of the 5 grounding slots on identical
-   text. Measured on pizza, chocolate spread, zera biscuits and tea
-   creamer: one wasted slot each.
-
-   Which copy survives matters, because the two carry different
-   descriptions. The longer one wins, exactly as public/app.js does it,
-   so the model is grounded on "Juicy chicken, melted cheese, herbs and
-   condiments on a coconut-flour crust" rather than "Personal-size keto
-   pizza". Map.set on an existing key keeps the original insertion
-   position, so swapping in the richer copy does not disturb the
-   best-first ordering.
-
-   The display list is deduped by the same pass. The page collapses
-   duplicates on arrival regardless, so nothing visible changes; it just
-   stops sending a row that would be discarded. */
+   kgRank() is the website's own search (public/search.js, copied in by
+   the build), so pressing Ask surfaces the same products, in the same
+   order, as typing the same words in the search box. Matches only, best
+   first, in-stock before out-of-stock on a tie. */
 function retrieve(query, k = 5) {
-  const scored = MENU.map((item) => ({ item, s: score(item, query) }))
-    .filter((r) => r.s > 0)
-    .sort((a, b) => b.s - a.s);
-
-  const best = new Map();
-  for (const r of scored) {
-    const prev = best.get(r.item.name);
-    if (!prev) {
-      best.set(r.item.name, r);
-    } else if ((r.item.desc || "").length > (prev.item.desc || "").length) {
-      best.set(r.item.name, { item: r.item, s: prev.s });
-    }
-  }
-
-  return [...best.values()].slice(0, k).map((r) => r.item);
+  return kgRank(MENU, query).slice(0, k);
 }
 
 function describe(items) {
   if (!items.length) {
-    return "(nothing scored a close wording match — rely on FULL MENU above for what exists; do not guess at descriptions or macros)";
+    return "(nothing scored a close wording match. Rely on FULL MENU above for what exists; do not guess at descriptions, ingredients or macros)";
   }
   return items
     .map((i) => {
-      const m = i.macros
-        ? ` Macros per ${i.serving || "serving"}: ${Object.entries(i.macros)
-            .map(([k, v]) => `${k} ${v}`)
-            .join(", ")}.`
-        : "";
-      // Comma-grouped, matching rs() in public/app.js exactly. The prompt
-      // asks for prices written as "Rs 2,800"; giving the model "Rs 2800"
-      // here made it do that formatting itself, which it did
-      // inconsistently. Formatting the input is more reliable than
-      // instructing the output, and it means the price the model quotes
-      // is character-for-character the one on the card.
+      // Comma-grouped exactly like the page's rs(), so the price the
+      // model quotes is character-for-character the one on the card.
       const price = i.price.toLocaleString("en-PK");
-      return `- ${i.name} (Rs ${price}, ${i.cat}): ${i.desc || "no description"}.${m}`;
+      const stock = i.oos ? " OUT OF STOCK." : "";
+      const ing = i.ing ? ` Ingredients/includes: ${i.ing}.` : "";
+      const mac = i.macros ? ` ${i.macros}.` : "";
+      return `- ${i.name} (Rs ${price}, ${i.cat}).${stock} ${i.desc || "No description."}${ing}${mac}`;
     })
     .join("\n");
 }
 
-/* Compact, one-line-per-item version of the ENTIRE catalogue: name,
-   price, category, nothing else. This goes into every prompt regardless
-   of what the customer typed, so the model always knows the complete set
-   of what exists. A query that scores zero in retrieve() — a category
-   word like "dessert" that never appears verbatim in any name/desc/cat,
-   or a Roman Urdu word like "meetha" — no longer means the model has
-   nothing to work with. It can still see every product by name and
-   reason about which ones plausibly match, the way a person reading the
-   menu would.
-
-   Names are copied verbatim, same rule and same reason as describe():
-   several product names are themselves Roman Urdu ("Keto Zera
-   Biscuits"), and the system prompt already forbids translating a
-   product name.
-
-   Cross-listed items (the same product filed under two categories, e.g.
-   the Pizza in both Savoury Stuff and Italian Cuisine) are deduplicated
-   by name here so one product doesn't cost two lines in the prompt. The
-   customer-facing category browse in public/app.js is untouched by this
-   — it still shows the item in both places; this only affects what goes
-   into the LLM call. */
+/* One line per product, the WHOLE menu, in every prompt: so a word the
+   search cannot match ("dessert", "meetha") still leaves the model able
+   to see every product by name and reason about it, the way a person
+   reading the menu would. Out-of-stock products are listed and marked,
+   so the model can say "out of stock" instead of "we don't carry it". */
 function compactCatalog() {
-  const seen = new Set();
-  const lines = [];
-  for (const i of MENU) {
-    if (seen.has(i.name)) continue;
-    seen.add(i.name);
-    lines.push(`- ${i.name} — Rs ${i.price.toLocaleString("en-PK")} (${i.cat})`);
-  }
-  return lines.join("\n");
+  return MENU.map((i) =>
+    `- ${i.name} — Rs ${i.price.toLocaleString("en-PK")} (${i.cat})${i.oos ? " — OUT OF STOCK" : ""}`
+  ).join("\n");
 }
 
 /* ---------- same-origin guard ----------
@@ -653,6 +463,9 @@ export default {
     const GROUND_K = 5;   // sent into the prompt
     const items = retrieve(q, DISPLAY_K);
     const grounded = items.slice(0, GROUND_K);
+    // The page already has every product (public/menu.js); it only needs
+    // to know WHICH ones, in what order.
+    const ids = items.map((i) => i.id);
 
     const provider = pickProvider(env);
     if (!provider) {
@@ -663,7 +476,7 @@ export default {
       const wanted = (env.LLM_PROVIDER || PROVIDER).toLowerCase();
       const keyName = PROVIDER_KEY_NAME[wanted] || "CEREBRAS_API_KEY";
       console.log(`No API key configured for provider "${wanted}". Set it with: npx wrangler secret put ${keyName}`);
-      return json({ answer: null, items }, 200);
+      return json({ answer: null, ids }, 200);
     }
 
     const system = systemPrompt(env);
@@ -686,11 +499,11 @@ export default {
           "usage:", JSON.stringify(usage)
         );
       }
-      return json({ answer: answer || null, items }, 200);
+      return json({ answer: answer || null, ids }, 200);
     } catch (err) {
       console.log(`${provider.name} call failed`, err);
       // Degrade gracefully: the site shows the matched items instead.
-      return json({ answer: null, items }, 200);
+      return json({ answer: null, ids }, 200);
     }
   },
 };

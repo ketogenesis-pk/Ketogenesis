@@ -1,431 +1,292 @@
-/* Palette taken from the Keto Genesis logo: red steaks on white, set in a
-   bold squared sans. Red is the brand's own colour, so it does the work
-   here and everything else stays out of its way. */
+/* Fonts are self-hosted (public/fonts) instead of loaded from Google:
+   one less outside server to wait for before text can show. Latin only. */
+@font-face{font-family:"Archivo";font-weight:400;font-display:swap;src:url(fonts/archivo-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Archivo";font-weight:600;font-display:swap;src:url(fonts/archivo-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Archivo";font-weight:700;font-display:swap;src:url(fonts/archivo-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Archivo";font-weight:800;font-display:swap;src:url(fonts/archivo-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Fraunces";font-weight:600;font-display:swap;src:url(fonts/fraunces-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Fraunces";font-weight:900;font-display:swap;src:url(fonts/fraunces-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"Fraunces";font-style:italic;font-weight:900;font-display:swap;src:url(fonts/fraunces-latin-900-italic.woff2) format("woff2")}
+
 :root{
-  --red:#D42027;        /* logo red */
-  --red-dark:#A5161C;   /* pressed / hover */
-  --red-wash:#FDF0F0;   /* faint tint for surfaces */
-  --ink:#191413;        /* warm near-black */
-  --dim:#6E6461;
-  --paper:#FFFFFF;
-  --wash:#F8F5F3;       /* off-white surface */
-  --line:#E7E0DC;
-  --shadow:0 6px 20px rgba(25,20,19,.08);  /* card hover lift */
-  --r:12px;
-
-  /* The order bar is its own surface, not a themed one. It needs to stay
-     dark in BOTH themes, so it cannot reuse --ink: that token means
-     "text colour", and text colour inverts between themes. Reusing it as
-     a background is what made the bar unreadable in dark mode. */
-  --bar:#191413;
-  --bar-ink:#FFFFFF;
-  --bar-dim:#B5ABA7;
-  --bar-line:rgba(255,255,255,.16);
-  --bar-ctl:rgba(255,255,255,.10);   /* control fill inside the bar */
-
-  /* Filled buttons are their own token, separate from --red. --red is an
-     ACCENT colour and gets brightened in dark mode so it reads against a
-     dark page; that same brightening drops white-on-red to 3.41:1, which
-     fails AA at button text sizes. A solid fill sits behind white text
-     and has the opposite requirement, so it keeps the logo red in both
-     themes. Only the hover direction differs: darken on light, brighten
-     on dark. */
-  --btn:#D42027;
-  --btn-hover:#A5161C;
-
-  /* The masthead rule. Its own token because "as strong as the text" is
-     the right answer in light mode and the wrong one in dark: a dark line
-     on white recedes, but a light line on near-black blooms and becomes
-     the brightest thing on the page, pulling the eye to a divider instead
-     of the menu. Matching the light-mode contrast ratio would faithfully
-     reproduce that problem, so dark mode steps it back instead. */
-  --rule:#191413;
-
-  /* The horizontal gutter on both content wraps. A token, not a repeated
-     literal, because the ask bar's hairline is positioned to match it and
-     the two must agree at every width — a hardcoded copy would drift
-     silently the first time this changed. */
-  --gutter:18px;
+  --bg:#111111; --panel:#1E1E1E; --ink:#FFFFFF; --ink-soft:#CFCFCF;
+  --ember:#B03040; --ember-deep:#E59AA2; --butter:#A62B3A; --leaf:#7FC98F; --leaf-bg:#22391F;
+  --wa:#1FA855; --wa-deep:#157A3D;
+  --line:#FFFFFF; --dot:rgba(255,255,255,.10);
+  --shadow:6px 6px 0 var(--ink);
+  --shadow-sm:4px 4px 0 var(--ink);
+  color-scheme:dark;
 }
-/* Dark mode. Warm near-black rather than pure black, off-white text, and
-   the brand red brightened a touch so it still reads as an accent against
-   the dark surface. Set on <html> by the inline script in index.html and
-   toggled by the button, so it applies before first paint. */
-:root[data-theme="dark"]{
-  --red:#F0555B;        /* brightened so it pops on dark */
-  --red-dark:#F47075;
-  --red-wash:#2A1618;   /* deep red-tinted surface for the answer bubble */
-  --ink:#F4EFEC;        /* off-white text */
-  --dim:#A79E99;
-  --paper:#171312;      /* warm near-black page */
-  --wash:#211C1A;       /* raised surface */
-  --line:#332B28;
-  --shadow:0 6px 22px rgba(0,0,0,.45);
-
-  /* Lifted a little off the page (#171312) so the bar still reads as a
-     separate surface, with a hairline to define its top edge. */
-  --bar:#26201D;
-  --bar-ink:#F4EFEC;
-  --bar-dim:#A79E99;
-  --bar-line:#3A322E;
-  --bar-ctl:rgba(255,255,255,.09);
-
-  --btn:#D42027;        /* unchanged: white on it is 5.20:1, and it still
-                           reads 3.54:1 against the page, so the button is
-                           legible AND visible as a shape */
-  --btn-hover:#DE343B;  /* hover brightens here rather than darkening */
-
-  --rule:#8A7C76;       /* 4.59:1 against the page: unmistakably a divider,
-                           but well under the text's 16.17:1 so it reads as
-                           structure rather than content */
+/* Light theme: chosen with the header toggle (theme-init.js). */
+:root[data-theme="light"]{
+  --bg:#FFFFFF; --panel:#FAFAFA; --ink:#111111; --ink-soft:#4D4D4D;
+  --ember:#800000; --ember-deep:#5E0000; --butter:#C14B57; --leaf:#3E7C4F; --leaf-bg:#E2F0E2;
+  --line:#111111; --dot:rgba(0,0,0,.08);
+  color-scheme:light;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;padding:0 0 104px;
-  background:var(--paper);color:var(--ink);
-  font-family:Archivo,system-ui,sans-serif;
-  -webkit-font-smoothing:antialiased;
-  transition:background .25s ease,color .25s ease;
-}
-/* One track, not two. The menu grid needs width on a laptop, and when
-   only it got that width everything else (masthead, ask bar, chips,
-   answer, order bar) stayed at 660px and the page read as left-heavy,
-   with the answer marooned beside empty space. Both wraps now widen
-   together, so every row shares an edge. On phones they are identical. */
-.wrap{max-width:660px;margin:0 auto;padding:0 var(--gutter)}
-.wrap-wide{max-width:660px;margin:0 auto;padding:0 var(--gutter)}
-@media (min-width:900px){
-  .wrap,.wrap-wide{max-width:1000px}
-}
-a{color:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);background-image:radial-gradient(var(--dot) 1.1px,transparent 1.1px);background-size:22px 22px;color:var(--ink);line-height:1.45}
+img{display:block;max-width:100%}
+a{color:var(--ember-deep)}
+h1,h2,.serif{font-family:"Fraunces",Georgia,serif}
+::selection{background:var(--butter);color:#FFFFFF}
 
-/* ---------- masthead ---------- */
-header{padding:30px 0 20px;border-bottom:2px solid var(--rule);
-       transition:border-color .25s ease}
-.masthead{display:flex;align-items:flex-start;gap:14px}
-.mark{flex:0 0 auto;display:block;line-height:0;margin-top:2px}
-.mark img{display:block;height:clamp(38px,10vw,54px);width:auto}
-.titles{flex:1;min-width:0}
-.theme{flex:0 0 auto;margin-left:auto;align-self:center;
-       width:40px;height:40px;display:grid;place-items:center;
-       background:var(--wash);color:var(--ink);border:1px solid var(--line);
-       border-radius:999px;cursor:pointer;padding:0;
-       transition:background .2s ease,color .2s ease,border-color .2s ease}
-.theme:hover{border-color:var(--red);color:var(--red)}
-.theme:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-/* Show the moon in light mode (tap for dark), the sun in dark mode. */
-.theme .moon{display:block}
-.theme .sun{display:none}
-:root[data-theme="dark"] .theme .moon{display:none}
-:root[data-theme="dark"] .theme .sun{display:block}
-.brand{
-  font-family:Archivo,sans-serif;font-weight:800;
-  font-size:clamp(2rem,8.5vw,2.9rem);line-height:.92;
-  letter-spacing:-.03em;margin:0;text-transform:uppercase;
-}
-.brand em{font-style:normal;color:var(--red)}
-.tag{font-family:"IBM Plex Mono",monospace;font-size:.68rem;
-     letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
-     margin:9px 0 0;line-height:1.6}
-.tag b{color:var(--red);font-weight:500}
+/* Demo strip */
+.demo-strip{background:var(--ember);color:#FFF6E8;text-align:center;padding:8px 14px;font-size:.83rem;font-weight:700;letter-spacing:.02em}
+.demo-strip strong{text-decoration:underline;text-underline-offset:3px}
 
-/* ---------- the one input ---------- */
-/* The bar itself spans the viewport, because a sticky bar has to: its
-   background is what stops the product grid showing through at the edges
-   as it scrolls underneath. The RULE is a different matter. As a border
-   on this element it ran the full width of the screen while everything it
-   separates — the chips above it, the cards below — sits in a centred
-   column, so the line overshot the layout at both ends. It now belongs to
-   the content track instead, drawn inside the wrap's gutter so it starts
-   and stops exactly where the cards and the masthead rule do. */
-.askbar{position:sticky;top:0;z-index:20;background:var(--paper);
-        padding:13px 0 0;
-        transition:background .25s ease}
-.askbar > .wrap{position:relative;padding-bottom:10px}
-.askbar > .wrap::after{
-  content:"";position:absolute;bottom:0;height:1px;
-  /* Tied to the wraps' gutter, so the rule starts and stops exactly where
-     the cards do no matter what that value becomes. */
-  left:var(--gutter);right:var(--gutter);
-  background:var(--line);
-  transition:background .25s ease;
-}
-.field{display:flex;gap:8px}
-input[type=search]{
-  flex:1;min-width:0;appearance:none;background:var(--wash);
-  border:1px solid var(--line);color:var(--ink);border-radius:var(--r);
-  padding:13px 15px;font:inherit;font-size:1rem;
-}
-input[type=search]::placeholder{color:var(--dim)}
-input[type=search]:focus-visible{outline:2px solid var(--red);outline-offset:1px}
-.ask{flex:0 0 auto;background:var(--btn);color:#fff;border:0;
-     border-radius:var(--r);padding:0 20px;font:inherit;font-weight:700;
-     letter-spacing:.02em;cursor:pointer}
-.ask:hover{background:var(--btn-hover)}
-.ask:disabled{opacity:.35;cursor:default}
-.ask:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.hint{font-size:.75rem;color:var(--dim);margin:8px 2px 0}
+/* Ticker */
+.ticker{background:var(--ink);color:var(--bg);overflow:hidden;padding:9px 0;border-bottom:3px solid var(--ink)}
+.ticker-track{display:flex;width:max-content;animation:tick 30s linear infinite}
+.ticker-track span{font-weight:800;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;padding-right:.6em;white-space:nowrap}
+.ticker-track b{color:var(--butter);font-weight:800}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-/* Twelve categories overflow the row at every width, and with the
-   scrollbar hidden there was nothing to say so — the last chip simply
-   ended at the edge and looked like the end of the list. A soft fade on
-   the trailing edge implies more content. app.js adds .more only while
-   the row can actually scroll further, so the fade disappears at the end
-   of the row and never appears when everything already fits. The mask is
-   anchored to the element box, not the scrolled content, so it stays put
-   as the chips move under it. */
-.chips{display:flex;gap:7px;overflow-x:auto;padding:11px 0 3px;
-       scrollbar-width:none;scroll-behavior:smooth}
-/* Layout shift (CLS): the chips are added by app.js after the menu loads,
-   and on a wide screen the row used to grow from 14px to 44px at that
-   moment, shoving the whole menu down. Reserving the row's height up
-   front means nothing moves when they arrive. */
-.chips{min-height:44px}
-.chips::-webkit-scrollbar{display:none}
-.chips.more{
-  -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 46px),transparent);
-          mask-image:linear-gradient(to right,#000 calc(100% - 46px),transparent);
-}
-.chip{flex:0 0 auto;background:var(--paper);color:var(--dim);
-      border:1px solid var(--line);border-radius:999px;padding:6px 14px;
-      font:inherit;font-size:.82rem;font-weight:500;cursor:pointer;white-space:nowrap}
-/* --paper, never #fff: --ink is the text colour and flips to off-white in
-   dark mode, so a hardcoded white foreground on it was white-on-white.
-   Pairing the two tokens keeps this a true inversion in either theme. */
-.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.chip:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+/* Header */
+.site-header{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--bg);border-bottom:3px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand-logo{background:#FFF9F0;border:2.5px solid var(--line);border-radius:12px;padding:3px 7px;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--ink);line-height:0}
+.brand-logo img{height:40px;width:auto}
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand-text strong{font-family:"Fraunces",Georgia,serif;font-weight:900;font-size:1.28rem;letter-spacing:.01em}
+.brand-text small{color:var(--ink-soft);font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.header-actions{display:flex;align-items:center;gap:12px}
+.phone-link{font-weight:800;text-decoration:none;color:var(--ink);font-size:.95rem;border-bottom:3px solid var(--butter)}
+.cart-btn{position:relative;border:2.5px solid var(--line);cursor:pointer;background:var(--ember);color:#FFF6E8;font-family:inherit;font-weight:800;font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;padding:10px 18px;border-radius:999px;box-shadow:var(--shadow-sm);transition:transform .12s ease,box-shadow .12s ease}
+.cart-btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.cart-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.cart-count{display:inline-block;min-width:24px;text-align:center;background:var(--butter);color:#FFFFFF;border:2px solid #FFFFFF;border-radius:999px;padding:0 6px;margin-left:6px;font-size:.85rem}
 
-/* ---------- answer ----------
-   No max-width of its own. It used to be capped at 660px while the item
-   grid beside it ran to 1000px, which left the answer marooned against
-   empty space on a laptop — the one thing that looked wrong on desktop
-   but fine on a phone. Letting the parent track set the width makes it a
-   full-width callout sitting squarely above the grid. Answers are capped
-   at 60 words by the prompt, so this is two lines, not a wall of text. */
-.answer{margin:16px 0 4px;padding:15px 17px;background:var(--red-wash);
-        border-left:4px solid var(--red);border-radius:0 var(--r) var(--r) 0;
-        font-size:.95rem;line-height:1.55;white-space:pre-wrap}
-.answer .who{font-family:"IBM Plex Mono",monospace;font-size:.66rem;
-             letter-spacing:.16em;text-transform:uppercase;color:var(--red);
-             display:block;margin-bottom:7px;font-weight:500}
-.answer strong{color:var(--red-dark);font-weight:700}
-.dots span{display:inline-block;width:6px;height:6px;border-radius:50%;
-           background:var(--red);margin-right:4px;animation:blink 1.1s infinite}
+/* Hero */
+.hero{max-width:1240px;margin:0 auto;padding:44px 18px 30px;display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+.hero-kicker{display:inline-block;background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:5px 14px;font-size:.75rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;box-shadow:3px 3px 0 var(--ink);transform:rotate(-1.5deg)}
+.hero h1{margin:16px 0 14px;font-weight:900;font-size:clamp(2.7rem,6.4vw,4.4rem);line-height:.98;letter-spacing:-.01em}
+.hero h1 .strike{position:relative;display:inline-block;white-space:nowrap}
+.hero h1 .strike::after{content:"";position:absolute;left:-4px;right:-4px;top:54%;height:.14em;background:var(--ember);transform:rotate(-2.5deg);border-radius:99px}
+.hero h1 em{font-style:italic;color:var(--ember-deep)}
+.hero-sub{margin:0 0 10px;font-size:1.08rem;color:var(--ink-soft);max-width:34em}
+.hero-note{margin:0 0 20px;font-weight:700}
+.hero-note strong{background:var(--butter);color:#FFFFFF;padding:1px 8px;border-radius:6px;border:2px solid var(--ink)}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:800;letter-spacing:.03em;padding:13px 24px;border-radius:999px;border:2.5px solid var(--line);cursor:pointer;font-size:1rem;font-family:inherit;box-shadow:var(--shadow-sm);transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn-ember{background:var(--ember);color:#FFF6E8}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-ghost{background:var(--panel);color:var(--ink)}
+.btn-big{width:100%;padding:15px;font-size:1.08rem}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+.collage{position:relative;min-height:430px}
+.photo-card{position:absolute;background:var(--panel);border:3px solid var(--line);border-radius:16px;padding:8px 8px 30px;box-shadow:var(--shadow)}
+.photo-card img{border-radius:9px;object-fit:cover;width:100%;height:100%}
+.photo-card figcaption{position:absolute;left:14px;bottom:6px;font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;font-size:.92rem}
+.pc-1{width:62%;height:300px;left:0;top:6px;transform:rotate(-3deg);z-index:2}
+.pc-2{width:52%;height:250px;right:0;top:130px;transform:rotate(2.5deg);z-index:3}
+.pc-3{width:42%;height:190px;left:8%;bottom:0;transform:rotate(-1.5deg);z-index:1}
+.stamp{position:absolute;right:2%;top:-14px;width:118px;height:118px;z-index:5;animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chip-float{position:absolute;z-index:6;background:var(--panel);border:2.5px solid var(--line);border-radius:12px;box-shadow:var(--shadow-sm);padding:8px 12px;font-weight:800;font-size:.85rem;line-height:1.25}
+.chip-float small{display:block;font-weight:600;color:var(--ink-soft);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.chip-a{left:-6px;bottom:118px;transform:rotate(-3deg)}
+.chip-b{right:6px;bottom:-8px;transform:rotate(2deg)}
+
+/* Menu board head */
+.board-head{max-width:1240px;margin:6px auto 0;padding:0 18px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.board-head h2{margin:0;font-weight:900;font-size:clamp(1.9rem,4.5vw,2.8rem);line-height:1}
+.board-head p{margin:0;color:var(--ink-soft);font-weight:600}
+
+/* Toolbar */
+.toolbar{position:sticky;top:69px;z-index:30;background:var(--bg);padding:12px 18px 8px;border-bottom:3px solid var(--line);max-width:1240px;margin:10px auto 0}
+.toolbar input{width:100%;padding:13px 18px;font-size:1rem;font-family:inherit;border:2.5px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);outline:none;box-shadow:inset 3px 3px 0 rgba(0,0,0,.06)}
+.toolbar input:focus{border-color:var(--ember)}
+.toolbar input::placeholder{color:var(--ink-soft)}
+.cat-nav{display:flex;gap:9px;overflow-x:auto;padding:12px 2px 8px;scrollbar-width:none}
+.cat-nav::-webkit-scrollbar{display:none}
+.cat-nav button{flex:0 0 auto;border:2.5px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 16px;border-radius:999px;font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer;transition:transform .1s ease}
+.cat-nav button:hover{transform:rotate(-1.5deg)}
+.cat-nav button.active{background:var(--ink);color:var(--bg);box-shadow:3px 3px 0 var(--ember)}
+
+/* Grid + cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:20px;padding:24px 18px 10px;max-width:1240px;margin:0 auto}
+.pcard{background:var(--panel);border:2.5px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);display:flex;flex-direction:column;transition:transform .14s ease,box-shadow .14s ease}
+.pcard:hover{transform:translate(-2px,-2px) rotate(-.3deg);box-shadow:8px 8px 0 var(--ink)}
+.pcard-media{position:relative}
+.pcard-media img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--panel);border-bottom:2.5px solid var(--line)}
+.price-tag{position:absolute;right:10px;bottom:-13px;background:var(--butter);color:#FFFFFF;border:2.5px solid var(--ink);border-radius:10px;padding:3px 12px;font-weight:800;font-size:1.05rem;transform:rotate(-3deg);box-shadow:3px 3px 0 var(--ink)}
+.flag{position:absolute;left:10px;top:10px;font-size:.66rem;font-weight:800;letter-spacing:.08em;padding:3px 9px;border-radius:999px;border:2px solid var(--line);text-transform:uppercase}
+.flag.gf{background:var(--leaf-bg);color:var(--leaf)}
+.flag.warn{background:#FBE3E3;color:#8C2B2B;border-color:#8C2B2B}
+.flag.oos{background:#3A2E28;color:#FFF6E8;border-color:#3A2E28}
+.is-oos .pcard-media img{filter:grayscale(.45);opacity:.85}
+.ing{font-size:.8rem;color:var(--ink-soft);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ing b{color:var(--ink)}
+.oos-btn{background:var(--panel);color:var(--ink-soft);cursor:not-allowed;box-shadow:none;border-style:dashed}
+.oos-btn:hover{transform:none;box-shadow:none}
+.pcard-body{padding:20px 15px 15px;display:flex;flex-direction:column;gap:7px;flex:1}
+.pcard h3{margin:0;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.13rem;line-height:1.22}
+.macros{font-size:.72rem;color:var(--ember-deep);font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-top:2px dashed var(--dot);padding-top:7px}
+.desc{font-size:.87rem;color:var(--ink-soft);margin:0;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.add-row{margin-top:auto;padding-top:9px}  /* pins the button to the card's bottom so a row lines up */
+.add-btn{width:100%;background:var(--ember);color:#FFF6E8;border:2.5px solid var(--line);font-family:inherit;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:11px;border-radius:12px;cursor:pointer;font-size:.95rem;box-shadow:3px 3px 0 var(--ink);transition:transform .1s ease,box-shadow .1s ease}
+.add-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.add-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.stepper{display:flex;align-items:center;justify-content:space-between;background:var(--bg);border:2.5px solid var(--line);border-radius:12px;padding:4px}
+.stepper button{width:38px;height:38px;border-radius:9px;border:2px solid var(--line);background:var(--ink);color:var(--bg);font-size:1.1rem;font-weight:800;cursor:pointer;line-height:1;font-family:inherit}
+.stepper b{font-size:1.05rem}
+.no-results{text-align:center;color:var(--ink-soft);padding:30px 16px;font-weight:600}
+
+/* Sections */
+.how,.info-cards{max-width:1240px;margin:0 auto;padding:26px 18px}
+.how h2{margin:4px 0 18px;font-weight:900;font-size:clamp(1.7rem,4vw,2.4rem)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px}
+.step{background:var(--panel);border:2.5px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm)}
+.step:nth-child(odd){transform:rotate(-.7deg)}
+.step:nth-child(even){transform:rotate(.7deg)}
+.step .num{font-family:"Fraunces",Georgia,serif;font-weight:900;font-size:2rem;color:var(--ember-deep);line-height:1}
+.step h3{margin:8px 0 4px;font-size:1.02rem}
+.step p{margin:0;font-size:.89rem;color:var(--ink-soft)}
+.info-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;padding-top:2px}
+.card{background:var(--panel);border:2.5px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm)}
+.card h3{margin:0 0 9px;font-family:"Fraunces",Georgia,serif;font-weight:900;font-size:1.15rem}
+.card ul{margin:0;padding-left:18px;font-size:.92rem;color:var(--ink-soft)}
+.card li{margin:5px 0}
+.card li::marker{color:var(--ember)}
+
+/* Footer */
+.site-footer{margin-top:26px;background:var(--ink);color:var(--bg);text-align:center;padding:34px 16px 40px;font-size:.92rem}
+.site-footer .foot-logo{display:inline-block;background:#FFF9F0;border-radius:14px;padding:6px 12px;line-height:0;margin-bottom:12px}
+.site-footer img{height:54px;width:auto}
+.site-footer p{margin:5px 0}
+.site-footer .foot-name{font-family:"Fraunces",Georgia,serif;font-weight:900;font-size:1.3rem}
+.site-footer a{color:var(--butter);font-weight:700}
+
+/* Cart drawer */
+.overlay{position:fixed;inset:0;background:rgba(24,14,4,.5);z-index:50}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,94vw);background:var(--bg);z-index:60;border-left:3px solid var(--line);transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column;padding:18px;overflow-y:auto;pointer-events:none}
+.drawer.open{transform:translateX(0);pointer-events:auto}
+.drawer-head{display:flex;align-items:center;justify-content:space-between}
+.drawer-head h2{margin:0;font-weight:900;font-size:1.6rem}
+.icon-btn{background:var(--panel);border:2.5px solid var(--line);border-radius:10px;width:38px;height:38px;font-size:1rem;cursor:pointer;color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.cart-items{display:flex;flex-direction:column;gap:11px;margin:14px 0}
+.cart-item{display:flex;gap:10px;background:var(--panel);border:2.5px solid var(--line);border-radius:14px;padding:8px;align-items:center}
+.cart-item img{width:56px;height:56px;object-fit:cover;border-radius:9px;border:2px solid var(--line)}
+.cart-item .ci-body{flex:1;min-width:0}
+.cart-item h4{margin:0 0 2px;font-size:.9rem;line-height:1.25;font-family:"Fraunces",Georgia,serif;font-weight:600}
+.cart-item .ci-price{font-size:.85rem;color:var(--ink-soft)}
+.cart-item .stepper{border-width:2px;padding:2px}
+.cart-item .stepper button{width:28px;height:28px;font-size:.95rem;border-radius:7px}
+.cart-empty{text-align:center;color:var(--ink-soft);padding:18px 0;font-weight:600}
+.cart-form{display:flex;flex-direction:column;gap:10px;margin:8px 0}
+.cart-form label{font-size:.85rem;font-weight:700;display:flex;flex-direction:column;gap:4px}
+.cart-form input,.cart-form select,.cart-form textarea{padding:11px;border:2.5px solid var(--line);border-radius:11px;font-size:.95rem;background:var(--panel);color:var(--ink);font-family:inherit}
+.ship-meter{margin:12px 0 2px}
+.ship-meter p{margin:0 0 7px;font-size:.86rem;font-weight:700}
+.ship-track{height:16px;border:2.5px solid var(--line);border-radius:999px;background:var(--panel);overflow:hidden}
+.ship-fill{height:100%;width:0%;background:repeating-linear-gradient(45deg,var(--butter) 0 12px,var(--ember) 12px 24px);transition:width .35s ease}
+.ship-meter.free .ship-fill{background:var(--leaf)}
+.cart-totals{border-top:3px dashed var(--line);padding:13px 0 6px;display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.cart-totals>div{display:flex;justify-content:space-between;font-size:1rem}
+.totals-note{margin:2px 0 0;font-size:.8rem;color:var(--ink-soft)}
+.drawer-note{font-size:.8rem;color:var(--ink-soft);text-align:center;margin:10px 0 4px}
+.loc-status{font-size:.8rem;color:var(--ink-soft);margin:0;min-height:1em}
+#mapPicker{height:300px;border:2.5px solid var(--line);border-radius:11px;z-index:0}
+.map-search{display:flex;gap:8px;margin-bottom:8px}
+.map-search input{flex:1;padding:11px;border:2.5px solid var(--line);border-radius:11px;font-size:.95rem;background:var(--panel);color:var(--ink);font-family:inherit}
+.map-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px) rotate(-1deg);background:var(--ink);color:var(--bg);border:2.5px solid var(--line);padding:12px 22px;border-radius:999px;font-weight:700;font-size:.92rem;z-index:80;transition:transform .25s ease;box-shadow:var(--shadow-sm);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0) rotate(-1deg)}
+
+@media (prefers-reduced-motion: reduce){
+  .ticker-track,.stamp,.dots span{animation:none}
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:30px}
+  .collage{min-height:380px;max-width:520px}
+}
+@media (max-width:560px){
+  .phone-link{display:none}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:16px 12px}
+  .pcard h3{font-size:.98rem}
+  .desc{display:none}
+  .toolbar{top:67px;padding-left:12px;padding-right:12px}
+  .collage{min-height:330px}
+  .pc-1{height:230px}.pc-2{height:190px;top:110px}.pc-3{height:150px}
+  .stamp{width:92px;height:92px}
+  .chip-a{bottom:96px}
+  .brand-text small{display:none}
+}
+
+/* ---- fixes added for the repo version ---- */
+/* Out of stock must not look like the red Add button. */
+.add-btn.oos-btn{background:var(--panel);color:var(--ink-soft);border-style:dashed;box-shadow:none;cursor:not-allowed}
+.add-btn.oos-btn:hover,.add-btn.oos-btn:active{transform:none;box-shadow:none}
+/* The menu is drawn by app.js after the page appears; holding a screen of
+   space until then keeps the sections below from jumping (layout shift). */
+.grid:empty{min-height:100vh}
+/* Order-sent notice */
+.sent-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:85;max-width:560px;margin:0 auto;
+  background:var(--panel);color:var(--ink);border:2.5px solid var(--line);border-radius:16px;
+  box-shadow:var(--shadow-sm);padding:14px 14px 12px}
+.sent-bar[hidden]{display:none}
+.sent-bar p{margin:0 0 10px;font-size:.95rem}
+.sent-acts{display:flex;gap:10px;align-items:center}
+.sent-acts .btn{flex:1;text-align:center;padding:11px 14px;font-size:.9rem}
+/* Cart quantity: the stepper was being squeezed until the number sat on
+   top of the − / + buttons. */
+.cart-item .stepper{flex:0 0 auto;gap:4px}
+.cart-item .stepper b{min-width:22px;text-align:center}
+.cart-item .stepper button{width:34px;height:34px}
+
+/* ---- brought over from the earlier redesign ---- */
+/* Light / dark toggle */
+.theme-btn{flex:0 0 auto;width:42px;height:42px;display:grid;place-items:center;padding:0;cursor:pointer;
+  background:var(--panel);color:var(--ink);border:2.5px solid var(--line);border-radius:999px;box-shadow:2px 2px 0 var(--ink)}
+.theme-btn:focus-visible{outline:3px solid var(--ember-deep);outline-offset:2px}
+.theme-btn .sun{display:block} .theme-btn .moon{display:none}
+:root[data-theme="light"] .theme-btn .sun{display:none}
+:root[data-theme="light"] .theme-btn .moon{display:block}
+/* Sort control beside the menu heading */
+.sort{display:flex;align-items:center;gap:8px;margin-left:auto}
+.sort span{font-size:.72rem;letter-spacing:.12em;font-weight:800;text-transform:uppercase;color:var(--ink-soft)}
+.sort select{font:inherit;font-size:.88rem;font-weight:700;background:var(--panel);color:var(--ink);
+  border:2.5px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer}
+.sort select:focus-visible{outline:3px solid var(--ember-deep);outline-offset:2px}
+.board-tools{max-width:1240px;margin:12px auto 0;padding:0 18px;display:flex;align-items:center;gap:12px}
+@media (max-width:560px){ .phone-link{display:none} }
+/* The header is 4px taller in the fallback font than in Archivo on phones;
+   fixing its height stops the page nudging up when the font arrives. */
+@media (max-width:560px){ .site-header{min-height:86px} }
+
+/* ---- Search + Ask (ported from the original site) ---- */
+.ask-row{display:flex;gap:8px}
+.ask-row input{flex:1;min-width:0}
+.ask-btn{flex:0 0 auto;background:var(--ember);color:#FFF6E8;border:2.5px solid var(--line);border-radius:999px;
+  padding:0 22px;font-family:inherit;font-weight:800;font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;
+  cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.ask-btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+.ask-btn[hidden]{display:none}
+.ask-btn:focus-visible{outline:3px solid var(--ember-deep);outline-offset:2px}
+.hint{margin:7px 6px 0;font-size:.78rem;color:var(--ink-soft)}
+.answer-wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.answer{margin:16px 0 2px;padding:15px 17px;background:var(--panel);border:2.5px solid var(--line);border-radius:16px;
+  box-shadow:var(--shadow-sm);font-size:.97rem;line-height:1.55;white-space:pre-wrap}
+.answer .who{display:block;margin-bottom:6px;font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ember-deep)}
+.answer strong{color:var(--ember-deep)}
+.dots span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ember-deep);margin-right:4px;animation:blink 1.1s infinite}
 .dots span:nth-child(2){animation-delay:.15s}
 .dots span:nth-child(3){animation-delay:.3s}
 @keyframes blink{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.count{margin:0;font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+/* Logo kept at its real proportions: on narrow phones the header was
+   squeezing it narrower than it is tall-for-wide. */
+.brand-logo{flex:0 0 auto}
+.brand-logo img{max-width:none}
 
-/* ---------- items ---------- */
-/* Count left, sort right. The row carries the margins that used to sit on
-   .count, so the spacing above the grid is unchanged on a query that
-   shows a count and merely gains a control on one that does not. */
-.results{display:flex;align-items:center;justify-content:space-between;
-         gap:12px;margin:22px 2px 10px;flex-wrap:wrap}
-.count{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.12em;
-       text-transform:uppercase;color:var(--dim);margin:0}
-/* Pushes the control to the right edge on its own when the count is empty,
-   which is most of the time — browsing shows no count. */
-.sort{margin-left:auto;display:flex;align-items:center;gap:8px}
-.sort > span{font-family:"IBM Plex Mono",monospace;font-size:.7rem;
-             letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-/* --paper for the fill, --ink for the text: the same pairing the chips
-   use, and the reason neither goes white-on-white in dark mode.
-   color-scheme is scoped to this element rather than set on :root so the
-   OS-drawn dropdown follows the theme without touching the search field's
-   native controls. */
-.sort select{font:inherit;font-size:.82rem;font-weight:500;
-             background:var(--paper);color:var(--ink);
-             border:1px solid var(--line);border-radius:999px;
-             padding:6px 12px;cursor:pointer;color-scheme:light}
-.sort select:hover{border-color:var(--dim)}
-.sort select:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-:root[data-theme="dark"] .sort select{color-scheme:dark}
-/* Same 44px floor the other real controls get on touch. The category
-   chips are deliberately left out of this; a native select opens an OS
-   picker and belongs with the buttons, not with them. */
-@media (pointer:coarse){
-  .sort select{min-height:44px}
-}
-
-/* On phones: a simple stacked list with dividers (the original look).
-   On wider screens: a card grid that uses the extra width. The switch is
-   driven entirely by #list becoming a grid at 600px+, and .item becoming
-   a bordered card there. When product photos arrive, .thumb already has a
-   place at the top of each card. */
-#list{display:block}
-/* Same idea for the menu itself: until menu.json arrives the list is
-   empty, so the footer sat near the top of the screen and was then
-   pushed off it. Holding a screen's worth of space keeps it below the
-   fold from the start. :empty stops matching the moment cards (or the
-   "could not load" message) are inserted. */
-#list:empty{min-height:100vh}
-.item{padding:18px 0;border-bottom:1px solid var(--line);display:flex;gap:14px}
-.thumb{flex:0 0 76px;width:76px;height:76px;border-radius:10px;object-fit:cover;
-       background:var(--wash);border:1px solid var(--line)}
-/* The logo stand-in, not a photo. `cover` would crop a wordmark into an
-   unreadable red smear, so this one is contained and padded and reads as
-   a brand tile rather than a picture of nothing. The image itself has a
-   transparent background, so the tile colour comes from --wash and
-   inverts with the theme instead of glowing white on a dark card. */
-.thumb.ph{object-fit:contain;padding:9px;background:var(--wash)}
-.body{flex:1;min-width:0}
-
-@media (min-width:600px){
-  #list{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:14px;
-    margin-top:4px;
-  }
-  .item{
-    padding:18px;
-    border:1px solid var(--line);
-    border-radius:var(--r);
-    background:var(--paper);
-    /* Cards stack their contents vertically so a future photo sits on
-       top, full-width, with the text beneath. */
-    flex-direction:column;
-    gap:0;
-    transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
-  }
-  .item:hover{
-    transform:translateY(-3px);
-    box-shadow:var(--shadow);
-    border-color:var(--red);
-  }
-  /* When an image is present, let it span the card's full width above the
-     body instead of sitting as a small square beside it. */
-  .item .thumb{
-    width:100%;height:150px;flex:0 0 auto;margin-bottom:13px;border-radius:8px;
-  }
-  /* Same band height as a real photo, so a row of cards stays level while
-     the catalogue is half photographed. More padding, though: the band is
-     much wider here than on a phone, and at the phone's padding the logo
-     grew to fill it and started reading as the product itself. */
-  .item .thumb.ph{padding:22px}
-}
-@media (min-width:900px){
-  #list{gap:16px}
-}
-.row{display:flex;gap:12px;align-items:baseline}
-.name{font-family:Archivo,sans-serif;font-weight:700;font-size:1.06rem;margin:0;
-      flex:1;line-height:1.25;letter-spacing:-.01em}
-.price{font-family:"IBM Plex Mono",monospace;font-size:.95rem;font-weight:500;
-       color:var(--red);white-space:nowrap}
-.desc{margin:7px 0 0;font-size:.88rem;line-height:1.5;color:var(--dim)}
-
-/* Signature element: the macro strip. Carbs and fat per serving is the
-   vernacular of keto, and no generic food site shows it. */
-.macros{display:flex;flex-wrap:wrap;margin:11px 0 0;
-        font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.04em}
-.macros b{font-weight:500;color:var(--ink);padding-right:9px;margin-right:9px;
-          border-right:1px solid var(--line)}
-.macros b:last-child{border-right:0;margin-right:0}
-.macros b i{font-style:normal;color:var(--dim)}
-
-.add{margin-top:12px;background:var(--paper);color:var(--ink);
-     border:1.5px solid var(--ink);border-radius:var(--r);padding:8px 16px;
-     font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
-.add:hover{background:var(--ink);color:var(--paper)}  /* see chip note above */
-.add:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.empty{grid-column:1/-1;padding:44px 0;color:var(--dim);text-align:center;font-size:.92rem;line-height:1.6}
-
-/* ---------- order bar ---------- */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bar);
-     color:var(--bar-ink);border-top:1px solid var(--bar-line);
-     transform:translateY(110%);transition:transform .22s ease}
-.bar.up{transform:none}
-.bar .wrap{padding-bottom:13px}
-.barrow{display:flex;align-items:center;gap:12px;padding-top:13px}
-
-/* ---------- order review panel ----------
-   Capped and scrollable: a 20-line order must not push the Order button
-   off a phone screen. vh rather than a fixed height so it adapts to
-   landscape, where there is far less room. */
-.panel{max-height:min(46vh,320px);overflow-y:auto;
-       border-bottom:1px solid var(--bar-line)}
-.panel[hidden]{display:none}
-.lines{list-style:none;margin:0;padding:8px 0}
-.line{display:flex;align-items:center;gap:10px;padding:6px 0}
-/* The name yields first: long product names truncate rather than pushing
-   the quantity controls off the right edge, which is the failure mode
-   that matters on a narrow screen. */
-.ln{flex:1;min-width:0;font-size:.9rem;
-    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lt{font-family:"IBM Plex Mono",monospace;font-size:.8rem;
-    color:var(--bar-dim);white-space:nowrap}
-.qty{display:flex;align-items:center;gap:3px;flex:0 0 auto}
-.q,.rm{background:var(--bar-ctl);border:0;color:var(--bar-ink);border-radius:8px;
-       width:30px;height:30px;font:inherit;font-size:1.05rem;line-height:1;
-       cursor:pointer;padding:0;display:grid;place-items:center}
-.rm{background:none;color:var(--bar-dim);margin-left:5px}
-.q:hover,.rm:hover{background:var(--bar-ctl);color:var(--bar-ink)}
-.q:focus-visible,.rm:focus-visible{outline:2px solid var(--bar-ink);outline-offset:2px}
-.qn{min-width:22px;text-align:center;font-family:"IBM Plex Mono",monospace;
-    font-size:.85rem}
-
-/* The tally is the panel's toggle, so it has to be a real button. */
-.tally{flex:1;min-width:0;display:flex;align-items:center;gap:8px;
-       background:none;border:0;padding:0;color:inherit;font:inherit;
-       text-align:left;cursor:pointer}
-.tally:focus-visible{outline:2px solid var(--bar-ink);outline-offset:3px}
-.caret{flex:0 0 auto;color:var(--bar-dim);transition:transform .18s ease}
-.tally[aria-expanded="false"] .caret{transform:rotate(180deg)}
-.tally .n{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.12em;
-          text-transform:uppercase;color:var(--bar-dim);display:block}
-.tally .t{font-family:Archivo,sans-serif;font-weight:700;font-size:1.2rem}
-.go{background:var(--btn);color:#fff;text-decoration:none;border-radius:var(--r);
-    padding:12px 18px;font-weight:700;font-size:.92rem;white-space:nowrap}
-.go:hover{background:var(--btn-hover)}
-.go:focus-visible{outline:2px solid var(--bar-ink);outline-offset:2px}
-.clear{background:none;border:0;color:var(--bar-dim);font:inherit;font-size:.8rem;
-       cursor:pointer;text-decoration:underline}
-.barrow[hidden]{display:none}
-
-/* ---------- "order sent" notice ----------
-   Lives inside the bar so it inherits the bar's colours in both themes. */
-.sent{padding-top:13px}
-.sent[hidden]{display:none}
-.senttext{margin:0 0 8px;font-size:.9rem;line-height:1.45}
-.sentacts{display:flex;align-items:center;gap:10px}
-.restore{flex:1;background:var(--bar-ctl);border:0;color:var(--bar-ink);
-         border-radius:var(--r);padding:10px 14px;font:inherit;font-size:.85rem;
-         font-weight:600;cursor:pointer;text-align:left}
-.dismiss{background:none;border:0;color:var(--bar-dim);font:inherit;font-size:1.3rem;
-         line-height:1;cursor:pointer;width:36px;height:36px}
-.restore:focus-visible,.dismiss:focus-visible{outline:2px solid var(--bar-ink);outline-offset:2px}
-
-footer{color:var(--dim);font-size:.78rem;line-height:1.7;padding:28px 0 12px;
-       border-top:1px solid var(--line);margin-top:28px}
-footer a{color:var(--red);font-weight:500}
-footer .meta{font-family:"IBM Plex Mono",monospace;font-size:.7rem;
-             letter-spacing:.08em;text-transform:uppercase;margin-top:14px}
-
-/* ---------- touch targets ----------
-   Sized by input device, not viewport width. A narrow window on a laptop
-   still has a cursor and does not need 44px targets; a tablet has a
-   finger and does, at a width that a max-width query would miss. Apple
-   asks for 44px, Android 48px.
-
-   min-height rather than extra padding, so the target is exactly 44px
-   whether or not Archivo has loaded — padding alone leaves the height at
-   the mercy of font metrics, and the fallback face is a different size.
-
-   The category chips are deliberately NOT in here. They were tried at
-   44px and read as oversized: they are small, closely spaced pills, and
-   at full touch-target height they stop looking like filters and start
-   looking like buttons. They also sit in the sticky ask bar, so making
-   them taller costs vertical space on exactly the device that has least.
-   The residual risk is accepted: a tap landing slightly off in a
-   horizontally scrolling row is read as the start of a scroll, so the
-   category does not change. If that turns out to annoy real customers,
-   the fix is `.chip{min-height:40px;display:flex;align-items:center}`
-   here — enough to help without the chips reading as oversized. */
-@media (pointer:coarse){
-  .q,.rm{width:40px;height:40px}
-  .add{min-height:44px;display:inline-flex;align-items:center}
-  .go{min-height:44px;display:inline-flex;align-items:center}
-  .theme{width:44px;height:44px}
-}
-
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Products with no photo yet show the logo, whole, on a light tile. */
+.pcard-media img.ph{object-fit:contain;padding:22px;background:#FFF9F0}

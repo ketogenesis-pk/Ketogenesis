@@ -1,9 +1,18 @@
-# Sent with every response. connect-src is 'self' because the Ask
-# endpoint lives on this same origin — nothing external to allow.
+# Sent with every response. The site uses a few outside services, each
+# allowed by name and nothing else (fonts are self-hosted): the Leaflet map library
+# (cdn.jsdelivr.net), OpenStreetMap map tiles (images) and its address
+# lookup (nominatim.openstreetmap.org). geolocation=(self) lets the
+# "Use my current location" button ask for the customer's location.
+# 'unsafe-inline' for styles only: the page and the map library set a few
+# inline styles; inline SCRIPTS stay blocked.
 
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://nominatim.openstreetmap.org; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
-  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=()
+  Permissions-Policy: geolocation=(self), microphone=(), camera=(), payment=()
+
+# Fonts never change once deployed, so browsers may keep them for a year.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
