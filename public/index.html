@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="dark light">
+<meta name="color-scheme" content="light dark">
 <title>Keto Genesis | Sugar-Free Keto Bakery in Rawalpindi & Islamabad — Breads, Cakes, Pizza</title>
 <meta name="description" content="Keto Genesis — The Fat Burning Fuel Factory. Sugar-free, low-carb keto breads, cakes, pizzas, ice creams and more in Rawalpindi & Islamabad. Pre-order a day in advance on WhatsApp.">
 <link rel="icon" type="image/png" href="images/favicon.png">
-<link rel="preload" href="fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/fraunces-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,900&family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="canonical" href="https://ketogenesis.shop/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#800000">
@@ -23,18 +24,22 @@
 <meta name="twitter:description" content="Sugar-free, low-carb keto breads, cakes, pizzas and ice creams. Rawalpindi & Islamabad. Pre-order on WhatsApp 0321-5374880.">
 <meta name="twitter:image" content="https://ketogenesis.shop/images/og-cover.jpg">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Bakery", "name": "Keto Genesis", "slogan": "The Fat Burning Fuel Factory", "url": "https://ketogenesis.shop/", "telephone": "+92-321-5374880", "priceRange": "Rs. 175 - Rs. 7,200", "address": {"@type": "PostalAddress", "streetAddress": "1149 Road C, Bahria Town Phase 7", "addressLocality": "Rawalpindi", "addressCountry": "PK", "addressRegion": "Punjab"}, "openingHours": "Mo-Su 09:00-17:00", "sameAs": ["https://www.instagram.com/ketogenesiss", "https://wa.me/c/923215374880"], "image": "https://ketogenesis.shop/images/og-cover.jpg", "logo": "https://ketogenesis.shop/images/logo.webp", "hasMap": "https://maps.app.goo.gl/HyJ6GvAzaLGU71dy5", "paymentAccepted": "Easypaisa, JazzCash", "areaServed": ["Rawalpindi", "Islamabad"], "servesCuisine": "Keto", "foundingDate": "2020"}
+{"@context":"https://schema.org","@type":"Bakery","name":"Keto Genesis","slogan":"The Fat Burning Fuel Factory","url":"https://ketogenesis.shop/","telephone":"+92-321-5374880","priceRange":"Rs. 175 - Rs. 7,200","address":{"@type":"PostalAddress","streetAddress":"1149 Road C, Bahria Town Phase 7","addressLocality":"Rawalpindi","addressCountry":"PK"},"openingHours":"Mo-Su 09:00-17:00","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"84"},"sameAs":["https://www.instagram.com/ketogenesiss"]}
 </script>
 <link rel="stylesheet" href="styles.css">
-<script src="theme-init.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<!-- Cloudflare Web Analytics (cookie-free visitor counts). To switch on:
+     1) dash.cloudflare.com -> Analytics & Logs -> Web Analytics -> Add a site -> ketogenesis.shop
+     2) Copy the token it gives you, then uncomment the line below and paste the token.
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "PASTE_TOKEN_HERE"}'></script> -->
 </head>
 <body>
 
-<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"><span>Zero sugar <b>✦</b></span><span>Low carb <b>✦</b></span><span>Baked fresh to order <b>✦</b></span><span>Rawalpindi &amp; Islamabad <b>✦</b></span><span>Free delivery on orders of Rs. 8,000 or above <b>✦</b></span><span>Rs. 200 off orders between Rs. 5,000 and Rs. 8,000 <b>✦</b></span><span>Rated 4.9 on Google <b>✦</b></span><span>Zero sugar <b>✦</b></span><span>Low carb <b>✦</b></span><span>Baked fresh to order <b>✦</b></span><span>Rawalpindi &amp; Islamabad <b>✦</b></span><span>Free delivery on orders of Rs. 8,000 or above <b>✦</b></span><span>Rs. 200 off orders between Rs. 5,000 and Rs. 8,000 <b>✦</b></span><span>Rated 4.9 on Google <b>✦</b></span></div></div>
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
 
 <header class="site-header">
   <a class="brand" href="#top">
-    <span class="brand-logo"><img src="images/logo.webp" alt="Keto Genesis logo" width="51" height="40"></span>
+    <span class="brand-logo"><img src="images/logo.webp" alt="Keto Genesis logo" alt="Keto Genesis logo"></span>
     <span class="brand-text">
       <strong>Keto Genesis</strong>
       <small>The Fat Burning Fuel Factory</small>
@@ -42,10 +47,6 @@
   </a>
   <div class="header-actions">
     <a class="phone-link" href="tel:+923215374880">0321-5374880</a>
-    <button id="themeBtn" class="theme-btn" type="button" aria-label="Switch between dark and light" title="Dark / light">
-      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.2" y1="4.2" x2="6" y2="6"/><line x1="18" y1="18" x2="19.8" y2="19.8"/><line x1="19.8" y1="4.2" x2="18" y2="6"/><line x1="6" y1="18" x2="4.2" y2="19.8"/></g></svg>
-      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
-    </button>
     <button id="cartBtn" class="cart-btn" aria-label="Open cart">Cart <span id="cartCount" class="cart-count">0</span></button>
   </div>
 </header>
@@ -62,8 +63,8 @@
     </div>
   </div>
   <div class="collage" aria-hidden="true">
-    <figure class="photo-card pc-1"><img src="images/hero1-1000.webp" srcset="images/hero1-600.webp 600w, images/hero1-1000.webp 1000w" sizes="(max-width:640px) 90vw, 520px" width="340" height="407" decoding="async" fetchpriority="high" alt=""><figcaption data-price-of="keto-pizza-not-gluten-free" data-label="Keto Pizza">Keto Pizza — Rs. 2,700</figcaption></figure>
-    <figure class="photo-card pc-2"><img src="images/hero2-1000.webp" srcset="images/hero2-600.webp 600w, images/hero2-1000.webp 1000w" sizes="(max-width:640px) 90vw, 520px" width="475" height="309" decoding="async" loading="lazy" alt=""><figcaption data-price-of="keto-chocolate-cake-with-chocolate-ganache" data-label="Chocolate Cake">Chocolate Cake — Rs. 5,400</figcaption></figure>
+    <figure class="photo-card pc-1"><img src="images/hero1-1000.webp" srcset="images/hero1-600.webp 600w, images/hero1-1000.webp 1000w" sizes="(max-width:640px) 90vw, 520px" width="475" height="407" decoding="async" fetchpriority="high" alt=""><figcaption>Keto Pizza — Rs. 2,700</figcaption></figure>
+    <figure class="photo-card pc-2"><img src="images/hero2-1000.webp" srcset="images/hero2-600.webp 600w, images/hero2-1000.webp 1000w" sizes="(max-width:640px) 90vw, 520px" width="475" height="309" decoding="async" loading="lazy" alt=""><figcaption>Chocolate Cake — Rs. 5,400</figcaption></figure>
     <figure class="photo-card pc-3"><img src="images/hero3-1000.webp" srcset="images/hero3-600.webp 600w, images/hero3-1000.webp 1000w" sizes="(max-width:640px) 90vw, 520px" width="475" height="359" decoding="async" loading="lazy" alt=""><figcaption>Almond Flour Bread</figcaption></figure>
     <svg class="stamp" viewBox="0 0 120 120" role="img" aria-label="Fat Burning Fuel Factory, since 2020">
       <defs><path id="stampCircle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
@@ -84,28 +85,12 @@
 </div>
 
 <div class="toolbar" id="menu">
-  <div class="ask-row">
-    <input id="search" type="search" placeholder="Search pizza, brownies… or ask" aria-label="Search the menu or ask a question" autocomplete="off" enterkeyhint="search">
-    <button id="askBtn" class="ask-btn" type="button" disabled>Ask</button>
-  </div>
-  <p id="hint" class="hint">Typing filters instantly. Press Ask for a written answer.</p>
+  <input id="search" type="search" placeholder="Search pizza, brownies, bread…" aria-label="Search products">
   <nav id="catNav" class="cat-nav" aria-label="Categories"></nav>
 </div>
 
-<div id="answer" class="answer-wrap" aria-live="polite"></div>
-
-<div class="board-tools">
-  <p id="count" class="count"></p>
-  <label class="sort" for="sortSel"><span>Sort</span>
-    <select id="sortSel">
-      <option value="default">Menu order</option>
-      <option value="price-asc">Price: low to high</option>
-      <option value="price-desc">Price: high to low</option>
-    </select>
-  </label>
-</div>
-
 <main id="grid" class="grid" aria-live="polite"></main>
+<p id="noResults" class="no-results" hidden>Nothing on the board matches that. Try another word — or ask us on WhatsApp, we probably bake it.</p>
 
 <section class="how">
   <h2>How the factory runs</h2>
@@ -147,20 +132,21 @@
 </section>
 
 <footer class="site-footer">
-  <span class="foot-logo"><img src="images/logo.webp" alt="Keto Genesis logo"></span>
+  <span class="foot-logo"><img src="images/logo.webp" alt="Keto Genesis logo" alt="Keto Genesis logo"></span>
   <p class="foot-name">Keto Genesis — The Fat Burning Fuel Factory</p>
   <p>Sugar-free · Low-carb · Diabetic-friendly options · Made fresh to order · Since 2020</p>
   <p><a href="https://wa.me/c/923215374880" target="_blank" rel="noopener">WhatsApp catalogue</a> · <a href="https://www.instagram.com/ketogenesiss" target="_blank" rel="noopener">Instagram</a> · <a href="https://maps.app.goo.gl/HyJ6GvAzaLGU71dy5" target="_blank" rel="noopener">Find us on Google Maps</a></p>
+  <p><a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms &amp; Conditions</a></p>
 </footer>
 
 <div id="cartOverlay" class="overlay" hidden></div>
 <aside id="cartDrawer" class="drawer" aria-label="Shopping cart" aria-hidden="true" inert>
   <div class="drawer-head">
-    <h2>Your cart</h2>
+    <h2>Your crate</h2>
     <button id="closeCart" class="icon-btn" aria-label="Close cart">✕</button>
   </div>
   <div id="cartItems" class="cart-items"></div>
-  <p id="cartEmpty" class="cart-empty">Your cart is empty.<br>Add something tasty from the board.</p>
+  <p id="cartEmpty" class="cart-empty">Your crate is empty.<br>Add something tasty from the board.</p>
   <div class="ship-meter" id="shipMeter">
     <p id="shipText"></p>
     <div class="ship-track"><div class="ship-fill" id="shipFill"></div></div>
@@ -169,7 +155,6 @@
     <label>Your name <input id="custName" type="text" placeholder="e.g. Ayesha Khan"></label>
     <label>Delivery area
       <select id="custArea">
-        <option value="" selected>Choose your area</option>
         <option value="rawalpindi">Rawalpindi (around Bahria Town)</option>
         <option value="islamabad">Islamabad</option>
         <option value="other">Other / ask me</option>
@@ -204,19 +189,8 @@
 
 <div id="toast" class="toast" role="status"></div>
 
-<!-- Shown after "Place order on WhatsApp". The cart is emptied at that
-     moment (so a second order never repeats the first one), and this is
-     the way back if WhatsApp did not open or the message was not sent. -->
-<div id="sentBar" class="sent-bar" role="status" hidden>
-  <p>Your order is in WhatsApp. Press <b>Send</b> there to place it.</p>
-  <div class="sent-acts">
-    <button type="button" id="restoreBtn" class="btn btn-ghost">Didn't send? Restore order</button>
-    <button type="button" id="sentClose" class="icon-btn" aria-label="Close">✕</button>
-  </div>
-</div>
-
 <script src="menu.js"></script>
-<script src="search.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="app.js" defer></script>
 </body>
 </html>
