@@ -619,7 +619,7 @@ const PRODUCTS = [
   "cat": "Cakes & Desserts",
   "img": "images/p100-800.webp",
   "desc": "Indulge in the ultimate keto treat: our decadent Keto Caramel Cake! Rich, velvety caramel and sweet",
-  "macros": "Macros per Brownie (1): Calories: 180 kcal Fat: 16.9g Protein: 6.0g Net Carbs: 2.7g",
+  "macros": "",
   "gf": true,
   "imgS": "images/p100-440.webp"
  },
