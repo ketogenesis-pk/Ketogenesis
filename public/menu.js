@@ -345,7 +345,7 @@ const PRODUCTS = [
   "img": "images/p60-800.webp",
   "desc": "1. Made from eggs and keto-friendly flours 2. Ready to use 3. Taste and texture identical to regular pasta Benefits: 1. Low-carb alternative for keto ",
   "fullDesc": "1. Made from eggs and keto-friendly flours 2. Ready to use 3. Taste and texture identical to regular pasta Benefits: 1. Low-carb alternative for keto diets 2. Suitable for weight management and diabetes control 3. Enjoy pasta without sacrificing flavor or texture Product Highlights: - Unique blend of eggs and keto-friendly flours - Perfect replica of traditional pasta experience - Convenient and easy to incorporate into keto meals.",
-  "macros": "",
+  "macros": "Macros per Full Batch (~727 g): Calories: 47 kcal Fat: 4.1g Protein: 2.4g Net Carbs: less than 0.1g Fiber: 7.5g",
   "gf": true,
   "imgS": "images/p60-440.webp",
   "ing": "Eggs, keto flours",
