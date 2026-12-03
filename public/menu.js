@@ -994,7 +994,7 @@ const PRODUCTS = [
   "img": "images/p27-800.webp",
   "desc": "Introducing our Keto Ranch Sauce - A Creamy, Dreamy, Keto-Friendly Twist on a Classic! Ranch dressing is a staple in many kitchens, but traditional…",
   "fullDesc": "Introducing our Keto Ranch Sauce - A Creamy, Dreamy, Keto-Friendly Twist on a Classic! Ranch dressing is a staple in many kitchens, but traditional recipes are often loaded with sugar, preservatives, and unhealthy ingredients. Our Keto Ranch Sauce is different. Made with real, wholesome ingredients, it's a delicious and healthy alternative that elevates your favorite dishes without compromising your keto lifestyle. Made with: - Fresh herbs and spices, carefully selected for maximum flavor - Premium, keto-friendly ingredients, chosen for their nutritional benefits Our Keto Ranch Sauce is perfect for: - Dipping your favorite keto snacks - Dressing your salads - Adding a creamy twist to your meals Experience the flavor and satisfaction of a classic ranch sauce, without the guilt or compromise. Try our Keto Ranch Sauce today and discover a whole new world of keto-friendly flavor!",
-  "macros": "",
+  "macros": "Macros Per 1 Tbsp (15 g): Calories: ~51 kcal Fat: 5.3g Protein: 0.4g Net Carbs: 0.7g Fiber: less than 0.1g Sodium: ~46mg",
   "gf": true,
   "imgS": "images/p27-440.webp"
  },
@@ -1261,7 +1261,7 @@ const PRODUCTS = [
   "img": "images/p19-800.webp",
   "desc": "Our *Keto Salted Lemon Fizz* sounds like a refreshing and thoughtful beverage! Here's what stands out: *Electrolyte Replenishment* - *Himalayan pink…",
   "fullDesc": "Our *Keto Salted Lemon Fizz* sounds like a refreshing and thoughtful beverage! Here's what stands out: *Electrolyte Replenishment* - *Himalayan pink salt*: Provides 500mg sodium, an essential electrolyte that can become depleted on a keto diet. - *Losalt (potassium salt)*: Adds 600mg potassium, another crucial electrolyte that helps maintain proper hydration and nerve function. *Keto-Friendly and Refreshing* - *Freshly squeezed lemon*: Adds a burst of citrus flavor without adding carbs or sugars. - *Mineral water with fizz*: Provides a refreshing and bubbly texture without any added sugars or artificial ingredients. *Benefits* - *Replenishes electrolytes*: The combination of sodium and potassium helps replenish essential electrolytes, which can become depleted on a keto diet. - *Low-carb and sugar-free*: This drink is free from added sugars and carbs, making it perfect for those following a keto diet. - *Hydrating and refreshing*: The lemon, salt, and mineral water make for a refreshing and hydrating drink. *Enjoy Your Keto Salted Lemon Fizz* - Perfect for hot summer days or as a pick-me-up any time of the year. - Feel good about staying hydrated and replenishing essential electrolytes while enjoying a delicious and guilt-free beverage.",
-  "macros": "",
+  "macros": "Macros per bottle: Calories: ~4 kcal Fat: 0g Protein: 0g Net Carbs: 1.3g Sodium: ~3,488mg Potassium: ~21mg",
   "gf": true,
   "imgS": "images/p19-440.webp",
   "ing": "Lemon, Himalayan pink salt, LoSalt"

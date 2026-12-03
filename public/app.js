@@ -317,7 +317,7 @@ pModal.innerHTML = `
 document.body.append(pOverlay, pModal);
 let pmId = null;
 
-const MAC_LABELS = ["Net Carbs", "Total Carbs", "Calories", "Energy", "Proteins", "Protein", "Fats", "Fat", "Carbs", "Fiber", "Fibre", "Sodium", "Sugar", "Cals"];
+const MAC_LABELS = ["Net Carbs", "Total Carbs", "Calories", "Energy", "Proteins", "Protein", "Fats", "Fat", "Carbs", "Fiber", "Fibre", "Potassium", "Sodium", "Sugar", "Cals"];
 function renderMacros(el, raw) {
   el.innerHTML = "";
   if (!raw) { el.style.display = "none"; return; }
