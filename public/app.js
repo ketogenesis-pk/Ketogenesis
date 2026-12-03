@@ -308,15 +308,36 @@ pModal.innerHTML = `
   <div class="pm-body">
     <p class="pm-cat" id="pmCat"></p>
     <h2 class="pm-name" id="pmName"></h2>
-    <div class="macros pm-macros" id="pmMacros"></div>
     <p class="ing pm-ing" id="pmIng"></p>
     <div class="pm-desc" id="pmDesc"></div>
+    <div class="pm-macros" id="pmMacros"></div>
     <div class="add-row pm-action" id="pmAction"></div>
     <p class="pm-note">Everything is pre-order — baked fresh for the next day. Order here or on WhatsApp 0321-5374880.</p>
   </div>`;
 document.body.append(pOverlay, pModal);
 let pmId = null;
 
+const MAC_LABELS = ["Net Carbs", "Total Carbs", "Calories", "Energy", "Proteins", "Protein", "Fats", "Fat", "Carbs", "Fiber", "Fibre", "Sodium", "Sugar", "Cals"];
+function renderMacros(el, raw) {
+  el.innerHTML = "";
+  if (!raw) { el.style.display = "none"; return; }
+  el.style.display = "";
+  const segRe = new RegExp("\\b(" + MAC_LABELS.join("|") + ")\\b\\s*:?\\s*", "gi");
+  String(raw).split(" · ").forEach(block => {
+    block = block.trim(); if (!block) return;
+    const marked = block.replace(segRe, "\u0001$1\u0002");
+    const chunks = marked.split("\u0001");
+    const head = (chunks[0] || "").replace(/[*:\s]+$/, "").trim();
+    if (head) { const h = document.createElement("p"); h.className = "pm-mac-head"; h.textContent = head; el.appendChild(h); }
+    chunks.slice(1).forEach(ch => {
+      const kv = ch.split("\u0002"); if (kv.length < 2) return;
+      const row = document.createElement("div"); row.className = "pm-mac-row";
+      const lab = document.createElement("span"); lab.textContent = kv[0];
+      const val = document.createElement("b"); val.textContent = kv[1].trim().replace(/[*]+$/, "").trim();
+      row.append(lab, val); el.appendChild(row);
+    });
+  });
+}
 function fmtDesc(t) {
   const esc = String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   return esc.replace(/\*([^*\n]+)\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>");
@@ -346,8 +367,7 @@ function openProduct(id) {
   document.getElementById("pmPrice").textContent = rs(p.price);
   document.getElementById("pmCat").textContent = p.cat;
   document.getElementById("pmName").textContent = p.name;
-  const mac = document.getElementById("pmMacros");
-  mac.textContent = p.macros || ""; mac.style.display = p.macros ? "" : "none";
+  renderMacros(document.getElementById("pmMacros"), p.macros || "");
   const ing = document.getElementById("pmIng");
   ing.innerHTML = p.ing ? `<b>${p.ingLabel || "Key ingredients"}:</b> ${p.ing}` : ""; ing.style.display = p.ing ? "" : "none";
   document.getElementById("pmDesc").innerHTML = fmtDesc(p.fullDesc || p.desc || "");

@@ -232,7 +232,12 @@ h1,h2,.serif{font-family:"Fraunces",Georgia,serif}
 .pm-body{padding:26px 22px 20px;display:flex;flex-direction:column;gap:9px}
 .pm-cat{margin:0;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
 .pm-name{margin:0;font-family:"Fraunces",Georgia,serif;font-weight:900;font-size:1.7rem;line-height:1.12}
-.pm-macros{font-size:.8rem;border-top:2px dashed var(--line);padding-top:10px}
+.pm-macros{border-top:2px dashed var(--line);padding-top:10px;margin-top:2px}
+.pm-mac-head{margin:8px 0 3px;font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.pm-mac-head:first-child{margin-top:0}
+.pm-mac-row{display:flex;justify-content:space-between;gap:14px;padding:3px 0;border-bottom:1px dotted var(--line);font-size:.9rem}
+.pm-mac-row span{color:var(--ink-soft)}
+.pm-mac-row b{font-weight:800;white-space:nowrap}
 .pm-ing{font-size:.9rem;-webkit-line-clamp:unset;display:block}
 .pm-desc{font-size:.96rem;color:var(--ink-soft);line-height:1.6}
 .pm-desc strong{color:var(--ink)}
