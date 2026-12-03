@@ -1019,7 +1019,7 @@ const PRODUCTS = [
   "img": "images/p101-800.webp",
   "desc": "",
   "fullDesc": "",
-  "macros": "",
+  "macros": "Macros Per 1 Tbsp (15 g): Calories: 1 kcal Fat: 0g Protein: 0g Net Carbs: 0g Fiber: 0.1g Sodium: 75mg",
   "gf": true,
   "imgS": "images/p101-440.webp"
  },
@@ -1299,7 +1299,7 @@ const PRODUCTS = [
   "img": "images/p18-800.webp",
   "desc": "*Sparkling Mineral Water: Nature's Refreshment* Indulge in the crisp, refreshing taste of *zero calorie* sparkling mineral water, made with naturally…",
   "fullDesc": "*Sparkling Mineral Water: Nature's Refreshment* Indulge in the crisp, refreshing taste of *zero calorie* sparkling mineral water, made with naturally sourced mineral water. *Benefits:* - Rich in essential minerals (calcium, magnesium, potassium) - Alkaline pH for digestive health - No artificial flavors or preservatives - Low calorie count *Tasting Notes:* - Clean, refreshing flavor - Subtle mineral undertones - Crisp, fizzy texture *Perfect For:* - Healthy hydration - Post-workout refreshment - Social gatherings - Food pairing (enhances flavors) *Others Qualities* - Non-GMO - Gluten-Free *Net Content:* 500ml (16.9 fl oz)",
-  "macros": "",
+  "macros": "Macros per bottle: Calories: 0 kcal Fat: 0g Protein: 0g Carbs: 0g",
   "gf": true,
   "imgS": "images/p18-440.webp",
   "ing": "Naturally sourced mineral water"
