@@ -955,7 +955,7 @@ const PRODUCTS = [
   "img": "images/p35-800.webp",
   "desc": "sweetened with Monkfruit this chatni doesn't has imli but gives a tangy kick. perfect to have with keto pakora, dahi baray or with food of your…",
   "fullDesc": "sweetened with Monkfruit this chatni doesn't has imli but gives a tangy kick. perfect to have with keto pakora, dahi baray or with food of your choice. this sauce is almost calorie free as any calories in it are coming from herbs and spices, so you don't have to worry about calories and carbs",
-  "macros": "",
+  "macros": "Macros Per 1 Tbsp (15 g): Calories: ~1 kcal Fat: 0g Protein: 0g Net Carbs: 0g Fiber: 0.1g Sodium: ~75mg",
   "gf": true,
   "imgS": "images/p35-440.webp",
   "ing": "Monkfruit, herbs & spices"
