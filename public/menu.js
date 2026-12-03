@@ -666,7 +666,7 @@ const PRODUCTS = [
   "cat": "Cakes & Desserts",
   "img": "images/p72-800.webp",
   "desc": "Crunch into our deliciously healthy Keto Granola Bars! Made with a rich blend of: - Crunchy almond",
-  "macros": "",
+  "macros": "Macros per Square (1): Calories: 186 kcal Fat: 17.4g Carbs: 2.8g Protein: 5.5g",
   "gf": true,
   "imgS": "images/p72-440.webp",
   "ing": "Blanched almond flour, almonds, flax seed, coconut, psyllium husk, allulose & monkfruit"
