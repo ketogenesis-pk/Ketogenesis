@@ -64,16 +64,16 @@ function cardHTML(p) {
     ? `<span class="flag gf">Gluten-free</span>`
     : `<span class="flag warn">Contains gluten</span>`;
   return `<article class="pcard${p.oos ? " is-oos" : ""}">
-    <div class="pcard-media">
+    <div class="pcard-media" data-view="${p.id}" title="See full details">
       <img src="${p.img}" srcset="${p.imgS} 440w, ${p.img} 800w" sizes="(max-width:640px) 46vw, 320px" alt="${p.name}" loading="lazy" decoding="async">
       ${flag}
       <span class="price-tag">${rs(p.price)}</span>
     </div>
     <div class="pcard-body">
-      <h3>${p.name}</h3>
+      <h3 data-view="${p.id}" title="See full details">${p.name}</h3>
       ${p.macros ? `<div class="macros">${p.macros}</div>` : ""}
       ${p.ing ? `<p class="ing"><b>${p.ingLabel || "Key ingredients"}:</b> ${p.ing}</p>` : ""}
-      ${p.desc ? `<p class="desc">${p.desc}</p>` : ""}
+      ${p.desc ? `<p class="desc" data-view="${p.id}" title="See full details">${p.desc}</p>` : ""}
       <div class="add-row">${action}</div>
     </div>
   </article>`;
@@ -85,6 +85,7 @@ function renderGrid() {
     (query === "" || (p.name + " " + p.cat + " " + p.desc + " " + (p.ing || "")).toLowerCase().includes(query)));
   grid.innerHTML = items.map(cardHTML).join("");
   noResults.hidden = items.length > 0;
+  grid.querySelectorAll("[data-view]").forEach(el => el.onclick = () => openProduct(+el.dataset.view));
   grid.querySelectorAll("[data-add]").forEach(b => b.onclick = () => changeQty(+b.dataset.add, 1, true));
   grid.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => changeQty(+b.dataset.inc, 1));
   grid.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => changeQty(+b.dataset.dec, -1));
@@ -290,6 +291,80 @@ document.getElementById("checkoutBtn").onclick = () => {
   const url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
   window.open(url, "_blank");
 };
+
+
+// ---- Product popup (full WhatsApp description + macros) ----
+const pOverlay = document.createElement("div");
+pOverlay.className = "overlay product-overlay";
+pOverlay.hidden = true;
+const pModal = document.createElement("div");
+pModal.className = "product-modal";
+pModal.setAttribute("role", "dialog");
+pModal.setAttribute("aria-modal", "true");
+pModal.hidden = true;
+pModal.innerHTML = `
+  <button class="icon-btn pm-close" id="pmClose" aria-label="Close">✕</button>
+  <div class="pm-media"><img id="pmImg" alt=""><span class="flag" id="pmFlag"></span><span class="price-tag" id="pmPrice"></span></div>
+  <div class="pm-body">
+    <p class="pm-cat" id="pmCat"></p>
+    <h2 class="pm-name" id="pmName"></h2>
+    <div class="macros pm-macros" id="pmMacros"></div>
+    <p class="ing pm-ing" id="pmIng"></p>
+    <div class="pm-desc" id="pmDesc"></div>
+    <div class="add-row pm-action" id="pmAction"></div>
+    <p class="pm-note">Everything is pre-order — baked fresh for the next day. Order here or on WhatsApp 0321-5374880.</p>
+  </div>`;
+document.body.append(pOverlay, pModal);
+let pmId = null;
+
+function fmtDesc(t) {
+  const esc = String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return esc.replace(/\*([^*\n]+)\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>");
+}
+function pmActionHTML(p) {
+  const q = cart[p.id] || 0;
+  if (p.oos) return `<button class="add-btn oos-btn" disabled>Out of stock</button>`;
+  if (q === 0) return `<button class="add-btn" data-madd="${p.id}">Add to crate +</button>`;
+  return `<div class="stepper"><button data-mdec="${p.id}" aria-label="Remove one">−</button><b>${q} in your crate</b><button data-minc="${p.id}" aria-label="Add one">+</button></div>`;
+}
+function refreshPmAction() {
+  const p = PRODUCTS.find(x => x.id === pmId); if (!p) return;
+  const box = document.getElementById("pmAction");
+  box.innerHTML = pmActionHTML(p);
+  box.querySelectorAll("[data-madd]").forEach(b => b.onclick = () => { changeQty(+b.dataset.madd, 1, true); refreshPmAction(); });
+  box.querySelectorAll("[data-minc]").forEach(b => b.onclick = () => { changeQty(+b.dataset.minc, 1); refreshPmAction(); });
+  box.querySelectorAll("[data-mdec]").forEach(b => b.onclick = () => { changeQty(+b.dataset.mdec, -1); refreshPmAction(); });
+}
+function openProduct(id) {
+  const p = PRODUCTS.find(x => x.id === id); if (!p) return;
+  pmId = id;
+  const img = document.getElementById("pmImg");
+  img.src = p.img; img.srcset = `${p.imgS} 440w, ${p.img} 800w`; img.alt = p.name;
+  const flag = document.getElementById("pmFlag");
+  flag.textContent = p.oos ? "Out of stock" : p.gf ? "Gluten-free" : "Contains gluten";
+  flag.className = "flag " + (p.oos ? "oos" : p.gf ? "gf" : "warn");
+  document.getElementById("pmPrice").textContent = rs(p.price);
+  document.getElementById("pmCat").textContent = p.cat;
+  document.getElementById("pmName").textContent = p.name;
+  const mac = document.getElementById("pmMacros");
+  mac.textContent = p.macros || ""; mac.style.display = p.macros ? "" : "none";
+  const ing = document.getElementById("pmIng");
+  ing.innerHTML = p.ing ? `<b>${p.ingLabel || "Key ingredients"}:</b> ${p.ing}` : ""; ing.style.display = p.ing ? "" : "none";
+  document.getElementById("pmDesc").innerHTML = fmtDesc(p.fullDesc || p.desc || "");
+  refreshPmAction();
+  pOverlay.hidden = false; pModal.hidden = false;
+  requestAnimationFrame(() => pModal.classList.add("open"));
+  document.body.style.overflow = "hidden";
+}
+function closeProduct() {
+  pModal.classList.remove("open");
+  pOverlay.hidden = true; pModal.hidden = true;
+  document.body.style.overflow = "";
+  pmId = null;
+}
+document.getElementById("pmClose").onclick = closeProduct;
+pOverlay.onclick = closeProduct;
+document.addEventListener("keydown", e => { if (e.key === "Escape" && pmId !== null) closeProduct(); });
 
 renderCats();
 renderGrid();
