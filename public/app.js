@@ -126,12 +126,16 @@ function renderShipMeter() {
     meter.classList.add("free");
     fill.style.width = "100%";
     text.textContent = "FREE delivery unlocked — nice haul.";
-  } else {
+  } else if (sub > DISCOUNT_OVER) {
     meter.classList.remove("free");
     fill.style.width = Math.min(100, Math.round(sub / FREE_DELIVERY_OVER * 100)) + "%";
+    text.textContent = rs(DISCOUNT_AMOUNT) + " OFF applied! Add " + rs(FREE_DELIVERY_OVER - sub) + " more and delivery is FREE.";
+  } else {
+    meter.classList.remove("free");
+    fill.style.width = Math.min(100, Math.round(sub / (DISCOUNT_OVER + 1) * 100)) + "%";
     text.textContent = sub === 0
-      ? "Free delivery kicks in at " + rs(FREE_DELIVERY_OVER) + " or above."
-      : "Add " + rs(FREE_DELIVERY_OVER - sub) + " more and delivery is FREE.";
+      ? "Get " + rs(DISCOUNT_AMOUNT) + " OFF on orders above " + rs(DISCOUNT_OVER) + " — and FREE delivery at " + rs(FREE_DELIVERY_OVER) + " or above."
+      : "Add " + rs(DISCOUNT_OVER + 1 - sub) + " more to unlock " + rs(DISCOUNT_AMOUNT) + " OFF.";
   }
 }
 
