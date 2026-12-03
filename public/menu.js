@@ -234,7 +234,7 @@ const PRODUCTS = [
   "img": "images/p49-800.webp",
   "desc": "Revolutionize your keto meals with our exclusive Keto Fettuccini Lasagna Sheets! Made from eggs and keto-friendly flours, these one-of-a-kind sheets: ",
   "fullDesc": "\"Revolutionize your keto meals with our exclusive Keto Fettuccini Lasagna Sheets! Made from eggs and keto-friendly flours, these one-of-a-kind sheets: - Mimic traditional pasta's taste and texture - Ready to use, no prep required - Perfect for keto lasagna, roll-ups, and more! Enjoy the convenience and flavor of authentic pasta, guilt-free!\"",
-  "macros": "",
+  "macros": "Macros per Full Batch (~727 g): Calories: 47 kcal Fat: 4.1g Protein: 2.4g Net Carbs: less than 0.1g Fiber: 7.5g",
   "gf": true,
   "imgS": "images/p49-440.webp",
   "ing": "Eggs, keto flours",
