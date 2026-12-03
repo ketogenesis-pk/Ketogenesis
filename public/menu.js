@@ -654,7 +654,7 @@ const PRODUCTS = [
   "cat": "Cakes & Desserts",
   "img": "images/p86-800.webp",
   "desc": "🍫 Keto Chocolate Mud Cake Made with almond flour, unsweetened cocoa powder, and zero-calorie monk fr",
-  "macros": "",
+  "macros": "Macros per half cake (1/2 serving) Calories 382 kcal Fat 35.4g Protein 8.8g Net Carbs 5.1g",
   "gf": true,
   "imgS": "images/p86-440.webp",
   "ing": "Almond flour, cocoa powder, monkfruit"
