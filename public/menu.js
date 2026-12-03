@@ -607,7 +607,7 @@ const PRODUCTS = [
   "cat": "Cakes & Desserts",
   "img": "images/p109-800.webp",
   "desc": "Treat yourself to the ultimate keto delight! Our scrumptious brownies are made with premium almond f",
-  "macros": "",
+  "macros": "Macros per Brownie (1): Calories: 180 kcal Fat: 16.9g Protein: 6.0g Net Carbs: 2.7g",
   "gf": true,
   "imgS": "images/p109-440.webp",
   "ing": "Almond flour, allulose"
@@ -619,7 +619,7 @@ const PRODUCTS = [
   "cat": "Cakes & Desserts",
   "img": "images/p100-800.webp",
   "desc": "Indulge in the ultimate keto treat: our decadent Keto Caramel Cake! Rich, velvety caramel and sweet",
-  "macros": "",
+  "macros": "Macros per Brownie (1): Calories: 180 kcal Fat: 16.9g Protein: 6.0g Net Carbs: 2.7g",
   "gf": true,
   "imgS": "images/p100-440.webp"
  },
