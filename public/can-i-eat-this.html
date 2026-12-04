@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Can I Eat This? — Keto Genesis</title>
+<meta name="description" content="Tap a food to see its approximate net carbs and whether it fits a keto day — plus the Keto Genesis swap where we bake one.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,900&family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .ce-wrap{max-width:920px;margin:0 auto;padding:18px 14px 40px}
+  .ce-head{text-align:center;padding:14px 6px 4px}
+  .ce-head h1{font-family:Fraunces,serif;font-weight:900;font-size:clamp(1.7rem,6vw,2.6rem);margin:.2em 0}
+  .ce-head h1 em{color:#0B4A36;font-style:italic}
+  .ce-head p{color:var(--ink-soft);max-width:560px;margin:0 auto}
+  .legend{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0 6px;font-size:.85rem;font-weight:700}
+  .legend span{border:2px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--panel)}
+  .grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+  .food-card{perspective:700px;cursor:pointer;background:none;border:none;padding:0;font-family:inherit;text-align:inherit}
+  .fc-inner{position:relative;transform-style:preserve-3d;transition:transform .5s ease;min-height:158px}
+  .food-card.flipped .fc-inner{transform:rotateY(180deg)}
+  .fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2.5px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 10px;text-align:center;background:var(--panel)}
+  .fc-back{transform:rotateY(180deg)}
+  .fc-emoji{font-size:2.3rem;line-height:1}
+  .fc-name{font-weight:800;font-size:1rem}
+  .fc-serving{font-size:.78rem;color:var(--ink-soft)}
+  .fc-tap{font-size:.72rem;color:#0B4A36;font-weight:800;letter-spacing:.04em}
+  .fc-carbs{font-family:Fraunces,serif;font-weight:900;font-size:1.5rem}
+  .fc-carbs small{font-size:.8rem;font-family:Archivo,sans-serif;font-weight:700;color:var(--ink-soft)}
+  .badge{font-weight:800;font-size:.8rem;border-radius:999px;padding:4px 12px;border:2px solid var(--line)}
+  .badge.ok{background:#E2F0E2;color:#1d5c33}
+  .badge.mid{background:#FFF3CD;color:#7a5b00}
+  .badge.no{background:#FDE3E3;color:#8c1d1d}
+  .fc-swap{font-size:.78rem;margin-top:6px}
+  .fc-swap a{color:#0B4A36;font-weight:800}
+  .ce-ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:26px 0 8px}
+  .ce-note{text-align:center;font-size:.8rem;color:var(--ink-soft);max-width:520px;margin:8px auto 0}
+  .back-link{display:inline-block;margin:10px 0 0;font-weight:700}
+  @media (max-width:420px){.grid-cards{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<div style="background:#0B4A36;color:#fff;text-align:center;font-weight:700;padding:9px 12px;font-size:15px;letter-spacing:.02em;">LIMITED TIME — Website-only offers: <span style="color:#FFC107">Rs 200 OFF</span> orders above Rs 5,000 &nbsp;·&nbsp; <span style="color:#FFC107">FREE delivery</span> above Rs 8,000</div>
+
+<header class="site-header">
+  <a class="brand" href="/">
+    <span class="brand-logo"><img src="images/logo.webp" alt="Keto Genesis logo"></span>
+    <span class="brand-text"><strong>Keto Genesis</strong><small>The Fat Burning Fuel Factory</small></span>
+  </a>
+  <div class="header-actions"><a class="phone-link" href="tel:+923215374880">0321-5374880</a></div>
+</header>
+
+<main class="ce-wrap">
+  <div class="ce-head">
+    <h1>Can I <em>Eat This?</em> 🤔</h1>
+    <p>Tap any food to flip the card and see its <strong>approximate net carbs per typical serving</strong> — and whether it fits a keto day.</p>
+  </div>
+
+  <div class="legend">
+    <span>✅ Keto OK — up to 5g</span>
+    <span>⚠️ Careful — 6–15g</span>
+    <span>❌ Skip it — over 15g</span>
+  </div>
+
+  <div class="grid-cards" id="cards"></div>
+
+  <div class="ce-ctas">
+    <a class="btn btn-ember" href="/#menu">Shop keto best-sellers</a>
+    <a class="btn btn-wa" href="https://wa.me/923215374880" target="_blank" rel="noopener">Order on WhatsApp</a>
+    <a class="btn btn-ghost" href="/future-you.html">✨ Try: See Your Future You</a>
+  </div>
+  <p class="ce-note">Net-carb figures are widely used approximate values for the serving shown — individual recipes vary. This is a fun guide, not medical advice.</p>
+  <a class="back-link" href="/">← Back to the shop</a>
+</main>
+
+<footer class="site-footer">
+  <p class="foot-name">Keto Genesis — The Fat Burning Fuel Factory</p>
+  <p>Sugar-free · Low-carb · Made fresh to order · Since 2020</p>
+  <p><a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms &amp; Conditions</a></p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  // carbs = approximate NET carbs (g) per serving shown.
+  var FOODS=[
+    {name:"Chapati / Roti", emoji:"🫓", serving:"1 piece", carbs:15, swap:{label:"Keto Roti Flour Premix", href:"/#menu"}},
+    {name:"Naan", emoji:"🍞", serving:"1 piece", carbs:40, swap:{label:"Raw Almond Flour Bread — Rs 2,800", href:"/#menu"}},
+    {name:"Aloo Paratha", emoji:"🥞", serving:"1 piece", carbs:30, swap:{label:"Keto Chicken Cheese Paratha — Rs 950", href:"/#menu"}},
+    {name:"Chicken Biryani", emoji:"🍛", serving:"1 plate", carbs:45},
+    {name:"Samosa", emoji:"🔺", serving:"1 piece", carbs:15},
+    {name:"Pakora", emoji:"🧆", serving:"4 pieces", carbs:10},
+    {name:"Doodh Patti Chai (sweet)", emoji:"🍵", serving:"1 cup", carbs:12},
+    {name:"Gulab Jamun", emoji:"🍮", serving:"1 piece", carbs:20, swap:{label:"Chocolate Mud Cake — Rs 3,200", href:"/#menu"}},
+    {name:"Jalebi", emoji:"🌀", serving:"2 pieces", carbs:25, swap:{label:"Chocolate Cake — Rs 5,400", href:"/#menu"}},
+    {name:"White Rice", emoji:"🍚", serving:"1 cup, cooked", carbs:40},
+    {name:"Daal", emoji:"🍲", serving:"1 bowl", carbs:18},
+    {name:"Channa Chaat", emoji:"🥗", serving:"1 bowl", carbs:25},
+    {name:"French Fries", emoji:"🍟", serving:"medium portion", carbs:30},
+    {name:"Beef Burger (with bun)", emoji:"🍔", serving:"1 burger", carbs:30},
+    {name:"Pizza Slice (regular)", emoji:"🍕", serving:"1 slice", carbs:30, swap:{label:"Keto Pizza — Rs 2,700", href:"/#menu"}},
+    {name:"Boiled Egg", emoji:"🥚", serving:"1 egg", carbs:0.5},
+    {name:"Chicken Tikka", emoji:"🍗", serving:"1 leg piece", carbs:2},
+    {name:"Seekh Kebab", emoji:"🍢", serving:"1 kebab", carbs:1},
+    {name:"Paneer Tikka", emoji:"🧀", serving:"100 g", carbs:3},
+    {name:"Butter Coffee", emoji:"☕", serving:"1 cup, unsweetened", carbs:0},
+    {name:"Green Tea", emoji:"🍃", serving:"1 cup, unsweetened", carbs:0},
+    {name:"Cucumber Raita", emoji:"🥒", serving:"small bowl", carbs:4},
+    {name:"Mixed Salad", emoji:"🥬", serving:"1 bowl", carbs:3},
+    {name:"Almonds", emoji:"🌰", serving:"10 nuts", carbs:2}
+  ];
+  function verdict(c){
+    if(c<=5) return {cls:"ok", text:"✅ Keto OK"};
+    if(c<=15) return {cls:"mid", text:"⚠️ Careful — small portion"};
+    return {cls:"no", text:"❌ Skip it"};
+  }
+  function fmt(c){ return (c%1===0)? String(c) : String(c); }
+  var wrap=document.getElementById('cards');
+  FOODS.forEach(function(f){
+    var v=verdict(f.carbs);
+    var btn=document.createElement('button');
+    btn.type='button'; btn.className='food-card';
+    btn.setAttribute('aria-label', f.name+' — tap to see net carbs');
+    var swapHtml = f.swap ? '<div class="fc-swap">Keto Genesis swap:<br><a href="'+f.swap.href+'">'+f.swap.label+'</a></div>' : '';
+    btn.innerHTML =
+      '<div class="fc-inner">'+
+        '<div class="fc-face fc-front">'+
+          '<div class="fc-emoji" aria-hidden="true">'+f.emoji+'</div>'+
+          '<div class="fc-name">'+f.name+'</div>'+
+          '<div class="fc-serving">'+f.serving+'</div>'+
+          '<div class="fc-tap">TAP TO FLIP</div>'+
+        '</div>'+
+        '<div class="fc-face fc-back">'+
+          '<div class="fc-carbs">'+fmt(f.carbs)+'g <small>net carbs</small></div>'+
+          '<span class="badge '+v.cls+'">'+v.text+'</span>'+
+          swapHtml+
+        '</div>'+
+      '</div>';
+    btn.addEventListener('click',function(e){
+      if(e.target && e.target.tagName==='A') return; // let swap link work
+      btn.classList.toggle('flipped');
+    });
+    wrap.appendChild(btn);
+  });
+})();
+</script>
+</body>
+</html>

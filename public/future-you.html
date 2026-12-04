@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>See Your Future You — Keto Genesis</title>
+<meta name="description" content="A fun preview: take a selfie, slide to the kilos you want to lose, and see a slimmer you. Your photo never leaves your phone.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,900&family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .fy-wrap{max-width:860px;margin:0 auto;padding:18px 14px 40px}
+  .fy-head{text-align:center;padding:14px 6px 4px}
+  .fy-head h1{font-family:Fraunces,serif;font-weight:900;font-size:clamp(1.7rem,6vw,2.6rem);margin:.2em 0}
+  .fy-head h1 em{color:#0B4A36;font-style:italic}
+  .fy-head p{color:var(--ink-soft);max-width:560px;margin:0 auto}
+  .fy-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 6px}
+  .fy-privacy{text-align:center;font-size:.86rem;color:var(--ink-soft);margin:4px 0 14px}
+  .fy-privacy strong{color:#0B4A36}
+  #camBox{display:none;margin:0 auto 14px;max-width:420px;text-align:center}
+  #camVideo{width:100%;border-radius:16px;border:2.5px solid var(--line);transform:scaleX(-1);background:#000}
+  .frames{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  .frame{background:var(--panel);border:2.5px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);overflow:hidden}
+  .frame figcaption{font-weight:800;letter-spacing:.03em;text-align:center;padding:9px 6px;font-size:.98rem}
+  .frame figcaption .tag{display:inline-block;background:#0B4A36;color:#fff;border-radius:999px;padding:2px 12px}
+  .frame figcaption .tag.after{background:#FFC107;color:#111}
+  .frame .ph{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;color:var(--ink-soft);font-size:.9rem;text-align:center;padding:12px;background:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(127,127,127,.06) 10px,rgba(127,127,127,.06) 20px)}
+  .frame canvas{width:100%;height:auto;display:none}
+  .slider-box{margin:22px auto 6px;max-width:560px;text-align:center}
+  .slider-box label{font-weight:800;font-size:1.05rem}
+  .slider-box output{color:#0B4A36;font-weight:900}
+  input[type=range]{width:100%;accent-color:#0B4A36;height:36px;cursor:pointer}
+  .ticks{display:flex;justify-content:space-between;font-size:.78rem;color:var(--ink-soft);margin-top:-4px}
+  .future-line{text-align:center;font-family:Fraunces,serif;font-weight:900;font-size:clamp(1.2rem,4.5vw,1.7rem);margin:16px 0 4px}
+  .future-line span{color:#0B4A36}
+  .fy-ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+  .fy-note{text-align:center;font-size:.8rem;color:var(--ink-soft);max-width:520px;margin:10px auto 0}
+  .fy-status{text-align:center;font-size:.88rem;color:var(--ink-soft);min-height:1.2em}
+  .back-link{display:inline-block;margin:8px 0 0;font-weight:700}
+  @media (max-width:380px){.frames{gap:8px}}
+</style>
+</head>
+<body>
+
+<div style="background:#0B4A36;color:#fff;text-align:center;font-weight:700;padding:9px 12px;font-size:15px;letter-spacing:.02em;">LIMITED TIME — Website-only offers: <span style="color:#FFC107">Rs 200 OFF</span> orders above Rs 5,000 &nbsp;·&nbsp; <span style="color:#FFC107">FREE delivery</span> above Rs 8,000</div>
+
+<header class="site-header">
+  <a class="brand" href="/">
+    <span class="brand-logo"><img src="images/logo.webp" alt="Keto Genesis logo"></span>
+    <span class="brand-text"><strong>Keto Genesis</strong><small>The Fat Burning Fuel Factory</small></span>
+  </a>
+  <div class="header-actions"><a class="phone-link" href="tel:+923215374880">0321-5374880</a></div>
+</header>
+
+<main class="fy-wrap">
+  <div class="fy-head">
+    <h1>See Your <em>Future You</em> ✨</h1>
+    <p>Take a selfie or upload a photo, then drag the slider to the kilos you want to lose — and watch the After frame slim down, live.</p>
+  </div>
+
+  <div class="fy-actions">
+    <button id="camBtn" class="btn btn-ember" type="button">📸 Take a selfie</button>
+    <button id="uploadBtn" class="btn btn-ghost" type="button">🖼️ Upload a photo</button>
+    <input id="fileInput" type="file" accept="image/*" hidden>
+  </div>
+  <p class="fy-privacy">🔒 <strong>Your photo never leaves your phone.</strong> Everything happens right here in your browser — nothing is uploaded or stored.</p>
+
+  <div id="camBox">
+    <video id="camVideo" autoplay playsinline muted></video>
+    <div class="fy-actions">
+      <button id="snapBtn" class="btn btn-ember" type="button">Capture</button>
+      <button id="camCancel" class="btn btn-ghost" type="button">Cancel</button>
+    </div>
+  </div>
+
+  <p class="fy-status" id="status"></p>
+
+  <div class="frames">
+    <figure class="frame" style="margin:0">
+      <div class="ph" id="nowPh">Your photo<br>appears here</div>
+      <canvas id="nowCanvas" width="480" height="640"></canvas>
+      <figcaption><span class="tag">Now</span></figcaption>
+    </figure>
+    <figure class="frame" style="margin:0">
+      <div class="ph" id="afterPh">Your future you<br>appears here</div>
+      <canvas id="afterCanvas" width="480" height="640"></canvas>
+      <figcaption><span class="tag after" id="afterTag">After −10 kg</span></figcaption>
+    </figure>
+  </div>
+
+  <div class="slider-box">
+    <label for="kgSlider">I want to lose <output id="kgOut">10</output> kg</label>
+    <input type="range" id="kgSlider" min="1" max="50" step="1" value="10" aria-label="Kilos to lose">
+    <div class="ticks"><span>1 kg</span><span>25 kg</span><span>50 kg</span></div>
+  </div>
+
+  <p class="future-line" id="futureLine">−<span>10</span> kg — this could be you.</p>
+
+  <div class="fy-ctas">
+    <a class="btn btn-ember" href="/#menu">Shop keto best-sellers</a>
+    <a class="btn btn-wa" href="https://wa.me/923215374880" target="_blank" rel="noopener">Order on WhatsApp</a>
+    <button class="btn btn-ghost" id="dlBtn" type="button" disabled>⬇️ Download After photo</button>
+  </div>
+
+  <p class="fy-note">Fun preview only — results vary; this is not a medical prediction. A selfie mostly shows your face, and the face is exactly where the first kilos show in real life too.</p>
+  <a class="back-link" href="/">← Back to the shop</a>
+</main>
+
+<footer class="site-footer">
+  <p class="foot-name">Keto Genesis — The Fat Burning Fuel Factory</p>
+  <p>Sugar-free · Low-carb · Made fresh to order · Since 2020</p>
+  <p><a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms &amp; Conditions</a></p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+<script>
+(function(){
+  "use strict";
+  var nowCanvas=document.getElementById('nowCanvas'), afterCanvas=document.getElementById('afterCanvas');
+  var nowCtx=nowCanvas.getContext('2d'), afterCtx=afterCanvas.getContext('2d');
+  var slider=document.getElementById('kgSlider'), kgOut=document.getElementById('kgOut');
+  var afterTag=document.getElementById('afterTag'), futureLine=document.getElementById('futureLine');
+  var statusEl=document.getElementById('status'), dlBtn=document.getElementById('dlBtn');
+  var srcCanvas=document.createElement('canvas'); // normalised source photo
+  var face=null; // {cx,cy,rx,ry} in source-canvas pixels
+  var hasPhoto=false, rafPending=false, stream=null;
+
+  function setStatus(t){ statusEl.textContent=t||''; }
+
+  // ---- strength curve: diminishing returns. s(1)~0.008, s(15)~0.089, s(50)~0.161 ----
+  function slimFactor(kg){ return 0.18*(1-Math.exp(-kg/22)); }
+
+  // ---- load a photo (file or captured frame) into srcCanvas, draw "Now" ----
+  function loadSource(drawSource){
+    var MAX=640;
+    var w=drawSource.width, h=drawSource.height;
+    var scale=Math.min(1, MAX/Math.max(w,h));
+    srcCanvas.width=Math.round(w*scale); srcCanvas.height=Math.round(h*scale);
+    var c=srcCanvas.getContext('2d');
+    c.drawImage(drawSource,0,0,srcCanvas.width,srcCanvas.height);
+    nowCanvas.width=srcCanvas.width; nowCanvas.height=srcCanvas.height;
+    afterCanvas.width=srcCanvas.width; afterCanvas.height=srcCanvas.height;
+    nowCtx.drawImage(srcCanvas,0,0);
+    document.getElementById('nowPh').style.display='none';
+    document.getElementById('afterPh').style.display='none';
+    nowCanvas.style.display='block'; afterCanvas.style.display='block';
+    hasPhoto=true; face=null; dlBtn.disabled=false;
+    detectFace();
+    render();
+  }
+
+  // ---- face detection via MediaPipe Face Mesh (on-device) ----
+  var faceMesh=null, faceMeshReady=false;
+  function initFaceMesh(){
+    if(typeof FaceMesh==='undefined'){ return; }
+    try{
+      faceMesh=new FaceMesh({locateFile:function(f){return 'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/'+f;}});
+      faceMesh.setOptions({maxNumFaces:1, refineLandmarks:false, minDetectionConfidence:0.5});
+      faceMesh.onResults(function(res){
+        if(res && res.multiFaceLandmarks && res.multiFaceLandmarks.length){
+          var lm=res.multiFaceLandmarks[0];
+          var minX=1,minY=1,maxX=0,maxY=0;
+          for(var i=0;i<lm.length;i++){ var p=lm[i]; if(p.x<minX)minX=p.x; if(p.x>maxX)maxX=p.x; if(p.y<minY)minY=p.y; if(p.y>maxY)maxY=p.y; }
+          var W=srcCanvas.width,H=srcCanvas.height;
+          face={ cx:(minX+maxX)/2*W, cy:(minY+maxY)/2*H, rx:(maxX-minX)/2*W, ry:(maxY-minY)/2*H };
+        }
+        render();
+      });
+      faceMeshReady=true;
+    }catch(e){ faceMeshReady=false; }
+  }
+  initFaceMesh();
+
+  function detectFace(){
+    if(faceMeshReady && faceMesh){
+      setStatus('Finding your face…');
+      faceMesh.send({image:srcCanvas}).then(function(){ setStatus(''); }).catch(function(){ setStatus(''); render(); });
+      // safety: if no result in 4s, render with fallback
+      setTimeout(function(){ setStatus(''); render(); },4000);
+    } else {
+      render();
+    }
+  }
+
+  // ---- mesh warp ----
+  // Grid over the source; each vertex is pulled toward the face centre line
+  // with an elliptical Gaussian falloff around the face. Cells are drawn as
+  // two textured triangles (affine map + clip).
+  var COLS=16, ROWS=16;
+  function displaced(x,y,s,f){
+    var dx=x-f.cx, dy=y-f.cy;
+    var q=(dx*dx)/((f.rx*1.9)*(f.rx*1.9)) + (dy*dy)/((f.ry*1.7)*(f.ry*1.7));
+    var w=Math.exp(-q*1.6);
+    return [ x - dx*s*w, y - dy*s*0.25*w ];
+  }
+  function drawTriangleAffine(ctx,img,s0,s1,s2,d0,d1,d2){
+    var ux=s0[0]-s2[0], uy=s0[1]-s2[1], vx=s1[0]-s2[0], vy=s1[1]-s2[1];
+    var det=ux*vy-uy*vx;
+    if(Math.abs(det)<1e-6) return;
+    var dux=d0[0]-d2[0], duy=d0[1]-d2[1], dvx=d1[0]-d2[0], dvy=d1[1]-d2[1];
+    var a=(dux*vy-dvx*uy)/det,  b=(ux*dvx-vx*dux)/det,  c=d2[0]-a*s2[0]-b*s2[1];
+    var dd=(duy*vy-dvy*uy)/det, e=(ux*dvy-vx*duy)/det,  f=d2[1]-dd*s2[0]-e*s2[1];
+    ctx.save();
+    ctx.beginPath(); ctx.moveTo(d0[0],d0[1]); ctx.lineTo(d1[0],d1[1]); ctx.lineTo(d2[0],d2[1]); ctx.closePath(); ctx.clip();
+    ctx.transform(a,dd,b,e,c,f);
+    ctx.drawImage(img,0,0);
+    ctx.restore();
+  }
+
+  function render(){
+    if(!hasPhoto) return;
+    var kg=parseInt(slider.value,10);
+    kgOut.textContent=kg;
+    afterTag.textContent='After −'+kg+' kg';
+    futureLine.innerHTML='−<span>'+kg+'</span> kg — this could be you.';
+    var s=slimFactor(kg);
+    var W=srcCanvas.width,H=srcCanvas.height;
+    var f=face || {cx:W*0.5, cy:H*0.38, rx:W*0.20, ry:H*0.26};
+    afterCtx.clearRect(0,0,W,H);
+    var gx=[],gy=[],dxg=[],dyg=[];
+    for(var j=0;j<=ROWS;j++){ gx[j]=[]; gy[j]=[]; dxg[j]=[]; dyg[j]=[];
+      for(var i=0;i<=COLS;i++){
+        var x=i*W/COLS, y=j*H/ROWS;
+        var dp=displaced(x,y,s,f);
+        gx[j][i]=x; gy[j][i]=y; dxg[j][i]=dp[0]; dyg[j][i]=dp[1];
+      }
+    }
+    for(var jj=0;jj<ROWS;jj++) for(var ii=0;ii<COLS;ii++){
+      var s00=[gx[jj][ii],gy[jj][ii]], s10=[gx[jj][ii+1],gy[jj][ii+1]], s01=[gx[jj+1][ii],gy[jj+1][ii]], s11=[gx[jj+1][ii+1],gy[jj+1][ii+1]];
+      var d00=[dxg[jj][ii],dyg[jj][ii]], d10=[dxg[jj][ii+1],dyg[jj][ii+1]], d01=[dxg[jj+1][ii],dyg[jj+1][ii]], d11=[dxg[jj+1][ii+1],dyg[jj+1][ii+1]];
+      drawTriangleAffine(afterCtx,srcCanvas,s00,s10,s11,d00,d10,d11);
+      drawTriangleAffine(afterCtx,srcCanvas,s00,s01,s11,d00,d01,d11);
+    }
+  }
+
+  function scheduleRender(){ if(rafPending) return; rafPending=true; requestAnimationFrame(function(){ rafPending=false; render(); }); }
+  slider.addEventListener('input', scheduleRender);
+
+  // ---- upload ----
+  var fileInput=document.getElementById('fileInput');
+  document.getElementById('uploadBtn').addEventListener('click',function(){ fileInput.click(); });
+  fileInput.addEventListener('change',function(){
+    var file=fileInput.files && fileInput.files[0]; if(!file) return;
+    var img=new Image();
+    img.onload=function(){ loadSource(img); URL.revokeObjectURL(img.src); };
+    img.onerror=function(){ setStatus('That file could not be read as a photo — please try another.'); };
+    img.src=URL.createObjectURL(file);
+  });
+
+  // ---- camera ----
+  var camBox=document.getElementById('camBox'), camVideo=document.getElementById('camVideo');
+  function stopCam(){ if(stream){ stream.getTracks().forEach(function(t){t.stop();}); stream=null; } camBox.style.display='none'; }
+  document.getElementById('camBtn').addEventListener('click',function(){
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      setStatus('Camera is not available in this browser — please use Upload a photo instead.');
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false}).then(function(st){
+      stream=st; camVideo.srcObject=st; camBox.style.display='block'; setStatus('');
+      camBox.scrollIntoView({behavior:'smooth',block:'center'});
+    }).catch(function(){
+      setStatus('Camera permission was not given — no problem, use Upload a photo instead.');
+    });
+  });
+  document.getElementById('camCancel').addEventListener('click',stopCam);
+  document.getElementById('snapBtn').addEventListener('click',function(){
+    if(!camVideo.videoWidth) return;
+    var c=document.createElement('canvas');
+    c.width=camVideo.videoWidth; c.height=camVideo.videoHeight;
+    var cx=c.getContext('2d');
+    cx.translate(c.width,0); cx.scale(-1,1); // mirror, like a real selfie preview
+    cx.drawImage(camVideo,0,0);
+    stopCam();
+    loadSource(c);
+  });
+
+  // ---- download the After image ----
+  dlBtn.addEventListener('click',function(){
+    if(!hasPhoto) return;
+    if(afterCanvas.toBlob){
+      afterCanvas.toBlob(function(blob){
+        var a=document.createElement('a');
+        a.href=URL.createObjectURL(blob);
+        a.download='my-future-you-minus-'+slider.value+'kg.png';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
+      },'image/png');
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
