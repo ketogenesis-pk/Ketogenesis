@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Keto Spin — Win Rs. 100 Off | Keto Genesis</title>
-<meta name="description" content="One free spin a day at Keto Genesis. Land on the lucky slice and win a one-time Rs. 100 voucher for your next keto order.">
+<meta name="description" content="3 free spins a day at Keto Genesis. Land on the lucky slice and win a one-time Rs. 100 voucher for your next keto order.">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,7 +51,7 @@
 <main class="sp-wrap">
   <div class="sp-head">
     <h1>Keto <em>Spin</em> 🎡</h1>
-    <p>One free spin a day. Land on a golden slice and win a <strong>Rs. 100 voucher</strong> for your next order — enter the code in the voucher box at checkout.</p>
+    <p>You get <strong>3 free spins a day</strong>. Land on a golden slice and win a <strong>Rs. 100 voucher</strong> for your next order — enter the code in the voucher box at checkout.</p>
   </div>
 
   <div class="wheel-box">
@@ -175,36 +175,50 @@
   var winArea = document.getElementById("winArea");
   var loseText = document.getElementById("loseText");
   var codeText = document.getElementById("codeText");
-  var spinning = false, rotation = 0, playedToday = false;
-  try { playedToday = localStorage.getItem(DAY_KEY) === todayStr(); } catch (e) { playedToday = false; }
-  if (playedToday) {
-    spinBtn.disabled = true;
-    statusEl.textContent = "You've had today's spin — come back tomorrow for another free go! 🎡";
+  var MAX_SPINS = 3, COUNT_KEY = "kgSpinCount";
+  var spinning = false, rotation = 0, spinsUsed = 0;
+  try {
+    if (localStorage.getItem(DAY_KEY) === todayStr()) spinsUsed = parseInt(localStorage.getItem(COUNT_KEY) || "0", 10) || 0;
+  } catch (e) { spinsUsed = 0; }
+  function spinsLeft() { return Math.max(0, MAX_SPINS - spinsUsed); }
+  function refreshGate() {
+    if (spinsLeft() <= 0) {
+      spinBtn.disabled = true;
+      spinBtn.textContent = "🎡 SPIN";
+      statusEl.textContent = "You've used all 3 of today's spins — come back tomorrow for 3 more! 🎡";
+    } else {
+      spinBtn.disabled = false;
+      spinBtn.textContent = spinsUsed > 0 ? "🎡 SPIN AGAIN" : "🎡 SPIN";
+      statusEl.textContent = "You have " + spinsLeft() + (spinsLeft() === 1 ? " spin" : " spins") + " left today.";
+    }
   }
+  refreshGate();
 
   function finishSpin(win, code) {
     spinning = false;
-    try { localStorage.setItem(DAY_KEY, todayStr()); } catch (e) { /* private mode — server odds still apply */ }
-    spinBtn.disabled = true;
+    spinsUsed++;
+    try { localStorage.setItem(DAY_KEY, todayStr()); localStorage.setItem(COUNT_KEY, String(spinsUsed)); } catch (e) { /* private mode — server odds still apply */ }
     resultBox.classList.add("show");
     if (win) {
       resultTitle.textContent = "🎉 You won Rs. 100 OFF!";
       codeText.textContent = code;
       winArea.style.display = "";
       loseText.style.display = "none";
-      statusEl.textContent = "";
     } else {
       resultTitle.textContent = "So close!";
       winArea.style.display = "none";
       loseText.style.display = "";
-      loseText.textContent = "No voucher this time — but your next order is still delicious. Come back tomorrow for another free spin! 🌙";
-      statusEl.textContent = "";
+      loseText.textContent = spinsLeft() > 0
+        ? "No voucher this time — spin again, you still have " + spinsLeft() + (spinsLeft() === 1 ? " spin" : " spins") + " left today! 🍀"
+        : "No voucher this time — but your next order is still delicious. Come back tomorrow for 3 more free spins! 🌙";
     }
+    refreshGate();
+    if (win) statusEl.textContent = spinsLeft() > 0 ? "You still have " + spinsLeft() + (spinsLeft() === 1 ? " spin" : " spins") + " left today — good luck!" : "";
     resultBox.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
   spinBtn.addEventListener("click", function() {
-    if (spinning || playedToday) return;
+    if (spinning || spinsLeft() <= 0) return;
     spinning = true;
     spinBtn.disabled = true;
     resultBox.classList.remove("show");
