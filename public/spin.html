@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keto Spin — Win Rs. 100 Off | Keto Genesis</title>
+<meta name="description" content="One free spin a day at Keto Genesis. Land on the lucky slice and win a one-time Rs. 100 voucher for your next keto order.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,900&family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .sp-wrap{max-width:860px;margin:0 auto;padding:18px 14px 40px}
+  .sp-head{text-align:center;padding:14px 6px 4px}
+  .sp-head h1{font-family:Fraunces,serif;font-weight:900;font-size:clamp(1.7rem,6vw,2.6rem);margin:.2em 0}
+  .sp-head h1 em{color:#0B4A36;font-style:italic}
+  .sp-head p{color:var(--ink-soft);max-width:560px;margin:0 auto}
+  .wheel-box{position:relative;width:min(88vw,380px);margin:22px auto 6px}
+  .wheel-pointer{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:34px;color:#800000;z-index:3;text-shadow:0 2px 3px rgba(0,0,0,.25);line-height:1}
+  #wheel{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 22px rgba(0,0,0,.22))}
+  #rotor{transform-box:fill-box;transform-origin:center;transition:transform 5.4s cubic-bezier(.12,.8,.08,1)}
+  .sp-actions{text-align:center;margin:16px 0 4px}
+  #spinBtn{font-size:1.15rem;padding:14px 42px}
+  #spinBtn:disabled{opacity:.55;cursor:not-allowed}
+  .sp-status{text-align:center;font-size:.95rem;font-weight:600;color:#7a4b00;min-height:0}
+  .sp-status:not(:empty){background:#FFF3CD;border:1px solid #f0d48a;border-radius:10px;padding:9px 12px;margin:10px auto;max-width:520px}
+  .sp-result{display:none;max-width:520px;margin:14px auto 0;text-align:center;background:var(--panel);border:2.5px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);padding:18px 16px}
+  .sp-result.show{display:block}
+  .sp-result h2{font-family:Fraunces,serif;font-weight:900;margin:.1em 0 .3em}
+  .sp-code{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(1.5rem,7vw,2.1rem);letter-spacing:.06em;color:#0B4A36;background:#FFF6E8;border:2.5px dashed #FFC107;border-radius:14px;padding:12px 8px;margin:10px 0}
+  .sp-note{font-size:.86rem;color:var(--ink-soft);margin:6px 0 0}
+  .sp-ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 4px}
+  .sp-links{text-align:center;margin-top:18px;font-size:.95rem}
+  .sp-links a{font-weight:700}
+  .back-link{display:inline-block;margin:8px 0 0;font-weight:700}
+</style>
+</head>
+<body>
+
+<div style="background:#0B4A36;color:#fff;text-align:center;font-weight:700;padding:9px 12px;font-size:15px;letter-spacing:.02em;">LIMITED TIME — Website-only offers: <span style="color:#FFC107">Rs 200 OFF</span> orders above Rs 5,000 &nbsp;·&nbsp; <span style="color:#FFC107">FREE delivery</span> above Rs 8,000</div>
+
+<header class="site-header">
+  <a class="brand" href="/">
+    <span class="brand-logo"><img src="images/logo.webp" alt="Keto Genesis logo"></span>
+    <span class="brand-text"><strong>Keto Genesis</strong><small>The Fat Burning Fuel Factory</small></span>
+  </a>
+  <div class="header-actions"><a class="phone-link" href="tel:+923215374880">0321-5374880</a></div>
+</header>
+
+<main class="sp-wrap">
+  <div class="sp-head">
+    <h1>Keto <em>Spin</em> 🎡</h1>
+    <p>One free spin a day. Land on a golden slice and win a <strong>Rs. 100 voucher</strong> for your next order — enter the code in the voucher box at checkout.</p>
+  </div>
+
+  <div class="wheel-box">
+    <div class="wheel-pointer" aria-hidden="true">▼</div>
+    <svg id="wheel" viewBox="0 0 320 320" role="img" aria-label="Keto Spin prize wheel"></svg>
+  </div>
+
+  <div class="sp-actions">
+    <button id="spinBtn" class="btn btn-ember" type="button">🎡 SPIN</button>
+  </div>
+  <p class="sp-status" id="status"></p>
+
+  <div class="sp-result" id="resultBox">
+    <h2 id="resultTitle"></h2>
+    <div id="winArea" style="display:none">
+      <div class="sp-code" id="codeText"></div>
+      <button id="copyBtn" class="btn btn-ghost" type="button">📋 Copy code</button>
+      <p class="sp-note">One-time use · Enter it in the voucher box at checkout · Valid 30 days</p>
+    </div>
+    <p class="sp-note" id="loseText" style="display:none"></p>
+  </div>
+
+  <div class="sp-ctas">
+    <a class="btn btn-ember" href="/#menu">Shop keto best-sellers</a>
+    <a class="btn btn-wa" href="https://wa.me/923215374880" target="_blank" rel="noopener">Order on WhatsApp</a>
+  </div>
+
+  <p class="sp-links">More fun: <a href="/bundle-builder.html">🧺 Build Your Keto Bundle</a> · <a href="/can-i-eat-this.html">🤔 Can I Eat This?</a></p>
+  <a class="back-link" href="/">← Back to the shop</a>
+</main>
+
+<footer class="site-footer">
+  <p class="foot-name">Keto Genesis — The Fat Burning Fuel Factory</p>
+  <p>Sugar-free · Low-carb · Made fresh to order · Since 2020</p>
+  <p><a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms &amp; Conditions</a></p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  // ---- wheel: 8 slices, slices 0 and 4 are the golden winning slices ----
+  var SLICES = [
+    { label: ["🎉 Rs 100", "OFF"], win: true },
+    { label: ["So close!"], win: false },
+    { label: ["Try again"], win: false },
+    { label: ["Almost!"], win: false },
+    { label: ["🎉 Rs 100", "OFF"], win: true },
+    { label: ["Next time!"], win: false },
+    { label: ["Oh no!"], win: false },
+    { label: ["Keep going!"], win: false }
+  ];
+  var CX = 160, CY = 160, R = 152;
+  function pt(angleDeg, r) {
+    var a = (angleDeg - 90) * Math.PI / 180;
+    return [CX + r * Math.cos(a), CY + r * Math.sin(a)];
+  }
+  function buildWheel() {
+    var svg = document.getElementById("wheel");
+    var NS = "http://www.w3.org/2000/svg";
+    var rotor = document.createElementNS(NS, "g");
+    rotor.setAttribute("id", "rotor");
+    for (var i = 0; i < 8; i++) {
+      var a0 = i * 45, a1 = a0 + 45, mid = a0 + 22.5;
+      var p0 = pt(a0, R), p1 = pt(a1, R);
+      var path = document.createElementNS(NS, "path");
+      path.setAttribute("d", "M " + CX + " " + CY + " L " + p0[0].toFixed(2) + " " + p0[1].toFixed(2) +
+        " A " + R + " " + R + " 0 0 1 " + p1[0].toFixed(2) + " " + p1[1].toFixed(2) + " Z");
+      path.setAttribute("fill", SLICES[i].win ? "#FFC107" : (i % 2 ? "#FFF6E8" : "#0B4A36"));
+      path.setAttribute("stroke", "#ffffff");
+      path.setAttribute("stroke-width", "2.5");
+      rotor.appendChild(path);
+      var tp = pt(mid, 103);
+      var text = document.createElementNS(NS, "text");
+      text.setAttribute("x", tp[0]); text.setAttribute("y", tp[1]);
+      text.setAttribute("text-anchor", "middle");
+      text.setAttribute("dominant-baseline", "middle");
+      text.setAttribute("transform", "rotate(" + mid + " " + tp[0] + " " + tp[1] + ")");
+      text.setAttribute("font-family", "Archivo, sans-serif");
+      text.setAttribute("font-weight", "800");
+      text.setAttribute("font-size", SLICES[i].label.length > 1 ? "16.5" : "15.5");
+      text.setAttribute("fill", SLICES[i].win ? "#111111" : (i % 2 ? "#0B4A36" : "#FFF6E8"));
+      SLICES[i].label.forEach(function(line, li) {
+        var ts = document.createElementNS(NS, "tspan");
+        ts.setAttribute("x", tp[0]);
+        ts.setAttribute("dy", li === 0 ? (SLICES[i].label.length > 1 ? "-0.55em" : "0") : "1.15em");
+        ts.textContent = line;
+        text.appendChild(ts);
+      });
+      rotor.appendChild(text);
+    }
+    var rim = document.createElementNS(NS, "circle");
+    rim.setAttribute("cx", CX); rim.setAttribute("cy", CY); rim.setAttribute("r", R);
+    rim.setAttribute("fill", "none"); rim.setAttribute("stroke", "#800000"); rim.setAttribute("stroke-width", "5");
+    rotor.appendChild(rim);
+    var hub = document.createElementNS(NS, "circle");
+    hub.setAttribute("cx", CX); hub.setAttribute("cy", CY); hub.setAttribute("r", "34");
+    hub.setAttribute("fill", "#800000"); hub.setAttribute("stroke", "#FFF6E8"); hub.setAttribute("stroke-width", "3");
+    rotor.appendChild(hub);
+    var hubText = document.createElementNS(NS, "text");
+    hubText.setAttribute("x", CX); hubText.setAttribute("y", CY);
+    hubText.setAttribute("text-anchor", "middle"); hubText.setAttribute("dominant-baseline", "middle");
+    hubText.setAttribute("font-family", "Fraunces, serif"); hubText.setAttribute("font-weight", "900");
+    hubText.setAttribute("font-size", "17"); hubText.setAttribute("fill", "#FFF6E8");
+    hubText.textContent = "KG";
+    rotor.appendChild(hubText);
+    svg.appendChild(rotor);
+    return rotor;
+  }
+  var rotor = buildWheel();
+
+  // ---- daily gate (courtesy; the server odds are the real control) ----
+  var DAY_KEY = "kgSpinDay";
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  var spinBtn = document.getElementById("spinBtn");
+  var statusEl = document.getElementById("status");
+  var resultBox = document.getElementById("resultBox");
+  var resultTitle = document.getElementById("resultTitle");
+  var winArea = document.getElementById("winArea");
+  var loseText = document.getElementById("loseText");
+  var codeText = document.getElementById("codeText");
+  var spinning = false, rotation = 0, playedToday = false;
+  try { playedToday = localStorage.getItem(DAY_KEY) === todayStr(); } catch (e) { playedToday = false; }
+  if (playedToday) {
+    spinBtn.disabled = true;
+    statusEl.textContent = "You've had today's spin — come back tomorrow for another free go! 🎡";
+  }
+
+  function finishSpin(win, code) {
+    spinning = false;
+    try { localStorage.setItem(DAY_KEY, todayStr()); } catch (e) { /* private mode — server odds still apply */ }
+    spinBtn.disabled = true;
+    resultBox.classList.add("show");
+    if (win) {
+      resultTitle.textContent = "🎉 You won Rs. 100 OFF!";
+      codeText.textContent = code;
+      winArea.style.display = "";
+      loseText.style.display = "none";
+      statusEl.textContent = "";
+    } else {
+      resultTitle.textContent = "So close!";
+      winArea.style.display = "none";
+      loseText.style.display = "";
+      loseText.textContent = "No voucher this time — but your next order is still delicious. Come back tomorrow for another free spin! 🌙";
+      statusEl.textContent = "";
+    }
+    resultBox.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  spinBtn.addEventListener("click", function() {
+    if (spinning || playedToday) return;
+    spinning = true;
+    spinBtn.disabled = true;
+    resultBox.classList.remove("show");
+    statusEl.textContent = "Spinning… good luck! 🍀";
+    fetch("/api/game/play", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: "{}"
+    }).then(function(resp) {
+      if (!resp.ok) throw new Error("bad response");
+      return resp.json();
+    }).then(function(j) {
+      var targets = [];
+      for (var i = 0; i < 8; i++) if (!!SLICES[i].win === !!j.win) targets.push(i);
+      var slice = targets[Math.floor(Math.random() * targets.length)];
+      // Pointer sits at the top; slice i's centre starts at i*45+22.5 degrees.
+      var jitter = Math.random() * 24 - 12;
+      var desired = -(slice * 45 + 22.5) + jitter;
+      var delta = ((desired - rotation) % 360 + 360) % 360;
+      rotation = rotation + 360 * 6 + delta;
+      rotor.style.transform = "rotate(" + rotation + "deg)";
+      var done = false;
+      function onDone() { if (done) return; done = true; finishSpin(!!j.win, j.code); }
+      rotor.addEventListener("transitionend", onDone, { once: true });
+      setTimeout(onDone, 6200);
+    }).catch(function() {
+      spinning = false;
+      spinBtn.disabled = false;
+      statusEl.textContent = "Something went wrong — please check your connection and try again.";
+    });
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", function() {
+    var code = codeText.textContent;
+    var btn = this;
+    function ok() { btn.textContent = "✅ Copied!"; setTimeout(function(){ btn.textContent = "📋 Copy code"; }, 2200); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(ok).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = code; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); ok(); } catch (e) { btn.textContent = "Long-press the code to copy"; }
+      ta.remove();
+    }
+  });
+})();
+</script>
+</body>
+</html>

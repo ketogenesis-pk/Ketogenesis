@@ -32,6 +32,13 @@
      1) dash.cloudflare.com -> Analytics & Logs -> Web Analytics -> Add a site -> ketogenesis.shop
      2) Copy the token it gives you, then uncomment the line below and paste the token.
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "PASTE_TOKEN_HERE"}'></script> -->
+<style>
+  .voucher-row{display:flex;gap:8px;align-items:stretch}
+  .voucher-row input{flex:1;text-transform:uppercase}
+  .voucher-status{font-size:.88rem;font-weight:600;min-height:1.1em;margin:4px 0 0}
+  .voucher-status.ok{color:#0B4A36}
+  .voucher-status.bad{color:#b3261e}
+</style>
 </head>
 <body>
 
@@ -91,6 +98,11 @@
     <h3>🤔 Can I Eat This?</h3>
     <p>Biryani, samosa, doodh patti… tap a food to flip the card and see its net carbs, the keto verdict, and our swap where we bake one.</p>
     <p><a href="/can-i-eat-this.html"><strong>Play Can I Eat This? →</strong></a></p>
+  </div>
+  <div class="card">
+    <h3>🎡 Keto Spin</h3>
+    <p>One free spin a day — land on the lucky slice and win a Rs. 100 voucher for your next order. Feeling lucky?</p>
+    <p><a href="/spin.html"><strong>Spin the wheel →</strong></a></p>
   </div>
 </section>
 
@@ -196,10 +208,18 @@
       </div>
     </div>
     <p class="loc-status" id="locStatus"></p>
+    <label>Voucher code (won a Keto Spin? enter it here)
+      <span class="voucher-row">
+        <input id="voucherCode" type="text" placeholder="e.g. KG100-ABC123" autocomplete="off" autocapitalize="characters">
+        <button type="button" id="voucherApply" class="btn btn-ghost">Apply</button>
+      </span>
+    </label>
+    <p class="voucher-status" id="voucherStatus" role="status"></p>
   </div>
   <div class="cart-totals">
     <div><span>Subtotal</span><strong id="subTotal">Rs. 0</strong></div>
     <div id="discountRow" style="display:none"><span>Discount</span><strong id="discountLine">−Rs. 0</strong></div>
+    <div id="voucherRow" style="display:none"><span>Voucher</span><strong id="voucherLine">−Rs. 0</strong></div>
     <div><span>Delivery</span><strong id="deliveryLine">—</strong></div>
     <p class="totals-note" id="totalsNote"></p>
   </div>
