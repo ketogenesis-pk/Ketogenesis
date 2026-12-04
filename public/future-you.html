@@ -37,7 +37,8 @@
   .future-line span{color:#0B4A36}
   .fy-ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
   .fy-note{text-align:center;font-size:.8rem;color:var(--ink-soft);max-width:520px;margin:10px auto 0}
-  .fy-status{text-align:center;font-size:.88rem;color:var(--ink-soft);min-height:1.2em}
+  .fy-status{text-align:center;font-size:.95rem;font-weight:600;color:#7a4b00;min-height:0}
+  .fy-status:not(:empty){background:#FFF3CD;border:1px solid #f0d48a;border-radius:10px;padding:9px 12px;margin:10px auto;max-width:520px}
   .back-link{display:inline-block;margin:8px 0 0;font-weight:700}
   @media (max-width:380px){.frames{gap:8px}}
 </style>
@@ -240,8 +241,13 @@
 
   // ---- upload ----
   var fileInput=document.getElementById('fileInput');
-  document.getElementById('uploadBtn').addEventListener('click',function(){ fileInput.click(); });
+  function openPicker(useCamera){
+    if(useCamera){ fileInput.setAttribute('capture','user'); } else { fileInput.removeAttribute('capture'); }
+    fileInput.click();
+  }
+  document.getElementById('uploadBtn').addEventListener('click',function(){ openPicker(false); });
   fileInput.addEventListener('change',function(){
+    fileInput.removeAttribute('capture');
     var file=fileInput.files && fileInput.files[0]; if(!file) return;
     var img=new Image();
     img.onload=function(){ loadSource(img); URL.revokeObjectURL(img.src); };
@@ -253,16 +259,22 @@
   var camBox=document.getElementById('camBox'), camVideo=document.getElementById('camVideo');
   function stopCam(){ if(stream){ stream.getTracks().forEach(function(t){t.stop();}); stream=null; } camBox.style.display='none'; }
   document.getElementById('camBtn').addEventListener('click',function(){
-    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-      setStatus('Camera is not available in this browser — please use Upload a photo instead.');
-      return;
-    }
-    navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false}).then(function(st){
+    function startStream(st){
       stream=st; camVideo.srcObject=st; camBox.style.display='block'; setStatus('');
       camBox.scrollIntoView({behavior:'smooth',block:'center'});
-    }).catch(function(){
-      setStatus('Camera permission was not given — no problem, use Upload a photo instead.');
-    });
+    }
+    function pickerFallback(){
+      setStatus('Opening your camera app instead — take the selfie there and it will load here.');
+      openPicker(true);
+    }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ pickerFallback(); return; }
+    navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'user'}},audio:false})
+      .then(startStream)
+      .catch(function(){
+        navigator.mediaDevices.getUserMedia({video:true,audio:false})
+          .then(startStream)
+          .catch(pickerFallback);
+      });
   });
   document.getElementById('camCancel').addEventListener('click',stopCam);
   document.getElementById('snapBtn').addEventListener('click',function(){
