@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build Your Keto Bundle — Keto Genesis</title>
+<meta name="description" content="Tell us your budget and we will build a varied keto bundle from the live Keto Genesis menu — then order it in one tap on WhatsApp.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,900&family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .bb-wrap{max-width:860px;margin:0 auto;padding:18px 14px 40px}
+  .bb-head{text-align:center;padding:14px 6px 4px}
+  .bb-head h1{font-family:Fraunces,serif;font-weight:900;font-size:clamp(1.7rem,6vw,2.6rem);margin:.2em 0}
+  .bb-head h1 em{color:#0B4A36;font-style:italic}
+  .bb-head p{color:var(--ink-soft);max-width:560px;margin:0 auto}
+  .budget-box{margin:20px auto 4px;max-width:560px;text-align:center}
+  .budget-big{font-family:Fraunces,serif;font-weight:900;font-size:clamp(2rem,8vw,3rem);color:#0B4A36;line-height:1.05}
+  .budget-box label{font-weight:800;font-size:1.02rem;display:block;margin-bottom:2px}
+  input[type=range]{width:100%;accent-color:#0B4A36;height:36px;cursor:pointer}
+  .ticks{display:flex;justify-content:space-between;font-size:.78rem;color:var(--ink-soft);margin-top:-4px}
+  .budget-type{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:8px;font-size:.9rem;color:var(--ink-soft)}
+  .budget-type input{width:110px;font:inherit;font-weight:700;text-align:center;padding:7px 8px;border:2px solid var(--line);border-radius:10px}
+  .meter{max-width:560px;margin:16px auto 0;background:var(--panel);border:2.5px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);padding:12px 14px;text-align:center}
+  .meter .meter-text{font-weight:800;font-size:.98rem}
+  .meter .meter-bar{height:10px;background:rgba(127,127,127,.18);border-radius:999px;margin-top:9px;overflow:hidden}
+  .meter .meter-fill{height:100%;background:#0B4A36;border-radius:999px;transition:width .25s ease}
+  .meter.unlocked .meter-fill{background:#2e9e5b}
+  .bundle-list{max-width:640px;margin:20px auto 0;display:flex;flex-direction:column;gap:10px}
+  .b-item{display:flex;gap:12px;align-items:center;background:var(--panel);border:2.5px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);padding:10px 12px}
+  .b-item img{width:64px;height:64px;object-fit:cover;border-radius:12px;flex:none;background:rgba(127,127,127,.08)}
+  .b-item .b-main{flex:1;min-width:0}
+  .b-item .b-name{font-weight:800;font-size:.98rem;line-height:1.25}
+  .b-item .b-cat{font-size:.76rem;color:var(--ink-soft);letter-spacing:.02em}
+  .b-item .b-price{font-weight:900;color:#0B4A36;white-space:nowrap}
+  .b-item .b-remove{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:transparent;font-size:1.05rem;font-weight:800;line-height:1;cursor:pointer;color:var(--ink-soft)}
+  .b-item .b-remove:hover{color:#8c1d1d;border-color:#8c1d1d}
+  .total-row{max-width:640px;margin:16px auto 0;display:flex;justify-content:space-between;align-items:baseline;padding:0 4px}
+  .total-row .t-label{font-weight:800;font-size:1.05rem}
+  .total-row .t-value{font-family:Fraunces,serif;font-weight:900;font-size:1.8rem;color:#0B4A36}
+  .leftover{max-width:640px;margin:2px auto 0;text-align:right;font-size:.82rem;color:var(--ink-soft);padding:0 4px}
+  .bb-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 6px}
+  .bb-empty{max-width:560px;margin:22px auto 0;text-align:center;color:var(--ink-soft)}
+  .bb-note{text-align:center;font-size:.8rem;color:var(--ink-soft);max-width:520px;margin:10px auto 0}
+  .back-link{display:inline-block;margin:8px 0 0;font-weight:700}
+</style>
+</head>
+<body>
+
+<div style="background:#0B4A36;color:#fff;text-align:center;font-weight:700;padding:9px 12px;font-size:15px;letter-spacing:.02em;">LIMITED TIME — Website-only offers: <span style="color:#FFC107">Rs 200 OFF</span> orders above Rs 5,000 &nbsp;·&nbsp; <span style="color:#FFC107">FREE delivery</span> above Rs 8,000</div>
+
+<header class="site-header">
+  <a class="brand" href="/">
+    <span class="brand-logo"><img src="images/logo.webp" alt="Keto Genesis logo"></span>
+    <span class="brand-text"><strong>Keto Genesis</strong><small>The Fat Burning Fuel Factory</small></span>
+  </a>
+  <div class="header-actions"><a class="phone-link" href="tel:+923215374880">0321-5374880</a></div>
+</header>
+
+<main class="bb-wrap">
+  <div class="bb-head">
+    <h1>Build Your <em>Keto Bundle</em> 🧺</h1>
+    <p>Tell us your budget — we'll build your keto bundle from the live menu: a tasty mix of breads, savoury, desserts and more, as close to your budget as possible without going over.</p>
+  </div>
+
+  <div class="budget-box">
+    <label for="budgetSlider">Your budget</label>
+    <div class="budget-big" id="budgetBig">Rs. 3,000</div>
+    <input type="range" id="budgetSlider" min="1000" max="10000" step="250" value="3000" aria-label="Budget in rupees">
+    <div class="ticks"><span>Rs. 1,000</span><span>Rs. 5,500</span><span>Rs. 10,000</span></div>
+    <div class="budget-type">
+      <span>or type it:</span>
+      <input type="number" id="budgetInput" min="1000" max="10000" step="250" value="3000" inputmode="numeric" aria-label="Budget in rupees (typed)">
+    </div>
+  </div>
+
+  <div class="meter" id="meter">
+    <div class="meter-text" id="meterText"></div>
+    <div class="meter-bar"><div class="meter-fill" id="meterFill" style="width:0%"></div></div>
+  </div>
+
+  <div class="bundle-list" id="bundleList"></div>
+  <p class="bb-empty" id="bundleEmpty" hidden>Nothing fits that budget right now — try sliding it up a little.</p>
+
+  <div class="total-row">
+    <span class="t-label">Bundle total</span>
+    <span class="t-value" id="totalValue">Rs. 0</span>
+  </div>
+  <p class="leftover" id="leftoverLine"></p>
+
+  <div class="bb-actions">
+    <a class="btn btn-wa" id="waOrder" href="https://wa.me/923215374880" target="_blank" rel="noopener">🛎️ Order this bundle on WhatsApp</a>
+    <button class="btn btn-ghost" id="shuffleBtn" type="button">🔀 Shuffle / rebuild</button>
+  </div>
+
+  <p class="bb-note">Prices come straight from our live menu, exactly as listed in the shop. Everything is pre-ordered a day ahead — order today, delivered tomorrow. Tap × to drop anything you don't fancy.</p>
+
+  <div class="bb-actions">
+    <a class="btn btn-ghost" href="/future-you.html">✨ Try: See Your Future You</a>
+    <a class="btn btn-ghost" href="/can-i-eat-this.html">🤔 Play: Can I Eat This?</a>
+  </div>
+  <a class="back-link" href="/">← Back to the shop</a>
+</main>
+
+<footer class="site-footer">
+  <p class="foot-name">Keto Genesis — The Fat Burning Fuel Factory</p>
+  <p>Sugar-free · Low-carb · Made fresh to order · Since 2020</p>
+  <p><a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms &amp; Conditions</a></p>
+</footer>
+
+<script src="menu.js"></script>
+<script>
+(function(){
+  "use strict";
+  var rs = function(n){ return "Rs. " + n.toLocaleString("en-PK"); };
+
+  var slider = document.getElementById('budgetSlider');
+  var budgetInput = document.getElementById('budgetInput');
+  var budgetBig = document.getElementById('budgetBig');
+  var listEl = document.getElementById('bundleList');
+  var emptyEl = document.getElementById('bundleEmpty');
+  var totalEl = document.getElementById('totalValue');
+  var leftoverEl = document.getElementById('leftoverLine');
+  var meterEl = document.getElementById('meter');
+  var meterText = document.getElementById('meterText');
+  var meterFill = document.getElementById('meterFill');
+  var waOrder = document.getElementById('waOrder');
+  var shuffleBtn = document.getElementById('shuffleBtn');
+
+  // ---- bundle algorithm ----
+  // Deterministic greedy over the orderable products in menu.js (PRODUCTS,
+  // oos items excluded). Same budget + same seed = same bundle, always.
+  var STAPLE_IDS = [2, 95, 86, 25, 98, 70, 21, 44, 34, 3]; // paratha, almond bread, mud cake, coconut bread, small roti, shawarma, pizza, cheesecake, granola, shawarma platter
+  var CAT_ORDER = ["Breads & Bakery", "Savoury & Fast Food", "Cakes & Desserts", "Sauces & Condiments", "Drinks", "Premixes & Pantry", "Ice Creams"];
+  var MAX_ITEMS = 10;
+
+  function mulberry32(seed){
+    var a = seed >>> 0;
+    return function(){
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function buildBundle(budget, seed){
+    var pool = (typeof PRODUCTS !== 'undefined' ? PRODUCTS : []).filter(function(p){ return !p.oos; });
+    var rng = mulberry32(seed * 7919 + 13);
+    var jitterAmt = 300 + seed * 450;   // shuffle (seed > 0) explores genuinely different combos
+    var fillJitter = 120 + seed * 160;
+    var byCat = {};
+    CAT_ORDER.forEach(function(c){ byCat[c] = pool.filter(function(p){ return p.cat === c; }); });
+    var chosen = {};   // id -> product
+    var order = [];    // ids in pick order
+    var total = 0;
+    function add(p){ chosen[p.id] = p; order.push(p.id); total += p.price; }
+    function pickBest(cands, target, stapleBonus, jitter){
+      var best = null, bestScore = -Infinity;
+      cands.forEach(function(p){
+        var s = -Math.abs(p.price - target);
+        if (STAPLE_IDS.indexOf(p.id) !== -1) s += stapleBonus;
+        s += rng() * jitter;
+        if (s > bestScore){ bestScore = s; best = p; }
+      });
+      return best;
+    }
+    // Variety rounds: walk the categories twice so the bundle is a mix first.
+    for (var round = 0; round < 2; round++){
+      for (var ci = 0; ci < CAT_ORDER.length; ci++){
+        var remaining = budget - total;
+        if (remaining <= 0 || order.length >= MAX_ITEMS) break;
+        var cands = byCat[CAT_ORDER[ci]].filter(function(p){ return !chosen[p.id] && p.price <= remaining; });
+        if (!cands.length) continue;
+        var pick = pickBest(cands, remaining / 2.6, 800, jitterAmt);
+        if (pick) add(pick);
+      }
+    }
+    // Fill: keep adding the best-fitting remaining items until nothing fits.
+    for (;;){
+      var left = budget - total;
+      if (order.length >= MAX_ITEMS) break;
+      var rest = pool.filter(function(p){ return !chosen[p.id] && p.price <= left; });
+      if (!rest.length) break;
+      var scored = rest.map(function(p){
+        return { p: p, s: p.price + (STAPLE_IDS.indexOf(p.id) !== -1 ? 150 : 0) + rng() * fillJitter };
+      });
+      scored.sort(function(a, b){ return b.s - a.s; });
+      add(scored[0].p);
+    }
+    return { items: order.map(function(id){ return chosen[id]; }), total: total };
+  }
+  // ---- end bundle algorithm ----
+
+  var seed = 0;
+  var currentItems = [];
+  var removedIds = {};
+
+  function currentTotal(){
+    return currentItems.reduce(function(sum, p){ return sum + p.price; }, 0);
+  }
+
+  function meterFor(total){
+    if (total >= 8000) return { text: "🎉 Rs 200 OFF + FREE delivery unlocked", unlocked: true };
+    if (total > 5000) return { text: "🎉 Rs 200 OFF unlocked — add " + rs(8000 - total) + " more for FREE delivery", unlocked: true };
+    return { text: "Add " + rs(5001 - total) + " more to unlock Rs 200 OFF", unlocked: false };
+  }
+
+  function waLink(items, total){
+    var lines = ["Assalam-o-Alaikum! I built this bundle on the Keto Genesis website:"];
+    lines.push("");
+    items.forEach(function(p){ lines.push("• " + p.name + " — " + rs(p.price)); });
+    lines.push("", "Bundle total: " + rs(total));
+    if (total > 5000 && total < 8000) lines.push("Discount (Rs. 5,000–8,000 offer): −" + rs(200));
+    if (total >= 8000) lines.push("FREE delivery unlocked (website offer).");
+    lines.push("Pre-order for tomorrow, please.");
+    return "https://wa.me/923215374880?text=" + encodeURIComponent(lines.join("\n"));
+  }
+
+  function render(){
+    var budget = parseInt(slider.value, 10);
+    var visible = currentItems.filter(function(p){ return !removedIds[p.id]; });
+    var total = visible.reduce(function(sum, p){ return sum + p.price; }, 0);
+    budgetBig.textContent = rs(budget);
+    listEl.innerHTML = "";
+    visible.forEach(function(p){
+      var row = document.createElement('div');
+      row.className = 'b-item';
+      var img = document.createElement('img');
+      img.src = p.imgS || p.img; img.alt = p.name; img.loading = 'lazy';
+      img.onerror = function(){ if (p.img && img.src.indexOf(p.img) === -1) img.src = p.img; };
+      var main = document.createElement('div');
+      main.className = 'b-main';
+      var nm = document.createElement('div');
+      nm.className = 'b-name'; nm.textContent = p.name;
+      var ct = document.createElement('div');
+      ct.className = 'b-cat'; ct.textContent = p.cat;
+      main.appendChild(nm); main.appendChild(ct);
+      var pr = document.createElement('div');
+      pr.className = 'b-price'; pr.textContent = rs(p.price);
+      var rm = document.createElement('button');
+      rm.className = 'b-remove'; rm.type = 'button'; rm.textContent = '×';
+      rm.setAttribute('aria-label', 'Remove ' + p.name);
+      rm.addEventListener('click', function(){ removedIds[p.id] = true; render(); });
+      row.appendChild(img); row.appendChild(main); row.appendChild(pr); row.appendChild(rm);
+      listEl.appendChild(row);
+    });
+    emptyEl.hidden = visible.length > 0;
+    totalEl.textContent = rs(total);
+    var left = budget - total;
+    leftoverEl.textContent = visible.length ? (rs(left) + " of your budget left unspent") : "";
+    var m = meterFor(total);
+    meterText.textContent = visible.length ? m.text : "Slide the budget up and we will fill your bundle.";
+    meterEl.classList.toggle('unlocked', !!m.unlocked && visible.length > 0);
+    meterFill.style.width = Math.min(100, (total / 8000) * 100) + "%";
+    waOrder.href = waLink(visible, total);
+    waOrder.style.opacity = visible.length ? "" : ".5";
+    waOrder.style.pointerEvents = visible.length ? "" : "none";
+  }
+
+  function rebuild(){
+    var budget = parseInt(slider.value, 10);
+    var b = buildBundle(budget, seed);
+    currentItems = b.items;
+    removedIds = {};
+    render();
+  }
+
+  slider.addEventListener('input', function(){
+    budgetInput.value = slider.value;
+    seed = 0;
+    rebuild();
+  });
+  budgetInput.addEventListener('change', function(){
+    var v = parseInt(budgetInput.value, 10);
+    if (isNaN(v)) v = 3000;
+    v = Math.max(1000, Math.min(10000, v));
+    v = Math.round(v / 250) * 250;
+    slider.value = v; budgetInput.value = v;
+    seed = 0;
+    rebuild();
+  });
+  shuffleBtn.addEventListener('click', function(){ seed += 1; rebuild(); });
+
+  rebuild();
+})();
+</script>
+</body>
+</html>
