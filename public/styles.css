@@ -180,6 +180,9 @@ h1,h2,.serif{font-family:"Fraunces",Georgia,serif}
 .totals-note{margin:2px 0 0;font-size:.8rem;color:var(--ink-soft)}
 .drawer-note{font-size:.8rem;color:var(--ink-soft);text-align:center;margin:10px 0 4px}
 .loc-status{font-size:.8rem;color:var(--ink-soft);margin:0;min-height:1em}
+.req-note{font-size:.8rem;color:var(--ink-soft);margin:0}
+.req-loc-label{font-size:.85rem;font-weight:700;margin:2px 0 0}
+.req-missing{border-color:#c0392b !important;background:#fdf0ef !important}
 .legal{max-width:820px;margin:0 auto;padding:30px 18px 52px}
 .legal h1{font-family:Fraunces,serif;font-weight:900;font-size:2rem;margin:0 0 6px}
 .legal h2{font-family:Fraunces,serif;font-weight:900;font-size:1.25rem;margin:26px 0 6px}

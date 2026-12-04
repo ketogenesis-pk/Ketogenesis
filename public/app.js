@@ -266,11 +266,29 @@ document.getElementById("search").addEventListener("input", e => {
 document.getElementById("checkoutBtn").onclick = () => {
   const entries = Object.entries(cart);
   if (!entries.length) return;
-  const name = document.getElementById("custName").value.trim();
-  const address = document.getElementById("custAddress").value.trim();
-  if (!address && !buyerLoc) {
-    document.getElementById("locStatus").textContent = "Please type your delivery address above, or share your location (button or map) so the rider can find you.";
-    toastMsg("Add your address or share your location first");
+  const nameEl = document.getElementById("custName");
+  const phoneEl = document.getElementById("custPhone");
+  const addrEl = document.getElementById("custAddress");
+  const name = nameEl.value.trim();
+  const phone = phoneEl.value.trim();
+  const phoneClean = phone.replace(/[\s-]/g, "");
+  const phoneOk = /^(\+92|92|0)?3\d{9}$/.test(phoneClean);
+  const address = addrEl.value.trim();
+  const mark = (el, bad) => el.classList.toggle("req-missing", bad);
+  mark(nameEl, !name);
+  mark(phoneEl, !phoneOk);
+  mark(addrEl, !address);
+  const missing = [];
+  if (!name) missing.push("your name");
+  if (!phoneOk) missing.push("a valid mobile number (e.g. 0321 1234567)");
+  if (!address) missing.push("your address");
+  if (!buyerLoc) missing.push("your pin location — tap 'Use my current location' or 'Select location on map'");
+  if (missing.length) {
+    document.getElementById("locStatus").textContent = "To place your order, please add: " + missing.join("; ") + ".";
+    toastMsg("Please complete the required fields");
+    const firstBad = !name ? nameEl : !phoneOk ? phoneEl : !address ? addrEl : document.getElementById("locBtn");
+    firstBad.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (firstBad.focus) firstBad.focus({ preventScroll: true });
     return;
   }
   const areaKey = document.getElementById("custArea").value;
@@ -285,9 +303,10 @@ document.getElementById("checkoutBtn").onclick = () => {
   if (disc) lines.push("Discount (Rs. 5,000–8,000 offer): −" + rs(disc));
   lines.push("Delivery (" + DELIVERY[areaKey].label + "): " + d.line);
   lines.push("Pre-order for tomorrow, please.");
-  if (name) lines.push("Name: " + name);
-  if (address) lines.push("Address: " + address);
-  if (buyerLoc) lines.push("Location: https://maps.google.com/?q=" + buyerLoc.lat + "," + buyerLoc.lng);
+  lines.push("Name: " + name);
+  lines.push("Phone: " + phone);
+  lines.push("Address: " + address);
+  lines.push("Location: https://maps.google.com/?q=" + buyerLoc.lat + "," + buyerLoc.lng);
   const url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
   window.open(url, "_blank");
 };

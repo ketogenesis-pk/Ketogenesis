@@ -154,7 +154,9 @@
     <div class="ship-track"><div class="ship-fill" id="shipFill"></div></div>
   </div>
   <div class="cart-form">
-    <label>Your name <input id="custName" type="text" placeholder="e.g. Ayesha Khan"></label>
+    <p class="req-note">All fields marked * are required to place an order — including the pin location.</p>
+    <label>Your name * <input id="custName" type="text" placeholder="e.g. Ayesha Khan" required></label>
+    <label>Phone number * <input id="custPhone" type="tel" placeholder="e.g. 0321 1234567" required></label>
     <label>Delivery area
       <select id="custArea">
         <option value="rawalpindi">Rawalpindi (around Bahria Town)</option>
@@ -162,7 +164,8 @@
         <option value="other">Other / ask me</option>
       </select>
     </label>
-    <label>Address <textarea id="custAddress" rows="2" placeholder="House, street, sector…"></textarea></label>
+    <label>Address * <textarea id="custAddress" rows="2" placeholder="House, street, sector…" required></textarea></label>
+    <p class="req-loc-label">Pin location *</p>
     <button type="button" id="locBtn" class="btn btn-ghost">📍 Use my current location</button>
     <button type="button" id="mapBtn" class="btn btn-ghost">🗺️ Or select location on map</button>
     <div id="mapPanel" style="display:none">
