@@ -232,5 +232,6 @@
 <script src="menu.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="app.js" defer></script>
+<script>(function(){try{fetch('/api/visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:location.pathname}),keepalive:true}).catch(function(){});}catch(e){}})();</script>
 </body>
 </html>
