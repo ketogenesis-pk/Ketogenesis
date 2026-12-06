@@ -233,5 +233,23 @@
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="app.js" defer></script>
 <script>(function(){try{fetch('/api/visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:location.pathname}),keepalive:true}).catch(function(){});}catch(e){}})();</script>
+
+<div id="welcome-pop" class="welcome-pop" hidden>
+  <div class="welcome-card" role="dialog" aria-modal="true" aria-label="Welcome to Keto Genesis">
+    <button class="welcome-x" id="welcome-x" aria-label="Close">&times;</button>
+    <p class="welcome-hi">👋 Welcome to Keto Genesis!</p>
+    <p class="welcome-sub">Here's a random pick from our menu:</p>
+    <img id="welcome-img" alt="">
+    <h3 id="welcome-name"></h3>
+    <p><span class="welcome-price" id="welcome-price"></span></p>
+    <p class="welcome-desc" id="welcome-desc"></p>
+    <p class="welcome-macros" id="welcome-macros"></p>
+    <div class="welcome-actions">
+      <button class="btn btn-ember" id="welcome-view">View Product</button>
+      <button class="btn btn-ghost" id="welcome-close">Browse Menu</button>
+    </div>
+  </div>
+</div>
+<script>(function(){function ready(fn){if(document.readyState!=='loading'){fn();}else{document.addEventListener('DOMContentLoaded',fn);}}ready(function(){setTimeout(function(){try{if(typeof PRODUCTS==='undefined')return;var pool=PRODUCTS.filter(function(p){return !p.oos;});if(!pool.length)return;var p=pool[Math.floor(Math.random()*pool.length)];var pop=document.getElementById('welcome-pop');var img=document.getElementById('welcome-img');img.src=p.img;img.alt=p.name;document.getElementById('welcome-name').textContent=p.name;document.getElementById('welcome-price').textContent='Rs. '+Number(p.price).toLocaleString('en-PK');document.getElementById('welcome-desc').textContent=p.desc||'';var m=document.getElementById('welcome-macros');if(p.macros){m.textContent=p.macros;}else{m.style.display='none';}function close(){pop.hidden=true;}document.getElementById('welcome-x').addEventListener('click',close);document.getElementById('welcome-close').addEventListener('click',close);pop.addEventListener('click',function(e){if(e.target===pop)close();});document.getElementById('welcome-view').addEventListener('click',function(){close();if(typeof openProduct==='function')openProduct(p.id);});pop.hidden=false;}catch(e){}},900);});})();</script>
 </body>
 </html>
