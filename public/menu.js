@@ -761,7 +761,7 @@ const PRODUCTS = [
   "img": "images/p92-800.webp",
   "desc": "Here's a polished version: \"Indulge in our rich and silky dark chocolate spread, expertly crafted f",
   "fullDesc": "Here's a polished version:\n\n\"Indulge in our rich and silky dark chocolate spread, expertly crafted for the keto lifestyle. Sweetened with keto-friendly Allulose, this decadent treat melts in your mouth, satisfying sweet cravings without guilt.\n\nGetting\n\nEnjoy as a bread spread, top brownies, pastries, or cakes, or savor a spoonful on its own. It is:\n\n- Keto-friendly\n\n- Suitable for diabetics\n\n- A healthy alternative for kids, free from sugar-loaded, low-quality chocolate spreads\n\nTreat yourself, and your loved ones, to a delicious and nutritious chocolate experience.",
-  "macros": "Macros per Tablespoon (17.5g): Calories: 56 kcal Fat: 5.4g Protein: 0.8g Net Carbs: 0.7g",
+  "macros": "Macros per Tablespoon (15g): Calories: 45 kcal Fat: 4.2g Protein: 0.5g Net Carbs: 0.3g",
   "gf": true,
   "imgS": "images/p92-440.webp"
  },
