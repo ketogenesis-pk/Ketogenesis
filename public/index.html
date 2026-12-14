@@ -61,6 +61,7 @@
 </header>
 
 <section class="hero" id="top">
+  <canvas class="snow-canvas" aria-hidden="true"></canvas>
   <div class="hero-copy">
     <span class="hero-kicker">❄ Winter in Rawalpindi · Islamabad · Since 2020</span>
     <h1>Winter feasts.<br>None of the <span class="strike">sugar</span>.<br><em>All</em> the flavour.</h1>
@@ -251,5 +252,8 @@
   </div>
 </div>
 <script>(function(){function ready(fn){if(document.readyState!=='loading'){fn();}else{document.addEventListener('DOMContentLoaded',fn);}}ready(function(){setTimeout(function(){try{if(typeof PRODUCTS==='undefined')return;var pool=PRODUCTS.filter(function(p){return !p.oos;});if(!pool.length)return;var p=pool[Math.floor(Math.random()*pool.length)];var pop=document.getElementById('welcome-pop');var img=document.getElementById('welcome-img');img.src=p.img;img.alt=p.name;document.getElementById('welcome-name').textContent=p.name;document.getElementById('welcome-price').textContent='Rs. '+Number(p.price).toLocaleString('en-PK');document.getElementById('welcome-desc').textContent=p.desc||'';var m=document.getElementById('welcome-macros');if(p.macros){m.textContent=p.macros;}else{m.style.display='none';}function close(){pop.hidden=true;}document.getElementById('welcome-x').addEventListener('click',close);document.getElementById('welcome-close').addEventListener('click',close);pop.addEventListener('click',function(e){if(e.target===pop)close();});document.getElementById('welcome-view').addEventListener('click',function(){close();if(typeof openProduct==='function')openProduct(p.id);});pop.hidden=false;}catch(e){}},900);});})();</script>
+<script>
+(function(){var c=document.querySelector('.snow-canvas');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var x=c.getContext('2d'),w,h,flakes=[],run=true,raf;function size(){var r=c.parentElement.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);w=r.width;h=r.height;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);var n=w<640?38:70;flakes=Array.from({length:n},function(){return{x:Math.random()*w,y:Math.random()*h,r:.8+Math.random()*2.2,s:.35+Math.random()*.9,drift:Math.random()*6.28}})}function tick(t){if(!run)return;x.clearRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.92)';flakes.forEach(function(f){f.y+=f.s;f.x+=Math.sin(t/900+f.drift)*.35;if(f.y>h+4){f.y=-4;f.x=Math.random()*w}if(f.x>w+4)f.x=-4;if(f.x<-4)f.x=w+4;x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()});raf=requestAnimationFrame(tick)}size();addEventListener('resize',size,{passive:true});new IntersectionObserver(function(e){run=e[0].isIntersecting&&!document.hidden;cancelAnimationFrame(raf);if(run)raf=requestAnimationFrame(tick)}).observe(c);document.addEventListener('visibilitychange',function(){run=!document.hidden;cancelAnimationFrame(raf);if(run)raf=requestAnimationFrame(tick)});raf=requestAnimationFrame(tick)})();
+</script>
 </body>
 </html>
