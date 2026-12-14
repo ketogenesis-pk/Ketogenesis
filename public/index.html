@@ -26,7 +26,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Bakery","name":"Keto Genesis","slogan":"The Fat Burning Fuel Factory","url":"https://ketogenesis.shop/","telephone":"+92-321-5374880","priceRange":"Rs. 175 - Rs. 7,200","address":{"@type":"PostalAddress","streetAddress":"1149 Road C, Bahria Town Phase 7","addressLocality":"Rawalpindi","addressCountry":"PK"},"openingHours":"Mo-Su 09:00-17:00","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"96"},"areaServed":["Rawalpindi","Islamabad"],"servesCuisine":"Keto, sugar-free, low-carb","sameAs":["https://www.instagram.com/ketogenesiss","https://www.facebook.com/ketogenesisofficial","https://www.tiktok.com/@ketogenesispk"]}
 </script>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261214w2">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <!-- Cloudflare Web Analytics (cookie-free visitor counts). To switch on:
      1) dash.cloudflare.com -> Analytics & Logs -> Web Analytics -> Add a site -> ketogenesis.shop
@@ -38,7 +38,7 @@
 </head>
 <body>
 
-<div style="background:#0B4A36;color:#fff;text-align:center;font-weight:700;padding:9px 12px;font-size:15px;letter-spacing:.02em;">LIMITED TIME — Website-only offers: <span style="color:#FFC107">Rs 200 OFF</span> orders above Rs 5,000 &nbsp;·&nbsp; <span style="color:#FFC107">FREE delivery</span> above Rs 8,000</div>
+<div class="winter-bar">✨ WINTER TREATS — Website-only: Rs 200 OFF above Rs 5,000 · FREE delivery above Rs 8,000 ✨</div>
 
 <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
 
@@ -58,8 +58,8 @@
 
 <section class="hero" id="top">
   <div class="hero-copy">
-    <span class="hero-kicker">Rawalpindi · Islamabad · Since 2020</span>
-    <h1>All the flavour.<br>None of the <span class="strike">sugar</span>.<br><em>Zero</em> regrets.</h1>
+    <span class="hero-kicker">❄ Winter in Rawalpindi · Islamabad · Since 2020</span>
+    <h1>Winter feasts.<br>None of the <span class="strike">sugar</span>.<br>All the <em>flavour</em>.</h1>
     <p class="hero-sub">Breads, cakes, pizzas, ice creams &amp; more — properly keto, baked fresh in Bahria Town against your order. No sugar, no shortcuts, no boring food.</p>
     <p class="hero-note">Everything is <strong>pre-ordered a day ahead</strong> — order today, delivered tomorrow.</p>
     <div class="hero-ctas">
@@ -79,7 +79,7 @@
       <text x="60" y="56" text-anchor="middle" font-size="15" font-weight="900" fill="#FFF6E8" style="font-family:Fraunces,serif">KETO</text>
       <text x="60" y="74" text-anchor="middle" font-size="15" font-weight="900" fill="#FFF6E8" style="font-family:Fraunces,serif">GENESIS</text>
     </svg>
-    <div class="chip-float chip-a"><small>Rated on Google</small>4.9 ★ · 84 reviews</div>
+    <div class="chip-float chip-a"><small>Rated on Google</small>4.9 ★ · 96 reviews</div>
     <div class="chip-float chip-b"><small>Coconut flour bread</small>0.75g carbs a slice</div>
   </div>
 </section>
@@ -197,8 +197,15 @@
 
 <div id="toast" class="toast" role="status"></div>
 
-<script src="menu.js"></script>
+<script src="menu.js?v=20261214w2"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="app.js" defer></script>
+<script src="app.js?v=20261214w2" defer></script>
+<canvas id="snow-canvas" aria-hidden="true"></canvas>
+<script>
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=document.getElementById('snow-canvas'),x=c.getContext('2d'),W,H,flakes=[],DPR=Math.min(devicePixelRatio||1,1.5);
+function size(){W=innerWidth;H=innerHeight;c.width=W*DPR;c.height=H*DPR;c.style.width=W+'px';c.style.height=H+'px';x.setTransform(DPR,0,0,DPR,0,0);var n=W<640?38:70;flakes=Array.from({length:n},function(){return{x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.35+Math.random()*.9,ph:Math.random()*6.28,sw:.3+Math.random()*.7}})}
+size();addEventListener('resize',size);var t=0;
+(function loop(){requestAnimationFrame(loop);if(document.hidden)return;t+=.008;x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.92)';x.shadowColor='rgba(120,160,200,.8)';x.shadowBlur=3;flakes.forEach(function(f){f.y+=f.s;f.x+=Math.sin(t*2+f.ph)*f.sw*.4;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}if(f.x>W+4)f.x=-4;if(f.x<-4)f.x=W+4;x.beginPath();x.arc(f.x,f.y,f.r,0,6.29);x.fill()})})();})();
+</script>
 </body>
 </html>

@@ -1,10 +1,17 @@
 :root{
-  --bg:#FFFFFF; --panel:#FAFAFA; --ink:#111111; --ink-soft:#4D4D4D;
-  --ember:#800000; --ember-deep:#5E0000; --butter:#C14B57; --leaf:#3E7C4F; --leaf-bg:#E2F0E2;
+  --bg:#111111; --panel:#1E1E1E; --ink:#FFFFFF; --ink-soft:#CFCFCF;
+  --ember:#B03040; --ember-deep:#E59AA2; --butter:#A62B3A; --leaf:#7FC98F; --leaf-bg:#22391F;
   --wa:#1FA855; --wa-deep:#157A3D;
-  --line:#111111; --dot:rgba(0,0,0,.08);
+  --line:#FFFFFF; --dot:rgba(255,255,255,.10);
   --shadow:6px 6px 0 var(--ink);
   --shadow-sm:4px 4px 0 var(--ink);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#FFFFFF; --panel:#FAFAFA; --ink:#111111; --ink-soft:#4D4D4D;
+    --ember:#800000; --ember-deep:#5E0000; --butter:#C14B57; --leaf:#3E7C4F; --leaf-bg:#E2F0E2;
+    --line:#111111; --dot:rgba(0,0,0,.08);
+  }
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -241,33 +248,26 @@ h1,h2,.serif{font-family:"Fraunces",Georgia,serif}
 .pm-note{margin:4px 0 0;font-size:.8rem;color:var(--ink-soft);text-align:center}
 @media (max-width:560px){ .pm-name{font-size:1.35rem} .pm-body{padding:22px 15px 16px} }
 
-/* Welcome product popup (Asif 2026-12-06) */
-.welcome-pop{position:fixed;inset:0;z-index:200;background:rgba(17,17,17,.55);display:flex;align-items:center;justify-content:center;padding:16px}
-.welcome-pop[hidden]{display:none}
-.welcome-card{position:relative;background:var(--panel);color:var(--ink);border:3px solid var(--line);border-radius:20px;box-shadow:8px 8px 0 var(--ink);max-width:420px;width:100%;padding:22px 22px 20px;text-align:center;max-height:92vh;overflow:auto}
-.welcome-x{position:absolute;top:8px;right:12px;background:none;border:none;font-size:1.15rem;cursor:pointer;color:var(--ink);font-weight:800;line-height:1}
-.welcome-hi{margin:0 0 2px;font-weight:800;font-size:1.25rem}
-.welcome-sub{margin:0 0 14px;color:var(--ink-soft);font-weight:600}
-.welcome-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border:2.5px solid var(--line);border-radius:14px;background:var(--panel)}
-.welcome-card h3{margin:12px 0 4px;font-size:1.2rem}
-.welcome-price{display:inline-block;background:var(--butter);color:#FFFFFF;border:2px solid var(--ink);border-radius:10px;padding:2px 14px;font-weight:800;margin:4px 0 8px}
-.welcome-desc{margin:6px 0;color:var(--ink-soft)}
-.welcome-macros{margin:6px 0;font-size:.88rem;font-weight:700}
-.welcome-actions{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
-
-/* Festive winter banner 2026-12-14 */
-.offer-bar{background:linear-gradient(90deg,#0B4A36,#800000,#0B4A36);background-size:200% 100%;animation:offerShine 6s linear infinite;color:#FFF6E8;text-align:center;font-weight:800;padding:11px 14px;font-size:15px;letter-spacing:.03em}
-.offer-bar span{color:#FFC107;text-shadow:0 1px 8px rgba(255,193,7,.55)}
-@keyframes offerShine{to{background-position:200% 0}}
-.hero{position:relative;border-radius:28px;margin-top:18px;background:radial-gradient(circle at 12% 18%,rgba(255,193,7,.28),transparent 34%),radial-gradient(circle at 88% 8%,rgba(128,0,0,.18),transparent 36%),linear-gradient(135deg,rgba(11,74,54,.10),rgba(255,246,232,.65));overflow:hidden}
-.hero::before{content:"❄  ✦  ❄  ✦  ❄  ✦  ❄  ✦  ❄";position:absolute;top:10px;left:0;right:0;text-align:center;letter-spacing:2.2em;color:rgba(11,74,54,.28);font-size:14px;pointer-events:none;white-space:nowrap}
-.hero h1 em{background:linear-gradient(90deg,#800000,#E65100,#B8860B);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .photo-card{transition:transform .35s ease}
-.hero .photo-card:hover{transform:rotate(0deg) scale(1.03)}
-@media(max-width:640px){.offer-bar{font-size:13.5px;line-height:1.45}.hero{border-radius:20px;margin:12px 10px 0}.hero::before{letter-spacing:1.1em}}
-@media(prefers-reduced-motion:reduce){.offer-bar{animation:none}.hero .photo-card{transition:none}}
-
-/* Winter snowfall 2026-12-14 */
-.snow-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-.hero-copy,.collage{position:relative;z-index:1}
-@media(prefers-reduced-motion:reduce){.snow-canvas{display:none}}
+/* Winter banner + snow (2026-12-14) */
+.winter-bar{background:linear-gradient(100deg,#0B4A36,#800000,#0B4A36);background-size:220% 100%;animation:winterShimmer 7s ease-in-out infinite;color:#fff;text-align:center;font-weight:800;padding:10px 12px;font-size:15px;letter-spacing:.02em}
+@keyframes winterShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+#snow-canvas{position:fixed;inset:0;pointer-events:none;z-index:90}
+@media (prefers-reduced-motion: reduce){.winter-bar{animation:none}#snow-canvas{display:none}}
+.pcard-media{display:block;text-decoration:none}
+.pcard h3 a{color:inherit;text-decoration:none}
+.pcard .desc a{color:inherit;text-decoration:none}
+/* Product pages */
+.pp-wrap{max-width:1100px;margin:0 auto;padding:22px 16px 40px}
+.pp-crumb{font-size:.9rem;margin-bottom:16px}
+.pp-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.pp-media{position:relative}
+.pp-media img{width:100%;aspect-ratio:4/3;object-fit:cover;border:2.5px solid var(--line);border-radius:16px;background:var(--panel)}
+.pp-info h1{font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.05;margin:0 0 8px}
+.pp-cat{color:var(--ink-soft);font-weight:700;margin:0 0 10px}
+.pp-price{font-size:1.9rem;font-weight:900;margin:6px 0 14px}
+.pp-macros{margin-bottom:12px}
+.pp-desc p{margin:0 0 10px;color:var(--ink-soft)}
+.pp-oos{font-weight:800}
+.pp-related{margin-top:36px}
+.pp-related li{margin:6px 0}
+@media (max-width:760px){.pp-grid{grid-template-columns:1fr}}
