@@ -254,3 +254,15 @@ h1,h2,.serif{font-family:"Fraunces",Georgia,serif}
 .welcome-desc{margin:6px 0;color:var(--ink-soft)}
 .welcome-macros{margin:6px 0;font-size:.88rem;font-weight:700}
 .welcome-actions{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+
+/* Festive winter banner 2026-12-14 */
+.offer-bar{background:linear-gradient(90deg,#0B4A36,#800000,#0B4A36);background-size:200% 100%;animation:offerShine 6s linear infinite;color:#FFF6E8;text-align:center;font-weight:800;padding:11px 14px;font-size:15px;letter-spacing:.03em}
+.offer-bar span{color:#FFC107;text-shadow:0 1px 8px rgba(255,193,7,.55)}
+@keyframes offerShine{to{background-position:200% 0}}
+.hero{position:relative;border-radius:28px;margin-top:18px;background:radial-gradient(circle at 12% 18%,rgba(255,193,7,.28),transparent 34%),radial-gradient(circle at 88% 8%,rgba(128,0,0,.18),transparent 36%),linear-gradient(135deg,rgba(11,74,54,.10),rgba(255,246,232,.65));overflow:hidden}
+.hero::before{content:"❄  ✦  ❄  ✦  ❄  ✦  ❄  ✦  ❄";position:absolute;top:10px;left:0;right:0;text-align:center;letter-spacing:2.2em;color:rgba(11,74,54,.28);font-size:14px;pointer-events:none;white-space:nowrap}
+.hero h1 em{background:linear-gradient(90deg,#800000,#E65100,#B8860B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .photo-card{transition:transform .35s ease}
+.hero .photo-card:hover{transform:rotate(0deg) scale(1.03)}
+@media(max-width:640px){.offer-bar{font-size:13.5px;line-height:1.45}.hero{border-radius:20px;margin:12px 10px 0}.hero::before{letter-spacing:1.1em}}
+@media(prefers-reduced-motion:reduce){.offer-bar{animation:none}.hero .photo-card{transition:none}}
