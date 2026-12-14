@@ -1,5 +1,6 @@
 // Keto Genesis storefront — cart + WhatsApp checkout (demo: cart lives in memory for this session)
 const WA_NUMBER = "923215374880";
+const slugify = n => n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 const FREE_DELIVERY_OVER = 8000;
 const DISCOUNT_OVER = 5000;
 const DISCOUNT_AMOUNT = 200;
@@ -12,6 +13,7 @@ const DELIVERY = {
 const rs = n => "Rs. " + n.toLocaleString("en-PK");
 
 let cart = {};
+let appliedVoucher = null;
 let activeCat = "All";
 let query = "";
 
@@ -51,7 +53,6 @@ function renderCats() {
   });
 }
 
-const slugify = n => n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 function cardHTML(p) {
   const q = cart[p.id] || 0;
   const action = p.oos
@@ -69,7 +70,7 @@ function cardHTML(p) {
       <img src="${p.img}" srcset="${p.imgS} 440w, ${p.img} 800w" sizes="(max-width:640px) 46vw, 320px" alt="${p.name}" loading="lazy" decoding="async">
       ${flag}
       <span class="price-tag">${rs(p.price)}</span>
-    </a>
+    </div>
     <div class="pcard-body">
       <h3><a href="/product/${slugify(p.name)}">${p.name}</a></h3>
       ${p.macros ? `<div class="macros">${p.macros}</div>` : ""}
@@ -158,6 +159,11 @@ function renderCart() {
   const disc = discount();
   document.getElementById("discountRow").style.display = disc ? "" : "none";
   if (disc) document.getElementById("discountLine").textContent = "−" + rs(disc);
+  const vRow = document.getElementById("voucherRow");
+  if (vRow) {
+    vRow.style.display = appliedVoucher ? "" : "none";
+    if (appliedVoucher) document.getElementById("voucherLine").textContent = "−" + rs(appliedVoucher.value);
+  }
   const d = deliveryInfo();
   document.getElementById("deliveryLine").textContent = d.line;
   document.getElementById("totalsNote").textContent = d.note;
@@ -173,6 +179,50 @@ document.getElementById("closeCart").onclick = closeCart;
 overlay.onclick = closeCart;
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeCart(); });
 document.getElementById("custArea").onchange = renderCart;
+
+// ---- Voucher codes (Keto Spin winnings) ----
+const voucherInput = document.getElementById("voucherCode");
+const voucherStatus = document.getElementById("voucherStatus");
+function setVoucherStatus(msg, ok) {
+  if (!voucherStatus) return;
+  voucherStatus.textContent = msg || "";
+  voucherStatus.className = "voucher-status" + (msg ? (ok ? " ok" : " bad") : "");
+}
+if (voucherInput) voucherInput.addEventListener("input", () => {
+  if (appliedVoucher) { appliedVoucher = null; renderCart(); }
+  setVoucherStatus("");
+});
+const voucherApplyBtn = document.getElementById("voucherApply");
+if (voucherApplyBtn) voucherApplyBtn.onclick = async () => {
+  const code = voucherInput.value.trim().toUpperCase();
+  if (!code) { setVoucherStatus("Please enter a voucher code first.", false); return; }
+  voucherApplyBtn.disabled = true;
+  setVoucherStatus("Checking your code…", true);
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    const resp = await fetch("/api/voucher/check", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: ctrl.signal,
+      body: JSON.stringify({ code })
+    });
+    clearTimeout(timer);
+    const j = resp.ok ? await resp.json() : null;
+    if (j && j.valid) {
+      appliedVoucher = { code, value: Math.max(0, Math.round(Number(j.value) || 0)) };
+      setVoucherStatus("✅ " + rs(appliedVoucher.value) + " voucher applied — it comes off your total when you place the order.", true);
+    } else {
+      appliedVoucher = null;
+      setVoucherStatus("❌ Code not valid or already used.", false);
+    }
+  } catch (e) {
+    appliedVoucher = null;
+    setVoucherStatus("❌ Couldn't check the code — please try again.", false);
+  }
+  voucherApplyBtn.disabled = false;
+  renderCart();
+};
 
 let buyerLoc = null;
 const AREA_CENTERS = {
@@ -263,7 +313,7 @@ document.getElementById("search").addEventListener("input", e => {
   query = e.target.value.trim().toLowerCase(); renderGrid();
 });
 
-document.getElementById("checkoutBtn").onclick = () => {
+document.getElementById("checkoutBtn").onclick = async () => {
   const entries = Object.entries(cart);
   if (!entries.length) return;
   const nameEl = document.getElementById("custName");
@@ -293,7 +343,32 @@ document.getElementById("checkoutBtn").onclick = () => {
   }
   const areaKey = document.getElementById("custArea").value;
   const d = deliveryInfo();
-  const lines = ["Assalam-o-Alaikum! I want to place an order at Keto Genesis:", ""];
+  // Record the order and get its KGW number. This never blocks the
+  // order: if the recorder is unreachable, WhatsApp still opens as before.
+  const sub = subtotal();
+  const discAmt = discount();
+  const delEst = sub >= FREE_DELIVERY_OVER ? 0 : (DELIVERY[areaKey].min || 0);
+  let orderNo = "";
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    const resp = await fetch("/api/order", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: ctrl.signal,
+      body: JSON.stringify({
+        name, phone, address,
+        maps: "https://maps.google.com/?q=" + buyerLoc.lat + "," + buyerLoc.lng,
+        items: entries.map(([id, q]) => { const p = PRODUCTS.find(x => x.id == id); return { id: +id, name: p.name, qty: q, price: p.price }; }),
+        subtotal: sub, discount: discAmt, delivery: delEst, total: sub - discAmt + delEst, voucher: appliedVoucher ? appliedVoucher.code : ""
+      })
+    });
+    clearTimeout(timer);
+    if (resp.ok) { const j = await resp.json(); if (j && j.order_no) orderNo = j.order_no; }
+  } catch (e) { /* recorder unreachable — the order still goes to WhatsApp */ }
+  const lines = ["Assalam-o-Alaikum! I want to place an order at Keto Genesis:"];
+  if (orderNo) lines.push("Order No: " + orderNo);
+  lines.push("");
   entries.forEach(([id, q]) => {
     const p = PRODUCTS.find(x => x.id == id);
     lines.push(`• ${p.name} × ${q} — ${rs(p.price * q)}`);
@@ -301,6 +376,11 @@ document.getElementById("checkoutBtn").onclick = () => {
   lines.push("", "Subtotal: " + rs(subtotal()));
   const disc = discount();
   if (disc) lines.push("Discount (Rs. 5,000–8,000 offer): −" + rs(disc));
+  if (appliedVoucher) {
+    lines.push("Voucher (" + appliedVoucher.code + "): −" + rs(appliedVoucher.value));
+    const payable = Math.max(0, sub - disc - appliedVoucher.value) + delEst;
+    lines.push("Total: " + rs(payable) + (sub >= FREE_DELIVERY_OVER ? " (FREE delivery)" : areaKey === "other" ? " (delivery to be confirmed)" : " (incl. estimated delivery)"));
+  }
   lines.push("Delivery (" + DELIVERY[areaKey].label + "): " + d.line);
   lines.push("Pre-order for tomorrow, please.");
   lines.push("Name: " + name);

@@ -26,7 +26,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Bakery","name":"Keto Genesis","slogan":"The Fat Burning Fuel Factory","url":"https://ketogenesis.shop/","telephone":"+92-321-5374880","priceRange":"Rs. 175 - Rs. 7,200","address":{"@type":"PostalAddress","streetAddress":"1149 Road C, Bahria Town Phase 7","addressLocality":"Rawalpindi","addressCountry":"PK"},"openingHours":"Mo-Su 09:00-17:00","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"96"},"areaServed":["Rawalpindi","Islamabad"],"servesCuisine":"Keto, sugar-free, low-carb","sameAs":["https://www.instagram.com/ketogenesiss","https://www.facebook.com/ketogenesisofficial","https://www.tiktok.com/@ketogenesispk"]}
 </script>
-<link rel="stylesheet" href="styles.css?v=20261214w2">
+<link rel="stylesheet" href="styles.css?v=20261214w3">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <!-- Cloudflare Web Analytics (cookie-free visitor counts). To switch on:
      1) dash.cloudflare.com -> Analytics & Logs -> Web Analytics -> Add a site -> ketogenesis.shop
@@ -35,6 +35,13 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where does Keto Genesis deliver keto food?","acceptedAnswer":{"@type":"Answer","text":"Keto Genesis delivers sugar-free, low-carb keto breads, cakes, pizzas and more across Rawalpindi and Islamabad. Pre-order one day in advance on WhatsApp 0321-5374880."}},{"@type":"Question","name":"Is Keto Genesis food sugar-free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Keto Genesis uses monkfruit, allulose and tagatose instead of sugar, with almond and coconut flour instead of wheat in most products. Pizza dough contains gluten."}},{"@type":"Question","name":"How do I order from Keto Genesis?","acceptedAnswer":{"@type":"Answer","text":"Order on ketogenesis.shop or WhatsApp 0321-5374880, one day in advance. Website orders above Rs 5,000 get Rs 200 off and delivery is free above Rs 8,000."}}]}
 </script>
+<style>
+  .voucher-row{display:flex;gap:8px;align-items:stretch}
+  .voucher-row input{flex:1;text-transform:uppercase}
+  .voucher-status{font-size:.88rem;font-weight:600;min-height:1.1em;margin:4px 0 0}
+  .voucher-status.ok{color:#0B4A36}
+  .voucher-status.bad{color:#b3261e}
+</style>
 </head>
 <body>
 
@@ -81,6 +88,24 @@
     </svg>
     <div class="chip-float chip-a"><small>Rated on Google</small>4.9 ★ · 96 reviews</div>
     <div class="chip-float chip-b"><small>Coconut flour bread</small>0.75g carbs a slice</div>
+  </div>
+</section>
+
+<section class="info-cards" aria-label="Fun tools">
+  <div class="card">
+    <h3>🧺 Build Your Keto Bundle</h3>
+    <p>Tell us your budget — Rs. 1,000 to 10,000 — and we will build a tasty keto bundle from the live menu to match it. One tap orders it on WhatsApp.</p>
+    <p><a href="/bundle-builder.html"><strong>Build my bundle →</strong></a></p>
+  </div>
+  <div class="card">
+    <h3>🤔 Can I Eat This?</h3>
+    <p>Biryani, samosa, doodh patti… tap a food to flip the card and see its net carbs, the keto verdict, and our swap where we bake one.</p>
+    <p><a href="/can-i-eat-this.html"><strong>Play Can I Eat This? →</strong></a></p>
+  </div>
+  <div class="card">
+    <h3>🎡 Keto Spin</h3>
+    <p>One free spin a day — land on the lucky slice and win a Rs. 100 voucher for your next order. Feeling lucky?</p>
+    <p><a href="/spin.html"><strong>Spin the wheel →</strong></a></p>
   </div>
 </section>
 
@@ -184,10 +209,18 @@
       </div>
     </div>
     <p class="loc-status" id="locStatus"></p>
+    <label>Voucher code (won a Keto Spin? enter it here)
+      <span class="voucher-row">
+        <input id="voucherCode" type="text" placeholder="e.g. KG100-ABC123" autocomplete="off" autocapitalize="characters">
+        <button type="button" id="voucherApply" class="btn btn-ghost">Apply</button>
+      </span>
+    </label>
+    <p class="voucher-status" id="voucherStatus" role="status"></p>
   </div>
   <div class="cart-totals">
     <div><span>Subtotal</span><strong id="subTotal">Rs. 0</strong></div>
     <div id="discountRow" style="display:none"><span>Discount</span><strong id="discountLine">−Rs. 0</strong></div>
+    <div id="voucherRow" style="display:none"><span>Voucher</span><strong id="voucherLine">−Rs. 0</strong></div>
     <div><span>Delivery</span><strong id="deliveryLine">—</strong></div>
     <p class="totals-note" id="totalsNote"></p>
   </div>
@@ -197,9 +230,28 @@
 
 <div id="toast" class="toast" role="status"></div>
 
-<script src="menu.js?v=20261214w2"></script>
+<script src="menu.js?v=20261214w3"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="app.js?v=20261214w2" defer></script>
+<script src="app.js?v=20261214w3" defer></script>
+<script>(function(){try{fetch('/api/visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:location.pathname}),keepalive:true}).catch(function(){});}catch(e){}})();</script>
+
+<div id="welcome-pop" class="welcome-pop" hidden>
+  <div class="welcome-card" role="dialog" aria-modal="true" aria-label="Welcome to Keto Genesis">
+    <button class="welcome-x" id="welcome-x" aria-label="Close">&times;</button>
+    <p class="welcome-hi">👋 Welcome to Keto Genesis!</p>
+    <p class="welcome-sub">Here's a random pick from our menu:</p>
+    <img id="welcome-img" alt="">
+    <h3 id="welcome-name"></h3>
+    <p><span class="welcome-price" id="welcome-price"></span></p>
+    <p class="welcome-desc" id="welcome-desc"></p>
+    <p class="welcome-macros" id="welcome-macros"></p>
+    <div class="welcome-actions">
+      <button class="btn btn-ember" id="welcome-view">View Product</button>
+      <button class="btn btn-ghost" id="welcome-close">Browse Menu</button>
+    </div>
+  </div>
+</div>
+<script>(function(){function ready(fn){if(document.readyState!=='loading'){fn();}else{document.addEventListener('DOMContentLoaded',fn);}}ready(function(){setTimeout(function(){try{if(typeof PRODUCTS==='undefined')return;var pool=PRODUCTS.filter(function(p){return !p.oos;});if(!pool.length)return;var p=pool[Math.floor(Math.random()*pool.length)];var pop=document.getElementById('welcome-pop');var img=document.getElementById('welcome-img');img.src=p.img;img.alt=p.name;document.getElementById('welcome-name').textContent=p.name;document.getElementById('welcome-price').textContent='Rs. '+Number(p.price).toLocaleString('en-PK');document.getElementById('welcome-desc').textContent=p.desc||'';var m=document.getElementById('welcome-macros');if(p.macros){m.textContent=p.macros;}else{m.style.display='none';}function close(){pop.hidden=true;}document.getElementById('welcome-x').addEventListener('click',close);document.getElementById('welcome-close').addEventListener('click',close);pop.addEventListener('click',function(e){if(e.target===pop)close();});document.getElementById('welcome-view').addEventListener('click',function(){close();if(typeof openProduct==='function')openProduct(p.id);});pop.hidden=false;}catch(e){}},900);});})();</script>
 <canvas id="snow-canvas" aria-hidden="true"></canvas>
 <script>
 (function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=document.getElementById('snow-canvas'),x=c.getContext('2d'),W,H,flakes=[],DPR=Math.min(devicePixelRatio||1,1.5);

@@ -271,3 +271,17 @@ h1,h2,.serif{font-family:"Fraunces",Georgia,serif}
 .pp-related{margin-top:36px}
 .pp-related li{margin:6px 0}
 @media (max-width:760px){.pp-grid{grid-template-columns:1fr}}
+
+/* Welcome product popup (restored) */
+.welcome-pop{position:fixed;inset:0;z-index:200;background:rgba(17,17,17,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.welcome-pop[hidden]{display:none}
+.welcome-card{position:relative;background:var(--panel);color:var(--ink);border:3px solid var(--line);border-radius:20px;box-shadow:8px 8px 0 var(--ink);max-width:420px;width:100%;padding:22px 22px 20px;text-align:center;max-height:92vh;overflow:auto}
+.welcome-x{position:absolute;top:8px;right:12px;background:none;border:none;font-size:1.15rem;cursor:pointer;color:var(--ink);font-weight:800;line-height:1}
+.welcome-hi{margin:0 0 2px;font-weight:800;font-size:1.25rem}
+.welcome-sub{margin:0 0 14px;color:var(--ink-soft);font-weight:600}
+.welcome-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border:2.5px solid var(--line);border-radius:14px;background:var(--panel)}
+.welcome-card h3{margin:12px 0 4px;font-size:1.2rem}
+.welcome-price{display:inline-block;background:var(--butter);color:#FFFFFF;border:2px solid var(--ink);border-radius:10px;padding:2px 14px;font-weight:800;margin:4px 0 8px}
+.welcome-desc{margin:6px 0;color:var(--ink-soft)}
+.welcome-macros{margin:6px 0;font-size:.88rem;font-weight:700}
+.welcome-actions{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
