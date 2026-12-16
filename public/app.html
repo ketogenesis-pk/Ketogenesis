@@ -1,10 +1,24 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Keto Genesis Ordering App</title><style>body{font-family:system-ui;background:#fff8ee;color:#241a12;text-align:center;padding:40px 20px}
-a.btn{display:inline-block;background:#16803c;color:#fff;padding:16px 28px;border-radius:14px;font-size:19px;font-weight:800;text-decoration:none;margin:10px}
+a.btn,button.btn{display:inline-block;background:#16803c;color:#fff;padding:16px 28px;border-radius:14px;font-size:19px;font-weight:800;text-decoration:none;margin:10px;border:0;cursor:pointer}
 img{width:110px;border-radius:24px}</style></head><body>
 <img src="images/logo.webp" alt="Keto Genesis"><h1>Keto Genesis Ordering App</h1>
 <p>Live catalogue &amp; prices — app khulte hi website se fresh prices update ho jate hain.<br>Cart banayein, order WhatsApp par bhejein. Rs 200 OFF above Rs 5,000 · FREE delivery above Rs 8,000.</p>
-<a class="btn" href="https://muse.ai/files/1452430154624512/1020045883986235/fis6vv06eev90zbsveksgid5/Keto_Genesis_Order.apk">⬇ Download Android App</a>
+<button class="btn" id="dl">⬇ Download Android App (v1.5)</button>
+<p id="msg"></p>
 <p>Download link kaam na kare to WhatsApp par app mangwa lein:</p>
 <a class="btn" style="background:#7a1020" href="https://wa.me/923215374880?text=Please%20send%20me%20the%20Keto%20Genesis%20ordering%20app">WhatsApp 0321-5374880</a>
-<p><a href="/">← Back to ketogenesis.shop</a></p></body></html>
+<p><a href="/">← Back to ketogenesis.shop</a></p>
+<script src="downloads/Keto_Genesis_Order-v1.5.b64.js"></script>
+<script>
+document.getElementById('dl').onclick=function(){
+  try{
+    var bin=atob(window.KG_APK_B64),bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    var blob=new Blob([bytes],{type:'application/vnd.android.package-archive'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='Keto_Genesis_Order.apk';document.body.appendChild(a);a.click();a.remove();
+    document.getElementById('msg').textContent='Download shuru ho gaya — file khol kar Install karein.';
+  }catch(e){document.getElementById('msg').textContent='Download nahi hua, WhatsApp par app mangwa lein.';}
+};
+</script></body></html>
