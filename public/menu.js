@@ -691,7 +691,7 @@ const PRODUCTS = [
  {
   "id": 23,
   "name": "Keto Chocolate Cake (with chocolate ganache)",
-  "price": 5400,
+  "price": 5600,
   "cat": "Cakes & Desserts",
   "img": "images/p23-800.webp",
   "desc": "*Decadent Keto Chocolate Cake with Silky Dark Chocolate Ganache* Indulge guilt-free in this ultra-rich chocolate cake crafted from finely milled…",
